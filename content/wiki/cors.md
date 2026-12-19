@@ -18,9 +18,17 @@ updated: "2026-12-19"
 
 [[쿠키와 세션]]으로 로그인 상태를 이어 가는 호출은 출처가 허용됐는지와 인증 정보가 함께 전송되는지 모두 확인한다.
 
+## 주소는 하나인데 출처마다 답이 다르다면?
+
+같은 자료를 두 웹사이트에서 읽도록 허용한다고 하자. 서버가 요청한 출처를 허용 목록과 대조해 응답 헤더에 해당 출처를 적으면 두 사이트가 받을 허용 헤더는 서로 다르다.
+
+중간 캐시가 첫 번째 응답을 두 번째 사이트에도 그대로 내주면 브라우저에서 출처가 맞지 않는다. 이처럼 출처에 따라 응답을 구별해야 할 때는 Vary 헤더에 Origin을 넣어 어떤 요청 값이 응답 선택에 영향을 줬는지 알린다.
+
 > [!memory]
 > 응답을 못 읽어도 요청은 전달됐을 수 있다. [[인증과 인가]]는 서버가 별도로 검사한다.
 
 ## 참고 자료
 
 - [Preflight request - Glossary · developer.mozilla.org](https://developer.mozilla.org/en-US/docs/Glossary/Preflight_request)
+- [fetch.spec.whatwg.org · CORS Preflight](https://fetch.spec.whatwg.org/#cors-preflight-fetch)
+- [MDN, CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS)

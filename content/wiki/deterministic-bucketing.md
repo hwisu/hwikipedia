@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 한 번 정한 구간을 쓰는 방법은 [[기능 플래그]]에서 유용하다. 실험군을 줄였다 다시 늘릴 때 배정 규칙까지 바뀌면 다른 집단을 비교하게 된다.
 
+## 실험 두 개가 같은 사람만 뽑는 문제
+
+검색 실험과 결제 실험이 모두 회원 번호만으로 같은 천 칸을 만들고 앞 100칸을 쓴다면, 두 실험의 대상자는 완전히 겹친다. 검색 화면의 변화가 결제율에도 영향을 준다면 어느 변경 때문인지 가리기 어렵다.
+
+독립된 배정을 원할 때는 실험별로 다른 식별자를 [[해시 함수]]의 입력에 넣는다. 반대로 같은 화면에서 동시에 보여 주면 안 되는 실험이라면 같은 칸 구성을 공유하고 서로 겹치지 않는 구간을 줄 수 있다.
+
 > [!memory]
 > 로그인 전후 식별자가 바뀌면 [[A/B 테스트]]의 조건까지 달라질 수 있다.
 
 ## 참고 자료
 
 - [Stickiness · docs.getunleash.io](https://docs.getunleash.io/concepts/stickiness)
+- [docs.getunleash.io · Hash Function](https://docs.getunleash.io/concepts/activation-strategies)

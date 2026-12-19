@@ -22,9 +22,17 @@ updated: "2026-12-19"
 
 한 건물 안에서도 위층의 하중을 받는 벽과 방을 나누는 칸막이는 역할이 다르다. [[공동주택 구조 방식]]을 알면 한 집의 공사가 이웃에게 영향을 미칠 수 있는 까닭을 이해하기 쉽다.
 
+## 매달 내는 돈과 한 번에 걷는 돈
+
+수영장 보수에 10만 달러가 드는 가상 단지를 보자. 적립액이 6만 달러라면 남은 4만 달러를 어떻게 조달할지 결정해야 한다. 100가구가 똑같이 부담하는 규약이라면 가구당 400달러다. 지분에 따라 나누는 규약이라면 다른 결과가 나온다.
+
+평소 내는 관리비가 낮은 곳도 적립액과 큰 공사 계획을 같이 봐야 한다. 매달 반복되는 비용과 특정 공사를 위해 별도로 걷는 돈은 지출 시점도 다르다.
+
 > [!memory]
 > 자발적인 [[주민 참여]] 모임과 소유에 따라 의무가 붙는 협회는 참여하지 않을 때 어떤 효과가 생기는지부터 다르다.
 
 ## 참고 자료
 
 - [Florida Senate, Florida Statutes §720.301](https://www.flsenate.gov/Laws/Statutes/2026/720.301)
+- [국가법령정보센터, 공동주택관리법 제18조 관련 법령해석](https://www.law.go.kr/LSW/expcInfoP.do?expcSeq=331041)
+- [미국 소비자금융보호국, 공동주택과 주택소유자협회 비용](https://www.consumerfinance.gov/ask-cfpb/are-condoco-op-fees-or-homeowners-association-dues-included-in-my-monthly-mortgage-payment-en-1945/)

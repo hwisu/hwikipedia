@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 장면에서 실제로 들은 말과 그때 차마 하지 못한 말을 구분해야 한다. 이 차이가 [[역사 서술]]에서 개인의 글을 읽을 때도 단서가 된다.
 
+## 쓰는 사람과 겪은 사람의 시차
+
+첫 문단에서 “마지막 날인 줄 몰랐다”고 쓰면 당시의 나는 모르는 일을 독자가 먼저 안다. 독자는 평범한 아침 식사에도 마지막이라는 무게를 얹는다. 끝에 가서야 그 사실을 밝히면 앞의 일상은 독자가 되짚어 읽을 몫으로 남는다.
+
+두 판본에 들어간 사건은 같다. 정보를 언제 건넬지가 달라졌을 뿐이다. [[초점화]]를 의식해 초고에서 ‘당시 알았던 일’과 ‘쓰는 지금에야 알게 된 일’을 두 색으로 표시하면 어느 문장에서 시점이 달라지는지 보인다.
+
 > [!memory]
 > [[자전적 기억]]이 흐릿한 대목은 확실한 관찰과 나중의 해석을 나눠 적는다.
 
 ## 참고 자료
 
 - [Overview of Creative Nonfiction - Purdue OWL® - Purdue University · owl.purdue.edu](https://owl.purdue.edu/owl/subject_specific_writing/creative_writing/writers/creative-nonfiction-basics/index.html)
+- [The Living Handbook of Narratology, Focalization](https://lhn.sub.uni-hamburg.de/index.php/Focalization.html)

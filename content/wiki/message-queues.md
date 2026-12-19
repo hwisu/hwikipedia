@@ -22,9 +22,16 @@ updated: "2026-12-19"
 
 반복해서 처리에 실패한 항목은 [[실패 메시지 큐]]에 따로 둘 수 있다. [[푸시 알림]]을 보낼 때라면 다시 꺼낸 안내가 이미 만료됐는지도 확인한다.
 
+## 처리 중인 작업이 다시 보이는 시간
+
+SQS처럼 한 작업자가 꺼낸 메시지를 잠시 숨겨 두는 큐가 있다. 가리는 시간을 30초로 정했는데 이미지 변환에 45초가 걸리면 첫 작업이 끝나기도 전에 다른 작업자가 같은 메시지를 받을 수 있다.
+
+시간을 넉넉히 잡으면 중복 작업은 줄지만 작업자가 정말 멈췄을 때 재개도 늦어진다. 긴 작업은 진행 중에 시간을 연장하는 방법도 쓴다. 어느 쪽이든 결과를 중복해서 반영하지 않는 장치는 남겨 둔다.
+
 > [!tip]
 > [[이벤트 순서]]가 중요하다면 전달 순서와 처리 완료 순서를 어느 범위까지 보장하는지 확인해야 한다.
 
 ## 참고 자료
 
 - [AWS, Amazon SQS standard queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html)
+- [Amazon SQS, Visibility timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)

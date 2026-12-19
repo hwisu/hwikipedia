@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[인구 집단의 연속성]]을 연구할 때도 온전한 자료를 남긴 표본이 당시 모든 지역과 시기를 대표하는지 물어야 한다.
 
+## 없어진 열 곳의 기록을 찾았다면
+
+처음에 가게 20곳이 영업을 시작했고 3년 뒤 열 곳이 남았다고 하자. 남은 열 곳 중 여덟 곳이 새벽에 문을 열었다. 이 사실만으로 새벽 영업이 유리했다고 말하기 어렵다.
+
+문을 닫은 열 곳 중에서도 여덟 곳이 새벽 영업을 했다면 일찍 연 가게는 16곳 중 여덟 곳, 늦게 연 가게는 네 곳 중 두 곳이 살아남았다. 양쪽 모두 절반이다. 생존자 중 80%라는 숫자와 새벽 영업자의 생존율은 분모부터 다르다.
+
 > [!memory]
 > [[백테스트]]에서는 당시의 [[표본 틀]]을 복원한다. 지금까지 존속했는지를 과거의 선택 기준으로 쓰지 않는다.
 
 ## 참고 자료
 
 - [Abraham Wald’s Work on Aircraft Survivability · ionica.nl](https://www.ionica.nl/wp-content/uploads/2013/10/Wald-Vliegtuigen-Bayes.pdf#page=2)
+- [3.2.1 Selection of a sample · www150.statcan.gc.ca](https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/sample-echantillon/5214900-eng.htm)

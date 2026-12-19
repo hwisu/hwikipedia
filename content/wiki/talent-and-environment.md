@@ -24,9 +24,16 @@ updated: "2026-12-19"
 
 [[유전과 환경]]에 관한 관찰을 개인의 가치나 권리를 가르는 근거로 삼은 사례는 [[우생학의 역사]]에서 살펴볼 수 있다.
 
+## 선발 순간을 경계로 나눠 보기
+
+선발 시험을 통과한 학생에게만 매주 두 시간의 추가 수업을 제공한다고 하자. 한 학기 16주면 통과한 학생에게는 수업 32시간이 더 생긴다. 학기말 격차에는 처음 실력과 그 뒤 수업을 받으며 달라진 실력이 함께 들어간다.
+
+처음 점수가 한 점 차이였던 합격자와 불합격자를 따로 살펴보는 이유가 여기 있다. 경계 근처에서 다른 조건도 비슷했는지, 점수를 임의로 조정할 수 없었는지 확인해야 기회의 영향을 조심스레 해석할 수 있다.
+
 > [!memory]
 > 성공한 사람의 이력에서 공통점을 찾았다면 비슷한 조건에서 출발했지만 같은 기회를 얻지 못한 사람도 함께 살펴야 한다.
 
 ## 참고 자료
 
 - [NHGRI, Gene–Environment Interaction](https://www.genome.gov/genetics-glossary/Gene-Environment-Interaction)
+- [Reinforcement generates systematic differences without heterogeneity · pnas.org](https://www.pnas.org/doi/pdf/10.1073/pnas.2408163122#page=2)

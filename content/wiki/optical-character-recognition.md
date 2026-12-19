@@ -22,9 +22,16 @@ updated: "2026-12-19"
 
 문단이 빠지거나 두 번 들어간 곳은 [[본문 대조]]로 찾을 수 있다. 겉보기엔 같은 글자가 계속 다르다고 나오면 [[문자열 정규화]]부터 확인한다.
 
+## 오류율 2%가 말해 주지 않는 것
+
+정답 원고 1,000자에 맞추기 위해 글자 12개를 바꾸고 빠진 5개를 넣고 남는 3개를 지워야 한다고 하자. 이게 최소 편집 횟수라면 문자 오류율은 20을 1,000으로 나눈 2%다. 공백을 셌는지, 한글을 음절과 자모 중 무엇으로 셌는지도 밝혀야 비교할 수 있다.
+
+오자 스무 개가 모두 가격표의 숫자에 몰린 책과 장식 글자에 몰린 책은 같은 점수를 받는다. 실제 검수에서는 훼손되면 뜻이 크게 달라지는 금액, 이름, 부호를 별도 표본으로 뽑을 이유가 있다.
+
 > [!tip]
 > 검색 가능한 PDF도 문단과 장 구조가 빠져 있을 수 있다. 전자책으로 옮길 때는 목차부터 각주로 갔다가 되돌아오는 경로까지 시험해 보는 편이 좋다.
 
 ## 참고 자료
 
 - [Tesseract, Improving the quality of the output](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html)
+- [Microsoft Learn, OCR의 성능과 한계](https://learn.microsoft.com/en-us/legal/cognitive-services/computer-vision/ocr-characteristics-and-limitations)

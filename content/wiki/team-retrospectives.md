@@ -1,7 +1,7 @@
 ---
 title: "팀 회고"
 summary: "함께 일한 방식을 돌아보고 다음 작업에서 바꿀 점을 정하는 활동이다."
-aliases: ["Team Retrospectives"]
+aliases: ["Team Retrospectives", "회고", "Retrospective"]
 category: "일·조직"
 tags: ["지속적 개선", "후속 실험", "행동 항목"]
 created: "2026-12-19"
@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[조직 신뢰]]가 약한 곳에서는 모두가 동의할 만한 안건만 남기 쉽다. 지난번에 말하기 어려웠던 문제가 이번에 어떻게 다뤄졌는지도 결과의 일부다.
 
+## 관찰과 해석을 다른 줄에 적기
+
+“다들 검토에 무관심했다”는 평가는 동의하기도 반박하기도 어렵다. “검토 요청 여섯 건 가운데 네 건이 오후 다섯 시 이후에 올라왔고 첫 답은 다음 날이었다”로 적으면 각자 같은 기록을 두고 이야기할 수 있다.
+
+오전에 검토할 사람이 없었던 건지, 늦은 시간에 요청이 한꺼번에 몰린 건지에 따라 대안이 달라진다. 다음 작업 기간에는 요청 시각만 앞당겨 보고, 다음 회고에서 바꾼 조건과 관찰한 결과를 함께 꺼내 본다.
+
 > [!tip]
 > [[애자일 소프트웨어 개발]]에서 회고의 결과는 다음 회의 때 지난 결정을 다시 확인할 수 있어야 쓸모가 있다.
 
 ## 참고 자료
 
 - [Scrum Guide · scrumguides.org](https://scrumguides.org/scrum-guide.html)
+- [IHI, Testing Changes](https://www.ihi.org/library/model-for-improvement/testing-changes)

@@ -20,9 +20,16 @@ updated: "2026-12-19"
 
 작은 편익을 누리는 다수가 한 사람에게 큰 피해를 떠넘기는 경우를 생각해 보자. 전체 복지와 개인의 [[자유의 개념|자유]]가 충돌할 수 있다. [[공동선]]을 논할 때 분배와 권리가 별도 쟁점으로 남는 이유다.
 
+## 합계와 평균이 갈라지는 경우
+
+기존 열 사람이 각각 8만큼의 행복을 누리는 사회를 가정해 보자. 여기서 다른 사람들의 처지는 그대로이고 5만큼의 행복을 누리는 한 사람이 더 생긴다면 총합은 80에서 85로 늘어난다. 평균은 8에서 약 7.73으로 줄어든다.
+
+두 사회의 인원이 같을 때는 합계를 높이는 선택과 평균을 높이는 선택이 일치한다. 인구가 달라지면 같은 행복 수치를 놓고도 정반대 순위가 나온다. 어떤 값을 더 좋다고 볼지 정하는 일도 이론의 일부다.
+
 > [!memory]
 > 누가 계산에서 빠졌는지 먼저 확인하면 [[사회적 배제]]가 어떤 결정의 근거까지 바꾸는지 보인다.
 
 ## 참고 자료
 
 - [Stanford Encyclopedia of Philosophy, The History of Utilitarianism](https://plato.stanford.edu/entries/utilitarianism-history/index.html)
+- [Consequentialism · plato.stanford.edu](https://plato.stanford.edu/entries/consequentialism/)

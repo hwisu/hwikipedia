@@ -20,9 +20,16 @@ updated: "2026-12-19"
 
 가족 여럿에게 [[지방종]]이 생긴 경우도 각각의 진단을 먼저 확인해야 한다. 가족에게서 반복해서 보인다는 사실만으로 유전 방식까지 알 수는 없다.
 
+## 조건에 따라 순서가 바뀐다면
+
+가상의 두 품종을 같은 밭에서 기른다. 물이 적을 때는 갑이 8cm, 을이 6cm 자랐고 물이 충분할 때는 갑이 10cm, 을이 14cm 자랐다. 물을 더 줬을 때의 변화는 각각 2cm와 8cm다.
+
+이처럼 환경에 대한 반응이 유전적 특성에 따라 달라지는 경우를 유전자와 환경의 상호작용이라고 한다. 두 조건에서 얻은 평균만 비교하면 건조한 밭에서 어느 품종이 더 자랐는지조차 놓칠 수 있다.
+
 > [!memory]
 > [[유전율]]은 특정 집단의 차이에 관한 수치다. [[재능과 환경]]에서 한 사람의 성취를 몇 퍼센트씩 나누는 숫자로 쓸 수 없다.
 
 ## 참고 자료
 
 - [Gene Environment Interaction · genome.gov](https://www.genome.gov/genetics-glossary/Gene-Environment-Interaction)
+- [What is heritability?: MedlinePlus Genetics · medlineplus.gov](https://medlineplus.gov/genetics/understanding/inheritance/heritability/)

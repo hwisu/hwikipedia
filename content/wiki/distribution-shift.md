@@ -22,9 +22,16 @@ updated: "2026-12-19"
 
 집게가 달라졌을 때와 조명이 달라졌을 때를 한꺼번에 시험하면 실패의 원인을 가려내기 어렵다. [[모델 평가]]에서는 두 조건을 하나씩 바꾼 결과도 남긴다.
 
+## 성능이 같은데 전체 점수만 내려간다
+
+밝은 곳에서 90%, 어두운 곳에서 50% 성공하는 로봇이 있다. 밝은 장면이 열 장 중 아홉 장인 시험에서 기대 성공률은 86%다. 어두운 장면이 절반인 현장에서는 70%다. 두 조건 안에서 로봇의 실력은 그대로여도 전체 수치는 16%포인트 떨어진다.
+
+조건별 점수와 그 조건이 나타난 비율을 나눠 보면 어디서 차이가 생겼는지 보인다. 현장에만 있는 새로운 조명이라면 기존 점수의 비중을 바꾸는 방법으로는 부족하다.
+
 > [!memory]
 > [[Sim-to-Real]]에서 조명이 달라진 경우와 로봇이 잘못 움직인 경우에는 보충할 [[합성 데이터]]도 달라진다.
 
 ## 참고 자료
 
 - [Ross 외, A Reduction of Imitation Learning and Structured Prediction](https://proceedings.mlr.press/v15/ross11a.html)
+- [scikit-learn, Common pitfalls and recommended practices](https://scikit-learn.org/stable/common_pitfalls)

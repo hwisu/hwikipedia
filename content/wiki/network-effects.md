@@ -20,9 +20,17 @@ updated: "2026-12-19"
 
 판매자가 늘면 구매자의 선택지는 넓어져도 기존 판매자는 경쟁이 치열해진다. 서버 한 대를 여러 사람이 나눠 써서 단가가 낮아지는 [[규모의 경제]]와도 구분한다. 그 경우 달라진 것은 공급 비용이다.
 
+## 전국 회원 수보다 동네가 중요한 경우
+
+중고 거래 앱의 회원이 백만 명으로 늘어도 직접 만나 물건을 건넬 수 있는 거리에 아무도 없다면 거래 기회는 적다. 반대로 전체 회원은 적어도 한 동네에서 매일 새 매물이 올라오면 그 지역 사용자는 금방 원하는 물건을 찾을 수 있다.
+
+따라서 회원 수만 세기보다 정해진 거리와 시간 안에서 거래할 수 있는 상대 수, 첫 문의까지 걸린 시간, 실제 거래 성사율을 나눠 본다. 효과가 생기는 범위가 서비스마다 다르다.
+
 > [!memory]
 > 대화 상대가 한곳에 모여 있으면 혼자 다른 서비스로 옮기기 어렵다. 이런 이동 비용이 [[플랫폼 권력]]을 지탱할 수 있다.
 
 ## 참고 자료
 
 - [유럽연합 집행위원회, Online Platforms](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A52016SC0172)
+- [OECD, 온라인 플랫폼과 중소기업](https://www.oecd.org/en/publications/the-digital-transformation-of-smes_bdb9256a-en/full-report/component-7.html)
+- [OpenStax, 장기 비용과 규모의 경제](https://openstax.org/books/principles-economics-3e/pages/7-5-costs-in-the-long-run)

@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[비동기 쓰기]]를 쓰는 서비스라면 사용자에게도 실패 상태가 보여야 한다. 관리자가 문제를 발견한 시간과 이용자가 기다린 시간은 다르다.
 
+## 실패 큐가 비었는데도 업무는 실패할 수 있다
+
+발행자는 형식이 잘못된 메시지를 만들다가 큐에 아예 넣지 못했다. 반대로 작업자는 외부 서비스 오류를 잡은 뒤 실수로 성공을 알렸다. 둘 다 실패 큐에 아무것도 남기지 않을 수 있다.
+
+접수한 주문과 실제 처리 결과를 업무 번호로 대조하면 어느 단계에서 빠졌는지 좁힐 수 있다. [[재구동]]으로 고칠 수 있는 것은 이 중 격리해 둔 메시지가 남아 있는 경우다.
+
 > [!tip]
 > 오류를 고쳐 [[재구동]]하기 전 이미 일부 반영됐는지 확인한다. [[멱등성]]이 필요한 순간이다.
 
 ## 참고 자료
 
 - [Using dead-letter queues in Amazon SQS - Amazon Simple Queue Service · docs.aws.amazon.com](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)
+- [docs.aws.amazon.com · Dead-letter Redrive](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue-redrive.html)

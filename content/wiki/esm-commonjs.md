@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 한 묶음이 두 경로로 따로 로드되면 초기화도 두 번 일어날 수 있다. 상태를 공유한다고 가정한 [[테스트 픽스처]]에서는 특히 놓치기 쉽다.
 
+## 가져온 뒤 값이 바뀌었다면
+
+ES 모듈이 바깥에 공개한 변수의 값을 나중에 바꾸면 그 이름을 가져온 쪽에서 새 값을 읽을 수 있다. 다른 쪽이 가져온 이름에 직접 새 값을 대입할 수 있다는 뜻은 아니다.
+
+CommonJS에서 객체를 받아 그중 숫자 한 칸을 별도 변수에 담으면 그때 읽은 숫자가 남는다. 같은 객체의 해당 칸을 나중에 다시 읽는 것과 다르다. 두 코드를 비교할 때는 모듈 형식뿐 아니라 가져온 대상이 연결된 이름인지 꺼내 놓은 값인지도 살핀다.
+
 > [!tip]
 > [[패키지 배포]] 때는 실행 환경에서 [[모듈 해석]]이 어느 파일을 골랐는지부터 확인한다.
 
 ## 참고 자료
 
 - [Modules: ECMAScript modules · nodejs.org](https://nodejs.org/download/release/latest-lithium/docs/api/esm.html)
+- [Node.js, ECMAScript modules](https://nodejs.org/api/esm.html)

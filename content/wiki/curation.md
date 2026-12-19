@@ -22,9 +22,16 @@ updated: "2026-12-19"
 
 [[서울국제도서전]]에서도 같은 작가의 책을 모은 자리와 여러 작가가 한 주제를 다룬 자리를 비교해 보면 작품 사이에 새로 생기는 관계를 읽을 수 있다.
 
+## 열한 번째 작품을 뺀 이유
+
+창문을 주제로 한 전시에 창문 그림 열 장과 출입문 그림 한 장이 후보로 올라왔다고 하자. 출입문을 마지막에 걸면 안에서 밖을 내다보던 사람이 이제 직접 나간다는 결말을 만들 수 있다. 처음부터 창문의 모양만 비교하려던 전시라면 같은 한 장이 오히려 흐름을 끊는다.
+
+작품에 점수를 매겨 높은 순서대로 거는 방법으로는 이 차이가 드러나기 어렵다. 하나를 더 들였을 때 바로 옆 두 작품의 뜻까지 어떻게 달라지는지 적어 보면 목록을 만든 기준이 선명해진다.
+
 > [!memory]
 > [[추천 시스템]]이 만든 목록에서도 선택과 배열은 따로 일어난다. 기준을 설명하거나 바꿀 권한이 누구에게 있는지는 [[플랫폼 권력]]과 이어진다.
 
 ## 참고 자료
 
 - [Tate, Curator](https://www.tate.org.uk/art/art-terms/c/curator)
+- [Smithsonian, Guidelines for Accessible Exhibition Design](https://www.sifacilities.si.edu/sites/default/files/Files/Accessibility/accessible-exhibition-design1.pdf#page=7)

@@ -26,9 +26,16 @@ updated: "2026-12-19"
 
 여러 에이전트가 같은 절차를 되풀이한다면 [[에이전트 스킬]]로 절차를 공유할 수 있다. 실제 도구를 찾아 호출하는 통로에는 [[MCP]]를 쓰기도 한다.
 
+## 네 작업자에게 맡겨도 시간이 그대로인 이유
+
+초안을 만드는 데 4분, 사실 확인과 삽화 검토에 각각 3분과 2분, 최종 편집에 1분이 든다고 하자. 초안 뒤 두 검토를 동시에 할 수 있다면 전체 시간은 10분에서 8분으로 준다. 먼저 끝난 삽화 검토를 한 번 더 쪼개도 사실 확인이 끝나는 시점은 그대로다.
+
+작업자 수를 늘리기 전에 [[작업 의존성]]을 적어 보면 어디에 시간을 쓸지 보인다. 검토자에게 맥락을 전달하고 서로 다른 결론을 조정하는 시간도 실제로는 이 계산에 더해진다.
+
 > [!tip]
 > 비용을 비교하려면 모든 에이전트가 쓴 토큰과 도구 호출, 실패한 시도까지 [[총소유비용]]에 반영한다.
 
 ## 참고 자료
 
 - [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)
+- [Using jobs in a workflow - GitHub Docs](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs)

@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 한 줄씩 제안을 받는 [[코드 자동완성]]보다 한꺼번에 맡기는 범위가 커지면 사람이 보지 못한 변경도 늘어난다. 작은 기능부터 [[실행 추적]]과 변경 내역을 함께 살핀다.
 
+## 고치기 전에 실패부터 재현하기
+
+‘정렬을 누르면 목록이 이상하다’는 설명만 주면 생성된 코드가 화면의 맨 윗줄만 맞출 수도 있다. 이름이 같은 두 항목과 이름이 빈 한 항목을 넣고 정렬 뒤 남아야 할 식별자와 순서를 먼저 적는다. 이 검사를 바꾸기 전 코드에 적용했을 때 정말 실패하는지 확인한다.
+
+수정 뒤에도 검사가 통과해야 하지만 검사 자체가 느슨해지지 않았는지도 살핀다. 정확한 세 항목의 순서를 보던 코드가 개수만 세도록 바뀌었다면 처음 문제는 여전히 남아 있을 수 있다.
+
 > [!tip]
 > 작게 시작한 시안도 외부에 열기 전에는 [[접근 제어]]와 실패 경로를 확인한다.
 
 ## 참고 자료
 
 - [Review AI-generated code - GitHub Docs · docs.github.com](https://docs.github.com/en/copilot/tutorials/review-ai-generated-code)
+- [NIST, Role-based Access Control](https://csrc.nist.gov/glossary/term/role_based_access_control)

@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 공개 순위가 높아져도 익힌 내용이 그대로라면 [[가치 포획]]이 일어났는지 살펴볼 수 있다.
 
+## 실패를 피하려는 이유도 다르다
+
+발표에 나서지 않은 두 학생이 있다. 한 사람은 친구들 앞에서 서툴게 보이고 싶지 않았고, 다른 사람은 꼭 알아야 할 내용을 빠뜨렸을까 봐 불안했다. 행동은 같지만 앞은 타인의 평가, 뒤는 스스로 정한 숙달 기준과 관계있다.
+
+그래서 목표를 볼 때는 ‘무엇과 비교하나’에 더해 ‘얻고 싶은 게 있나, 피하고 싶은 게 있나’도 따져 본다. 목표의 기준과 접근·회피 방향을 따로 놓으면 결과가 비슷한 행동도 더 잘 설명할 수 있다.
+
 > [!memory]
 > [[숙달 목표]]와 수행 목표는 함께 있을 수 있다. [[의도적 수련]]을 위한 시간과 평가받는 시간을 나눠 볼 만하다.
 
 ## 참고 자료
 
 - [APA Dictionary of Psychology · dictionary.apa.org](https://dictionary.apa.org/need-for-achievement)
+- [Pre-K to 12 Teaching Principle: Motivation · apa.org](https://www.apa.org/ed/schools/teaching-learning/top-twenty/motivation)

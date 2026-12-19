@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 도착하는 순서대로 바로 처리하면 원래 순서가 중요한 자료에서 문제가 생길 수 있다. [[리액티브 프로그래밍]]의 연산을 고를 때도 동시 실행과 순서 보장을 구별한다.
 
+## 가장 많이 팔린 상품 열 개만 기억하면 될까?
+
+한 줄씩 읽으며 판매 수량을 더하면 주문 전체를 저장하지 않아도 된다. 하지만 상품마다 정확한 누적 판매량을 구한다면 서로 다른 상품의 수에 따라 기억할 값도 늘어난다.
+
+지금 순위 밖에 있다는 이유로 상품 하나를 버리면 뒤늦게 주문이 몰렸을 때 버린 수량만큼 틀린다. 최근 한 시간처럼 [[윈도잉]]으로 기간을 한정하거나, 메모리 한도가 엄격하다면 어느 정도의 근삿값을 허용할지 정한다.
+
 > [!tip]
 > 시간별 집계에는 구간을 자르는 [[윈도잉]]과 뒤늦은 자료를 받을 기준이 필요하다.
 
 ## 참고 자료
 
 - [Backpressuring in Streams · nodejs.org](https://nodejs.org/learn/modules/backpressuring-in-streams)
+- [beam.apache.org · Windowing](https://beam.apache.org/documentation/programming-guide/)

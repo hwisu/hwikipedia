@@ -24,9 +24,16 @@ updated: "2026-12-19"
 
 [[LLM 기반 로봇 학습 데이터 생성]]에서 LLM이 '컵을 들어 올린다'고 계획할 수는 있지만, 실제로 충돌을 피할지는 플래너와 로봇 제어기가 검증해야 한다. 반대로 [[로봇 정책]]은 환경에 따라 곧바로 행동을 생성하는 데 유용할 수 있다. 두 방법은 함께 쓰일 수도 있다.
 
+## 두 끝점은 멀쩡한데 중간에 부딪친다
+
+로봇팔이 책상 턱 바로 앞에서 멈췄다. 다음에 검사한 자세는 턱 뒤쪽이라면, 두 자세 모두 충돌이 없어도 사이를 잇는 동안 팔꿈치가 턱을 통과할 수 있다. 경로의 점만 검사한 경우 생기는 빈틈이다.
+
+중간 자세를 더 잘게 검사하면 놓칠 가능성은 줄지만 계산량이 늘어난다. 좁은 틈을 지나갈 때는 관절 각도가 조금만 달라져도 긴 팔의 끝이 크게 움직일 수 있어, 점 사이의 간격을 고르는 기준도 중요하다.
+
 > [!memory]
 > 목표 자세가 목적지라면 모션 플래닝은 목적지까지 안전하게 갈 길을 찾는 일이다.
 
 ## 참고 자료
 
 - [Modern Robotics — Chapter 10: Motion Planning](https://modernrobotics.northwestern.edu/chapters/chapter10/)
+- [10.2.1. C-Space Obstacles – Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-2-c-space-obstacles/)

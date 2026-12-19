@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[시각 문해력]]이 필요한 그림책은 한 문장도 없는 장면에서 시간을 오래 쓰기도 한다. 읽은 단어 수로는 이 과정을 재기 어렵다.
 
+## 같은 글을 읽었다고 할 때
+
+한 집단은 글 전체를 천천히 읽고 다른 집단은 제목과 첫 문장만 훑었다고 하자. ‘무슨 분야의 글인가’라는 질문에는 두 집단이 비슷하게 대답할 수 있다. 하지만 결론이 성립하지 않는 예외를 고르라고 하면 건너뛴 단락이 중요해진다.
+
+읽기 속도를 비교하는 실험이라면 읽은 분량과 시간 옆에 어떤 문제로 이해를 평가했는지 적어야 한다. 요지 파악, 세부 정보 회상, 새로운 상황에 규칙을 적용하는 일은 서로 다른 요구를 한다.
+
 > [!tip]
 > [[작업 기억]]에 남은 단어 수보다 덮은 다음 문단 사이의 이유를 설명할 수 있는지 확인한다.
 
 ## 참고 자료
 
 - [So Much to Read, So Little Time: How Do We Read, and Can Speed Reading Help? · pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/26769745/)
+- [Reading Techniques - How to Enhance Academic Skills · UoPeople · uopeople.edu](https://www.uopeople.edu/blog/reading-techniques/)

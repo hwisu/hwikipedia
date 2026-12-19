@@ -22,9 +22,16 @@ updated: "2026-12-19"
 
 전동 공구로 볼트를 조이는 경우를 보자. [[체결 토크]]가 목표에 도달해도 마찰이 달라지면 부품을 실제로 누르는 힘은 달라질 수 있다. 어떤 값을 제어하는지부터 정해야 하는 이유다.
 
+## 늦게 온 측정값을 믿으면?
+
+수도꼭지를 돌리고 한참 뒤에야 물 온도가 바뀌는 샤워기를 떠올려 보자. 아직 차갑다고 손잡이를 여러 번 더 돌리면 앞선 조절의 효과가 뒤늦게 몰려온다. 오차를 계속 읽고 바로잡았는데 오히려 출렁이는 셈이다.
+
+로봇도 카메라 노출, 영상 전송, 모델 계산, 모터 반응에 시간이 든다. 초당 명령을 몇 번 보냈는지와 명령에 반영된 측정값이 몇 초 전 것인지를 함께 기록하면 어느 구간의 지연이 큰지 찾기 쉽다.
+
 > [!memory]
 > [[피드백 루프]]를 찾을 때는 무엇을 측정하고 어느 입력을 얼마나 자주 바꾸는지 따라가 보면 된다.
 
 ## 참고 자료
 
 - [Modern Robotics, Robot Control](https://modernrobotics.northwestern.edu/chapters/chapter11/)
+- [CTMS, Introduction to PID Controller Design](https://ctms.engin.umich.edu/CTMS/index.php?example=Introduction&section=ControlPID)

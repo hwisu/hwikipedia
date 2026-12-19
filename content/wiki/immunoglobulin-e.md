@@ -20,9 +20,17 @@ updated: "2026-12-19"
 
 검사 대상은 당사자가 어떤 상황에서 불편을 느끼는지에 따라 달라진다. [[질문 설계]]에서 노출 시점과 증상 발생 시점을 따로 묻는 이유다.
 
+## 항체가 맡는 일과 세포가 맡는 일
+
+IgE 분자는 한쪽으로 특정 물질을 알아보고 다른 쪽으로 세포 표면의 수용체에 결합한다. 꽃가루 성분이 이웃한 IgE를 이어 주면 세포 쪽에서 신호를 처리해 여러 물질을 내보낼 수 있다. 이때 항체가 직접 히스타민을 만드는 것은 아니다.
+
+혈액검사로 특정 물질에 반응하는 항체를 찾았더라도 어느 조직에서 어느 정도 반응이 일어났는지는 그 숫자에 적혀 있지 않다. 증상이 나타난 장소와 시간, 노출 경위를 따로 살피는 까닭이다.
+
 > [!tip]
 > 검사표의 총 IgE와 특정 물질에 반응하는 특이 IgE는 서로 다른 항목이다.
 
 ## 참고 자료
 
 - [AAAAI, Immunoglobulin E · aaaai.org](https://www.aaaai.org/tools-for-the-public/allergy,-asthma-immunology-glossary/immunoglobulin-e-%28ige%29-defined)
+- [Food Allergy · AAAAI · aaaai.org](https://www.aaaai.org/tools-for-the-public/conditions-library/allergies/food-allergy-ttr)
+- [Allergy, Anaphylaxis, and Nonallergic Hypersensitivity: IgE, Mast Cells, and Beyond · pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC9841766/)

@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 같은 행동이 나이와 관계에 따라 다른 뜻을 가질 수 있다. [[친밀성과 사회 규범]]을 함께 보면 문화적으로 배운 기대를 개인 특성으로 오해할 가능성이 줄어든다.
 
+## 헤어졌을 때보다 다시 만났을 때
+
+애착을 연구하는 낯선 상황 절차에서는 놀이와 짧은 분리, 재회가 이어진다. 아이가 헤어질 때 울었는지 하나만 세지 않는다. 다시 만났을 때 접촉을 구하는지, 위안을 받은 뒤 탐색을 이어 가는지도 관찰한다.
+
+같은 울음이라도 새로운 방에 놀랐을 때와 보호자가 떠났을 때의 맥락은 다르다. 관찰 순서와 연령, 평가 기준을 맞춘 연구 절차에서 나온 분류를 일상에서 한 번 본 행동에 바로 옮기기 어려운 이유다.
+
 > [!memory]
 > 한 번의 반응만으로 관계 전체를 유형화하기 어렵다. [[기질과 성격]]처럼 개인차를 보는 관점과도 구별한다.
 
 ## 참고 자료
 
 - [attachment theory – APA Dictionary of Psychology · dictionary.apa.org](https://dictionary.apa.org/attachment-theory)
+- [Parent-Child Attachment: A Principle-Based Concept Analysis · pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC8216337/)

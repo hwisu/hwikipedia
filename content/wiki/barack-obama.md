@@ -24,6 +24,12 @@ updated: "2026-12-19"
 
 오바마가 제시한 정치의 가능성은 권력의 제한과 시민의 권리에 관한 [[미국 헌법]]의 전통, 시민의 의견이 형성되는 [[공론장]]과 함께 볼 수 있다.
 
+## 상원의원과 대통령이 법을 만나는 자리
+
+오바마는 2005년부터 2008년까지 일리노이주 연방 상원의원이었다. 《[[담대한 희망]]》을 집필하던 때는 의회 안에서 법안의 내용을 조율하고 표결에 참여할 수 있는 위치였다. 대통령에 취임한 뒤인 2010년 3월 23일에는 건강보험개혁법에 서명했다.
+
+두 시점의 발언을 비교하려면 누가 무엇을 결정할 수 있었는지도 함께 살펴야 한다. 정책을 제안한 사람, 양원에서 법안을 가결한 의원들, 마지막에 서명한 대통령의 역할을 [[미국 헌법]]에 적힌 입법 순서 위에 놓으면 차이가 보인다.
+
 > [!memory]
 > 《담대한 희망》은 대통령 재임기가 아니라 대통령이 되기 전 정치에 대해 품었던 문제의식을 기록한 책이다.
 
@@ -31,3 +37,6 @@ updated: "2026-12-19"
 
 - [Barack Obama Presidential Library — President Barack Obama](https://www.obamalibrary.gov/obamas/president-barack-obama)
 - [The Audacity of Hope — 저자 서문 발췌](https://www.penguinrandomhouse.ca/books/123913/the-audacity-of-hope-by-barack-obama/9780307237705/excerpt)
+- [미국 연방 상원, 일리노이주 역대 상원의원](https://www.senate.gov/states/IL/senators.shtml)
+- [오바마 백악관 기록, 건강보험개혁법 서명 6개월](https://obamawhitehouse.archives.gov/realitycheck/node/21062)
+- [미국 국립문서기록관리청, 헌법 원문](https://www.archives.gov/founding-docs/constitution-transcript)

@@ -24,6 +24,12 @@ GPL은 판매를 허용한다. 사본을 산 사람도 조건을 지키며 다�
 
 가령 [[ROS 2]]를 이용한 장치를 배포한다면 생태계 이름만 보고 판단할 수 없다. 실제로 묶어 보내는 각 패키지의 라이선스를 확인해야 한다.
 
+## 같은 프로그램의 두 판본
+
+개발자가 받은 원본은 1.0이고 고객에게 보낸 설치 파일에는 오류 두 개를 고친 코드가 들어 있다고 하자. 고객이 원본 저장소에 접근할 수 있어도 그곳에 수정한 부분이 없다면 받은 프로그램을 그대로 검토하기 어렵다.
+
+그래서 실제로 배포한 파일을 기준으로 버전과 수정 내용, 빌드에 필요한 스크립트, 동봉한 고지를 짝지어 둔다. GPLv3의 대응 소스 범위를 확인할 때도 ‘우리는 오픈소스를 쓴다’는 설명보다 이 목록에서 출발하는 편이 정확하다.
+
 > [!memory]
 > [[오픈소스 거버넌스]]가 정하는 변경 승인 절차와도 구별된다. 수정할 권리를 얻어도 원본 프로젝트가 그 변경을 채택할 의무는 없다.
 
@@ -31,3 +37,4 @@ GPL은 판매를 허용한다. 사본을 산 사람도 조건을 지키며 다�
 
 - [GNU, GNU General Public License](https://www.gnu.org/copyleft/gpl.html)
 - [GNU General Public License v3.0](https://choosealicense.com/licenses/gpl-3.0/)
+- [GNU Affero General Public License version 3, SPDX](https://spdx.org/licenses/AGPL-3.0-or-later.html)

@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 실수 이후에 어떤 대화가 이어지는지는 [[비자아적 프로그래밍]]에서도 드러난다. 작성자에게 책임을 묻는 방법과 오류를 재현하는 방법은 구분할 수 있다.
 
+## 잘할 거라는 기대와 말해 줄 거라는 기대
+
+한 동료가 실수 없이 배포할 거라는 믿음과 일정에 못 맞추게 되면 미리 알려 줄 거라는 믿음은 구별할 수 있다. 일정을 놓쳤다고 둘을 한꺼번에 낮게 평가하면 앞으로 무엇을 바꿔야 하는지 흐려진다.
+
+어려운 점을 이미 알렸는데도 아무도 응답하지 않았다면 보고자가 더 일찍 말하는 것만으로 해결되지는 않는다. 언제 신호를 알아봤고 누가 대응을 맡았으며 결과를 언제 공유했는지 함께 살펴야 한다.
+
 > [!memory]
 > 의견을 내도 대인관계의 위험이 작다고 느끼는 [[심리적 안전감]]과 관련된다. [[팀 회고]] 직후의 반응만큼 다음 주의 행동이 중요하다.
 
 ## 참고 자료
 
 - [Understand team effectiveness · rework.withgoogle.com](https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness)
+- [Edmondson, Managing the risk of learning](https://www.hbs.edu/ris/Publication%20Files/02-062_0b5726a8-443d-4629-9e75-736679b870fc.pdf#page=1)

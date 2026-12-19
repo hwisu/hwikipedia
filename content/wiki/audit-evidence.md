@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 원인 조사용 [[실행 추적]]을 증거로 활용하려면 누락된 호출이 있는지와 수집 시각의 기준이 무엇인지 설명할 수 있어야 한다.
 
+## 빠진 기록을 찾는 출발점
+
+승인 명부에서 열 건을 뽑아 배포 기록을 대조하면 승인한 내용이 실제로 나갔는지 확인할 수 있다. 그런데 이 방법으로는 승인 명부에 처음부터 없었던 배포를 뽑을 수 없다.
+
+승인 없는 배포를 찾고 싶다면 실제 배포 목록에서 시작해 거꾸로 올라간다. 이때도 수동 배포가 [[감사 로그]]에 잡히는지와 기록 수집이 중단된 시간이 있었는지부터 살핀다.
+
 > [!memory]
 > [[배포 자동화]]의 [[감사 로그]]가 많아도 누가 바꿀 수 있는지 모르면 신뢰도를 가늠하기 어렵다.
 
 ## 참고 자료
 
 - [AS 1105: Audit Evidence · pcaobus.org](https://pcaobus.org/oversight/standards/auditing-standards/details/as1105)
+- [kubernetes.io · Audit Log](https://kubernetes.io/ko/docs/tasks/debug/debug-cluster/audit/)

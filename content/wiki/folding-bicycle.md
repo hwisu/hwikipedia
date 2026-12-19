@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[자전거 구동계]]가 접히는 쪽을 보면 체인과 옷이 닿을지, 바퀴를 굴려 이동할 수 있을지도 짐작할 수 있다.
 
+## 접힌 부피와 통과할 수 있는 틈
+
+접힌 두 자전거의 가로·세로·높이가 각각 60×60×30cm, 90×40×30cm라고 하자. 둘을 둘러싸는 직육면체의 부피는 모두 108L다. 그런데 폭 65cm, 높이 65cm, 깊이 35cm인 칸에 똑바로 세워 넣을 때 두 번째는 긴 변이 걸린다.
+
+접힌 뒤 손잡이가 되는 곳과 바닥에 닿는 바퀴가 어디인지도 중요하다. 같은 무게여도 들었을 때 한쪽이 기울면 몸에 닿기 쉽고 좁은 통로에서 방향을 바꾸는 데 더 넓은 공간이 필요하다.
+
 > [!memory]
 > 보관할 곳의 문폭과 깊이를 각각 잰다. [[자전거 타이어 규격]]을 바꾸면 접힌 바퀴 사이의 틈도 달라질 수 있다.
 
 ## 참고 자료
 
 - [Brompton C Line · global.brompton.com](https://global.brompton.com/c-line)
+- [The Brompton folding bike maintenance guide · Brompton UK · brompton.com](https://www.brompton.com/stories/guides/folding-bike-maintenance-guide)

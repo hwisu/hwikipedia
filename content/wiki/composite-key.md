@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 조합의 의미는 [[관계형 데이터 모델링]]에서 정한다. 지점 안에서만 고유한 회원 번호라면 지점 번호를 떼어 낸 순간 다른 사람이 같은 키를 갖는다.
 
+## 두 번호를 이어 붙이면 될까?
+
+지점 1의 고객 23과 지점 12의 고객 3을 글자로 그냥 이어 붙이면 모두 123이다. 데이터베이스에서 두 열로 구별한 대상을 캐시에 넣는 순간 같은 손님으로 취급하는 셈이다.
+
+각 값을 별도 자리로 보관하거나 자료형과 값의 경계를 보존하는 형식으로 [[직렬화]]하면 이런 혼동을 줄일 수 있다. 구분자 하나만 붙이는 방식이라면 실제 값에도 그 문자가 들어올 수 있는지 확인해야 한다.
+
 > [!memory]
 > [[DataLoader]]의 캐시 키도 두 값을 모두 구별해야 한다.
 
 ## 참고 자료
 
 - [PostgreSQL: Documentation: 19: 5.5. Constraints · postgresql.org](https://www.postgresql.org/docs/current/ddl-constraints.html)
+- [postgresql.org · Tuple](https://www.postgresql.org/docs/17/functions-comparisons.html)

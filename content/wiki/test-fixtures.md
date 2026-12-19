@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[테스트 대역]]이 성공을 돌려주도록 해 놓은 상태에서 실패 경로를 검사하면 검사 자체가 엉뚱해진다. 기본값이 무엇인지 읽을 수 있어야 한다.
 
+## 공통으로 쓰는 값은 어디까지 둘까?
+
+일반 회원과 유료 회원의 배송료를 비교하는 검사에서 회원 등급이 공통 준비 함수 안에 숨어 있으면 왜 결과가 다른지 알려고 매번 그 함수까지 열어 봐야 한다. 반면 두 검사에 꼭 필요한 주소의 세부 항목은 매번 펼쳐 놓으면 읽기 번거롭다.
+
+이름과 주소에는 평범한 기본값을 넣고, 달라지는 등급과 주문 금액은 검사 본문에서 지정해 보자. 준비 과정의 중복을 줄이면서 지금 시험하는 조건은 눈앞에 둘 수 있다.
+
 > [!memory]
 > [[테스트 대역]]을 써도 상태가 남을 수 있다. 준비와 정리를 한 쌍으로 두면 [[테스트 격리]]가 쉬워진다.
 
 ## 참고 자료
 
 - [About fixtures - pytest documentation · docs.pytest.org](https://docs.pytest.org/en/latest/explanation/fixtures.html?highlight=conftest.py)
+- [Playwright, Isolation](https://playwright.dev/docs/browser-contexts)

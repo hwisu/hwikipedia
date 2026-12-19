@@ -18,9 +18,16 @@ GraphQL로 받은 응답을 나뭇가지처럼 따라가 보자. 더 들어갈 �
 
 시간 값을 해석하는 규칙과 [[GraphQL 쿼리 비용]]은 별개의 문제다. 정확한 날짜 타입을 쓰면서도 조회 기간에 제한이 없으면 한 번에 수년 치를 요청할 수 있다.
 
+## ID와 Int는 왜 따로 둘까?
+
+회원 번호 42와 주문 수량 42는 모양은 같아도 쓰임이 다르다. GraphQL의 ID는 식별자를 나타내고 응답에서는 문자열로 내보낸다. Int는 부호가 있는 32비트 정수 범위를 갖는다.
+
+데이터베이스가 더 큰 정수를 담는다고 GraphQL의 Int 범위까지 넓어지지는 않는다. 큰 금액처럼 계산해야 하는 값이라면 식별자로 바꿔 부르는 대신 전송 형식과 허용 범위, 반올림 규칙을 명시한 스칼라를 따로 정할 수 있다.
+
 > [!memory]
 > 서버에 사용자 타입을 선언해도 클라이언트의 [[런타임 입력 검증]]이 자동으로 생기지는 않는다.
 
 ## 참고 자료
 
 - [GraphQL Custom Scalars · scalars.graphql.org](https://scalars.graphql.org/)
+- [spec.graphql.org · Serialization](https://spec.graphql.org/June2018/index.html#sec-Scalars)

@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[학습 목표와 수행 목표]]를 구분해 보면 읽는 힘을 기르는 일과 읽은 책 수를 보여 주는 일이 언제부터 서로 충돌했는지 짚어 볼 수 있다.
 
+## 틀린 측정값과 달라진 기준
+
+산행 기록 앱이 정상까지의 거리를 잘못 재면 측정 오류다. 반면 거리를 한 치의 오차도 없이 재더라도, 걷는 사람이 전망을 감상할 시간에 거리를 더 채워야 한다고 느낀다면 다른 문제가 생긴다. 무엇이 좋은 산행인지 판단하는 기준이 바뀌었다.
+
+둘을 가려 볼 한 가지 질문은 ‘기록에 남지 않아도 같은 길을 고를까?’다. 걷는 거리가 애초부터 훈련의 목표였다면 숫자를 충실히 따른 것만으로는 가치 포획이라 하기 어렵다.
+
 > [!tip]
 > [[보상 설계]]에도 닮은 문제가 있다. [[대리 지표]]가 올라도 원한 결과가 남았는지 따로 살핀다.
 
 ## 참고 자료
 
 - [C. Thi Nguyen, Value Capture · doi.org](https://doi.org/10.26556/jesp.v27i3.3048)
+- [Surrogate Endpoint Resources for Drug and Biologic Development · FDA · fda.gov](https://www.fda.gov/drugs/development-resources/surrogate-endpoint-resources-drug-and-biologic-development)

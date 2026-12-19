@@ -22,9 +22,16 @@ updated: "2026-12-19"
 
 익숙한 동작을 믿고 맡기는 데도 조건이 있다. [[전문가 직관]]이 언제 통하는지 따져 보듯, 그 동작을 익힌 환경과 지금 코트의 조건이 얼마나 비슷한지도 중요하다.
 
+## 평가를 빼면 무엇이 남을까?
+
+“백핸드가 형편없다”는 말은 열 번을 기록해도 다음에 무엇을 살펴볼지 알기 어렵다. “열 번 중 여섯 번이 베이스라인 뒤에 떨어졌다”로 바꿔 보자. 공이 얼마나 길게 갔고 어떤 공을 받을 때 길어졌는지 묻는 길이 열린다.
+
+평가를 잠시 미룬다고 목표까지 없애는 건 아니다. 코트 안에 깊게 보내겠다는 목표는 남겨 두고, 시도하는 동안은 공의 높이나 낙하지점에 주목한다. 한 묶음이 끝났을 때 결과를 모아 다음 연습에서 바꿀 조건을 고른다.
+
 > [!memory]
 > [[의도적 수련]]에서 동작을 나눠 고치는 시간과 실전에서 한 번에 이어 가는 시간은 맡은 일이 다르다.
 
 ## 참고 자료
 
 - [Penguin Random House, The Inner Game of Tennis](https://www.penguinrandomhouse.com/books/57757/the-inner-game-of-tennis-50th-anniversary-edition-by-w-timothy-gallwey/9780679778318/)
+- [Hatzigeorgiadis 외, Self-Talk and Sports Performance](https://pubmed.ncbi.nlm.nih.gov/26167788/)

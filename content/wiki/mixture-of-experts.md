@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 같은 크기의 밀집 모델과 비교할 때는 연산량을 맞춘 실험과 저장 용량을 맞춘 실험이 다르다. [[양자화]]까지 적용했다면 각 가중치의 표현 방식도 확인한다.
 
+## 가장 바쁜 전문가 한 명이 시간을 정한다
+
+토큰 여덟 개를 전문가 넷에게 하나씩 배정한다. 둘씩 나눠 받으면 동시에 두 개씩 처리하는 장치 넷이 한 번에 끝낼 수 있다. 배정이 5개, 1개, 1개, 1개라면 첫 장치는 세 차례가 필요하다. 나머지 장치가 쉬어도 결과를 기다리는 시간이 생긴다.
+
+Switch Transformer 연구에서는 한 전문가에 일이 몰리지 않도록 학습 때 별도의 점수를 쓴다. 고르게 배분하는 정도와 각 토큰에 맞는 계산을 골랐는지는 따로 봐야 한다.
+
 > [!memory]
 > [[모델 오프로딩]]을 쓰면 전문가가 자주 바뀔수록 전송을 기다릴 수 있다.
 
 ## 참고 자료
 
 - [Mixture of Experts Explained · huggingface.co](https://huggingface.co/blog/moe)
+- [Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity](https://arxiv.org/abs/2101.03961)

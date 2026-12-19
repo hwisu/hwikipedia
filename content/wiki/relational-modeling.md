@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 이 구조로 바꾸려면 예전 주소를 저자별로 모아야 한다. 같은 저자에게 서로 다른 주소가 남아 있을 때 어떤 값을 살릴지는 [[스키마 마이그레이션]] 전에 결정한다.
 
+## 현재 주소와 주문 당시 주소
+
+회원의 주소를 한 곳에서 관리하면 주소록을 고칠 때 편하다. 그런데 지난달 주문의 배송지를 현재 주소록에서 가져오면 이사한 뒤 옛 주문까지 새집으로 간 것처럼 보인다.
+
+주문을 접수한 순간의 배송지를 주문 쪽에 따로 보관하면 이 문제가 사라진다. 회원을 가리키는 [[외래 키]]는 그대로 둘 수 있다. 겉으로 똑같은 주소도 ‘지금 어디에 사는가’와 ‘어디로 보냈는가’는 서로 다른 사실이다.
+
 > [!memory]
 > 공저라면 연결 표에 책과 저자 번호를 [[복합 키]]로 둘 수 있다.
 
 ## 참고 자료
 
 - [PostgreSQL: Documentation: 19: 3.3. Foreign Keys · postgresql.org](https://www.postgresql.org/docs/current/tutorial-fk.html)
+- [postgresql.org · Foreign Key](https://www.postgresql.org/docs/current/ddl-constraints.html)

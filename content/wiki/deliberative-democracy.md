@@ -26,6 +26,12 @@ updated: "2026-12-19"
 
 서로의 말을 이해하는 데는 [[사회적 지능]]이, 같은 자료에서 왜 다른 결론을 얻었는지 밝히는 데는 [[논증]]을 검토하는 과정이 필요하다. 좋은 진행은 이 두 가지가 모두 가능하도록 시간을 배분한다.
 
+## 생각이 바뀌어야 성공일까?
+
+주차장을 공원으로 바꿀지 토론하다가 찬성 쪽은 야간 근무자의 주차 문제를, 반대 쪽은 아이들의 안전한 놀이 공간을 새로 알게 됐다고 하자. 최종 찬반 비율이 같아도 시간대별 공유 주차장과 공원을 함께 검토하는 대안이 생길 수 있다.
+
+토론 전후의 숫자만 보지 말고 참여자가 상대편의 근거를 설명할 수 있는지, 새로 나온 대안을 빠뜨리지 않았는지, 소수 의견이 최종 기록에 남았는지도 살핀다.
+
 > [!memory]
 > 숙의는 모두가 같은 의견을 갖게 만드는 일이 아니다. 서로 다른 의견이 어떤 근거 위에 서 있는지 충분히 검토하는 일이다.
 
@@ -33,3 +39,4 @@ updated: "2026-12-19"
 
 - [OECD — Innovative Citizen Participation and New Democratic Institutions (2020)](https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en.html)
 - [Stanford Encyclopedia of Philosophy — Jürgen Habermas](https://plato.stanford.edu/entries/habermas/)
+- [OECD, Innovative Citizen Participation and New Democratic Institutions](https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en/full-report.html)

@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 학습이 끝난 뒤에도 [[데이터 수명주기]]가 이어진다. 대용량 영상은 다른 곳으로 옮기더라도 그 영상을 가리키던 버전표까지 없애면 같은 실험을 재현하기 어렵다.
 
+## 센서 값이 비어 있는데도 검사를 통과한다면?
+
+거리 센서가 값을 못 받으면 0을 기록한다고 해 보자. ‘숫자인가’라는 검사만 거치면 이 값은 장애물이 코앞에 있는 장면과 뒤섞인다. 실패 표시를 따로 두고 장비별로 결측 비율이 급증한 시점을 찾으면 수집 문제와 환경 변화를 구별할 실마리가 생긴다.
+
+학습용 파일을 만들 때와 실제 로봇이 움직일 때 같은 기록을 한 번씩 통과시켜 보자. 첫 단계부터 둘의 단위가 센티미터와 미터로 갈렸다면 모델을 다시 훈련하기 전에 고칠 수 있다.
+
 > [!memory]
 > [[모델 평가]] 때는 가중치를 고정하고 입력만 바꿔 보면 원인을 좁힐 수 있다.
 
 ## 참고 자료
 
 - [Data validation using TFX Pipeline and TensorFlow Data Validation · tensorflow.org](https://www.tensorflow.org/tfx/tutorials/tfx/penguin_tfdv)
+- [OpenLineage, Object Model](https://openlineage.io/docs/spec/object-model/)

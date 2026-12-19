@@ -20,9 +20,16 @@ updated: "2026-12-19"
 
 수신자가 자기 상태를 들고 메시지를 하나씩 처리하게 만들 수도 있다. [[액터 모델]]에서는 누가 어떤 상태를 바꿀 수 있는지까지 정한다.
 
+## 구독은 언제부터 유효할까?
+
+저녁 여섯 시에 통계 서비스가 새로 구독을 만들었다. 낮에 발행한 주문까지 볼 수 있는지는 원본을 얼마나 오래 보관했고 이전 위치로 돌아갈 수 있는지에 달렸다. 연결만 해 두면 과거를 전부 받는다고 가정할 수 없다.
+
+이미 만들어 둔 구독에서 작업자만 한 시간 멈춘 경우는 또 다르다. 읽지 않은 메시지를 보관하는 구독이라면 복귀 뒤 밀린 일부터 받는다. 구독을 없앴다가 다시 만드는 일과 작업자를 재시작하는 일을 구별한다.
+
 > [!memory]
 > [[메시지 큐]]에서 작업을 나눠 갖는 일과 여러 곳에 복사해 보내는 [[팬아웃]]은 다르다.
 
 ## 참고 자료
 
 - [What is Pub/Sub and Pub/Sub Lite?  |  Google Cloud Documentation · docs.cloud.google.com](https://docs.cloud.google.com/pubsub/docs/pubsub_overview)
+- [docs.aws.amazon.com · Fan-out](https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html)

@@ -22,9 +22,16 @@ updated: "2026-12-19"
 
 예를 들어 완료 통지로 포인트를 지급한다면 지급 내역에 사건 번호의 중복을 막는 제약을 걸고, 내역과 잔액을 한 트랜잭션에서 바꿀 수 있다. [[비관적 잠금]]으로 처리 순서만 정해도 두 번째 지급 자체를 막아 주지는 않는다.
 
+## 같은 번호가 동시에 두 번 들어오면?
+
+서버 두 대가 거의 동시에 같은 주문을 받았다. 둘 다 ‘처리한 적 없음’을 읽은 다음 각각 결제를 시작한다면, 나중에 결과를 한 줄만 남겨도 실제 결제는 두 번 일어날 수 있다.
+
+하나의 [[멱등 키]]에 처리 권한을 얻는 동작을 먼저 한 번만 성공하게 만든다. 뒤따른 요청은 진행 중임을 알려 주거나 결과를 기다린다. 외부 결제까지 포함한다면 결제사에 넘긴 식별자를 남겨 중간에 끊긴 거래도 대조해야 한다.
+
 > [!memory]
 > [[메시지 큐]]에서 같은 사건을 다시 받는 경우도 있다. 중복 판정 기록을 지운 뒤 옛 메시지가 돌아오는 상황까지 살펴야 한다.
 
 ## 참고 자료
 
 - [AWS, Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+- [docs.stripe.com · Idempotency Key](https://docs.stripe.com/api/idempotent_requests)

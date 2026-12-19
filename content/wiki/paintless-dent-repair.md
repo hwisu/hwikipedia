@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 반사면의 작은 차이를 읽는 데는 [[지각 학습]]도 작용한다. 같은 패널을 조명 방향만 바꿔 관찰하면 표면의 흠과 넓은 굴곡을 구분하는 데 도움이 된다.
 
+## 같은 지름의 눌림도 난도가 다른 까닭
+
+문 가운데 넓고 얕게 들어간 자리와 차체의 날카로운 선을 가로질러 접힌 자리를 비교해 보자. 지름이 같아도 두 번째는 원래 선의 모양까지 복원해야 한다. 패널 뒤에 보강재가 있다면 같은 방향에서 접근하기도 어렵다.
+
+수리 전후를 비교할 때는 조명의 위치와 바라보는 각도를 맞춘다. 한쪽에서 선이 매끈하게 이어져도 다른 방향에서 잔물결이 보일 수 있다. 뒷면 보호층 확인 여부는 바깥 사진만으로 알 수 없어 수리 기록에서 따로 살펴본다.
+
 > [!tip]
 > 제조사별 허용 범위와 [[도막 손상]]을 확인한다. 같은 크기의 눌림도 패널 주변 부품과 재질에 따라 작업 조건이 달라진다.
 
 ## 참고 자료
 
 - [Rivian Position Statement: Paintless Dent Repair · rts.i-car.com](https://rts.i-car.com/crn-2106.html)
+- [What does I-CAR say about corrosion protection after paintless dent repair (PDR)? · rts.i-car.com](https://rts.i-car.com/10616.html)

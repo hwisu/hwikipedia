@@ -24,9 +24,16 @@ updated: "2026-12-19"
 
 [[끈기와 목표 포기]]를 고민할 때는 같은 연습을 더 하는 일과 연습할 대상을 다시 고르는 일을 구별해 보자. 두 선택 모두 긴 목표에 도움이 될 수 있다.
 
+## 연습 성적과 다음 날의 성적
+
+어려운 두 마디를 열 번 반복한 끝에 마지막 세 번을 정확히 쳤다고 하자. 열한 번째에 곧바로 다시 치는 시험은 방금 손에 남은 흐름까지 이용한다. 다음 날 악보의 다른 곳에서 시작해 같은 부분을 통과하는 시험은 요구가 다르다.
+
+틀린 음의 수만 세면 속도를 낮춰 실수를 줄였을 때도 실력이 는 것처럼 보인다. 박자를 같게 맞추고 첫 시도의 오류, 다시 고치는 데 걸린 시간, 앞뒤 구간을 잇는 상태를 따로 기록할 만하다.
+
 > [!memory]
 > 훈련 시간이 같아도 지도와 기회, 시작 조건은 다르다. [[재능과 환경]]을 논할 때 누적 시간 하나로 성취를 설명하기 어려운 이유다.
 
 ## 참고 자료
 
 - [Ericsson 외, The Role of Deliberate Practice in the Acquisition of Expert Performance](https://eric.ed.gov/?id=EJ471947)
+- [Distributed practice in verbal recall tasks: A review and quantitative synthesis. · pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/16719566/)

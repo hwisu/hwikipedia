@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 같은 장치 수라도 짧은 질문이 줄지어 오는 상황에는 [[연속 배칭]]이 더 큰 차이를 만들 수 있다. 장치를 늘리기 전 대기 시간과 계산 시간을 분리해 잰다.
 
+## 층을 나눠도 한 요청은 차례를 지킨다
+
+마흔 층 모델에서 앞 스무 층을 장치 A가, 뒤 스무 층을 장치 B가 맡았다. 첫 토큰을 계산하려면 B는 A의 중간 결과를 기다려야 한다. B가 계산을 끝내고 다음 토큰이 정해져야 같은 문장의 다음 단계도 시작할 수 있다.
+
+새 요청이 여럿 있다면 B가 첫 요청을 처리하는 사이 A는 둘째 요청을 맡을 수 있다. 두 구간의 소요 시간이 크게 다르면 빠른 쪽에 빈 시간이 생긴다. 층 수를 반씩 나누는 것과 처리 시간이 비슷하도록 나누는 건 별개다.
+
 > [!tip]
 > [[LLM 추론]]에서 한 요청의 지연과 전체 처리량을 따로 비교해야 하는 이유다.
 
 ## 참고 자료
 
 - [Parallelism and Scaling - vLLM · docs.vllm.ai](https://docs.vllm.ai/en/stable/serving/parallelism_scaling/)
+- [PyTorch, Tensor Parallelism](https://docs.pytorch.org/docs/stable/distributed.tensor.parallel)

@@ -20,6 +20,12 @@ updated: "2026-12-19"
 
 [[스티브 잔]]이 출연한 영화 《윔피 키드》는 제프 키니의 그림이 섞인 소설을 옮긴 사례다. 그레그의 일기에서 글과 삽화가 맡은 일을 영화가 어떻게 나눠 맡는지 비교해 볼 만하다.
 
+## 원작을 읽은 사람만 아는 사실
+
+소설에서 편지의 발신인이 마지막 장까지 비밀이라고 하자. 영화에서 같은 대목에 배우의 목소리를 얹으면 얼굴이 안 나와도 관객은 누구인지 알아챌 수 있다. 문장을 한 글자도 바꾸지 않았는데 반전의 시점이 앞당겨진다.
+
+받는 사람이 직접 편지를 읽게 하면 정체는 감출 수 있다. 대신 어디서 말을 더듬고 어떤 문장을 건너뛰는지에 따라 편지를 읽는 사람의 마음이 드러난다. 각색을 비교할 때는 사라진 대사와 함께 정보가 처음 공개되는 순간을 나란히 적어 볼 만하다.
+
 > [!memory]
 > 책에서는 [[페이지 넘김]]의 속도를 독자가 정한다. 영상에서는 편집이 기다림의 길이를 정한다.
 
@@ -27,3 +33,4 @@ updated: "2026-12-19"
 
 - [A Theory of Adaptation - 2nd Edition - Linda Hutcheon - Siobhan O'Flyn · routledge.com](https://www.routledge.com/A-Theory-ofAdaptation/Hutcheon/p/book/9780415539388)
 - [20th Century Studios, Diary of a Wimpy Kid](https://family.20thcenturystudios.com/movies/diary-of-a-wimpy-kid)
+- [Columbia Film Language Glossary, Voice-Over](https://filmglossary.ccnmtl.columbia.edu/term/voice-over/)

@@ -20,9 +20,16 @@ updated: "2026-12-19"
 
 회의록에 지역어를 표준어로 고치면서 머뭇거림이나 공손함의 정도까지 지워질 수 있다. [[역사 서술]]에서 발언의 원문과 편집한 기록을 구분해 읽는 이유다.
 
+## 어떤 말이 격식 있게 들리게 될까?
+
+방송과 교과서에서 한 가지 말투를 자주 접하면 청자는 그 말투에 익숙해진다. 발표자를 고를 때 익숙한 말투를 ‘공적인 자리에 어울린다’고 평가하면 다음 방송에서도 같은 말투를 접하게 된다. 관습이 스스로 근거를 만드는 [[피드백 루프]]다.
+
+이때 낯선 억양을 사용한 발표자가 같은 내용을 전달했는데도 신뢰도에서 낮은 점수를 받았다면 전달한 정보와 화자에 대한 평가를 분리해서 조사할 필요가 있다. 낯설다는 인상만으로 문법이 틀렸다고 말할 수는 없다.
+
 > [!memory]
 > [[공론장]]에서 특정 어법에 익숙한 사람의 발언만 진지하게 받아들여진다면 발언 기회가 같아도 [[사회적 배제]]가 생길 수 있다.
 
 ## 참고 자료
 
 - [Cambridge University Press, The Ideology of Standard English](https://www.cambridge.org/core/books/abs/new-cambridge-history-of-the-english-language/ideology-of-standard-english/126C37B89663D77430A2E3FE08994B75)
+- [Linguistic Profiling and the Listener’s Perception of Speakers’ Dialects · schwa.byu.edu](https://schwa.byu.edu/files/2022/04/Linguistic-Profiling-and-the-Listeners-Perception-of-Speakers-Dialects.pdf#page=1)

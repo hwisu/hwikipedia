@@ -24,6 +24,12 @@ updated: "2026-12-19"
 
 한 작가가 만든 인물이 여러 매체를 오갈 때는 두 가지 질문이 생긴다. 소설과 만화에서 같은 인물을 어떻게 다르게 보여 줄까? 또 [[미디어 프랜차이즈]]로 커졌을 때 누가 어떤 매체로 새 이야기를 만들 권리를 가질까?
 
+## 무민 골짜기에서 작은 섬으로
+
+얀손의 《여름의 책》(Sommarboken)에는 나이 든 할머니와 어린 손녀 소피아가 작은 섬에서 보내는 시간이 담겼다. 두 사람이 같은 섬에 있어도 각자 두려워하고 원하는 것이 달라, 사소한 대화 하나가 서로의 거리를 드러낸다.
+
+[[아동문학]]에서 익숙한 어린이의 시선이 있다고 해서 독자까지 어린이로 정해지는 건 아니다. 이 소설을 무민 이야기와 나란히 읽을 때는 서로 다른 성격을 가진 사람들이 한정된 공간에서 어떻게 혼자 있을 틈을 내는지 따라가 볼 만하다.
+
 > [!memory]
 > 무민을 만들었다는 사실 뒤에 화가, 소설가, 만화가로서의 토베 얀손이 있다.
 
@@ -31,3 +37,4 @@ updated: "2026-12-19"
 
 - [Moomin Museum — Tove Jansson](https://www.muumimuseo.fi/en/etusivu/the-museum/tove-jansson/)
 - [This is Finland — Tove Jansson and the Moomin Story](https://finland.fi/arts-culture/tove-jansson-and-the-moomin-story/)
+- [Moomin, The Summer Book](https://shop.moomin.com/products/the-summer-book)

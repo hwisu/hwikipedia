@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[유한 상태 기계]]로 각 액터의 행동을 표현하면 예약된 좌석이 다시 빈자리로 바뀌는 조건을 검토하기 좋다.
 
+## 답을 기다리는 동안 다른 일을 받는다면?
+
+한 액터가 재고를 확인한 뒤 결제 요청을 보내고 답이 올 때까지 자리를 비웠다. 이때 다른 주문 메시지를 받을 수 있다면 방금 본 재고가 결제 시점에도 그대로라는 보장은 없다.
+
+필요한 재고를 먼저 임시로 잡고 결제 번호를 기록해 둔다. 답은 별도 메시지로 받아 해당 번호가 여전히 대기 중일 때만 확정한다. 이렇게 하면 늦게 온 답과 이미 취소한 주문을 구별할 수 있다.
+
 > [!tip]
 > 두 줄을 함께 예약하려면 액터 사이의 합의가 필요하다. [[이벤트 순서]]도 다시 문제가 된다.
 
 ## 참고 자료
 
 - [What is an Actor? • Akka Documentation · doc.akka.io](https://doc.akka.io/libraries/akka-core/2.9/general/actors.html)
+- [doc.akka.io · Actor Mailbox](https://doc.akka.io/libraries/akka-core/2.10.1/typed/mailboxes.html)

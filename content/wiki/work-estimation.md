@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[교정과 교열]] 단계에서 문장이 늘어나면 조판과 재출력이 다시 필요할 수 있다. 재작업이 영향을 주는 마지막 일정을 찾아 여유를 둔다.
 
+## 한 장에 두 시간이면 열 장에 스무 시간일까?
+
+처음 두 시간 중 한 시간이 종이와 붓을 고르고 색을 맞추는 데 들었다고 하자. 준비를 한 번만 하고 나머지 장을 한 시간씩 끝낸다면 열 장에 열한 시간이다. 반대로 매번 종이가 마른 뒤 다음 색을 올려야 한다면 손을 움직인 시간보다 달력에서 더 많은 날이 필요하다.
+
+대표 장면을 고를 때도 빈 하늘이 많은 쪽 하나와 인물이 여럿 얽힌 쪽 하나를 따로 재 본다. 남은 원고에서 두 종류가 몇 장인지 세면 쉬운 첫 장의 속도를 마지막까지 그대로 곱하는 실수를 줄일 수 있다.
+
 > [!memory]
 > [[일러스트레이션 공모전]]에서 접수 마감과 실물 도착 마감을 구분하면 마지막으로 그릴 수 있는 날이 보인다.
 
 ## 참고 자료
 
 - [GAO-16-89G, Schedule Assessment Guide: Best Practices for Project Scheduled · gao.gov](https://www.gao.gov/assets/gao-16-89g.pdf#page=77)
+- [PMI, Going Beyond Critical Path Method](https://www.pmi.org/learning/library/going-beyond-critical-path-method-6297)

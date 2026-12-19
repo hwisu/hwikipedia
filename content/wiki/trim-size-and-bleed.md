@@ -20,9 +20,16 @@ updated: "2026-12-19"
 
 높이를 맞춰 가득 채우면 양옆이 잘린다. 전부 살리려면 위아래에 공간을 더해야 한다. [[원화 디지털화]] 때 가장자리까지 받아 두면 두 판형에 맞춰 [[장면 구성]]을 다시 할 여지가 생긴다.
 
+## 상자에 맞춘 표지와 책등이 있는 표지
+
+앞표지와 뒤표지의 완성 폭이 각각 150mm라고 하자. 두 장을 한 파일로 만드는 무선제본 책에서 책등 폭이 12mm라면 일단 펼친 폭은 312mm다. 여기에 바깥쪽 양 끝에 3mm씩 도련을 더하면 318mm가 된다.
+
+본문 쪽수가 늘거나 종이 두께를 바꾸면 책등 폭이 달라져 앞표지의 시작 위치도 움직인다. 날개가 있거나 표지를 싸서 붙이는 방식이라면 필요한 구간이 더 늘어난다. 완성 폭이 같은 책이라도 제작처의 최종 도면을 다시 받아야 하는 이유다.
+
 > [!tip]
 > [[아티스트 북]]이나 특수 제본 책이라면 일반적인 도련 수치보다 실제 제작 도면과 접은 견본을 먼저 확인한다.
 
 ## 참고 자료
 
 - [Adobe InDesign, Print bleed and slug areas](https://helpx.adobe.com/indesign/desktop/print/page-set-up-and-printer-marks/print-bleed-and-slug-areas.html)
+- [Amazon KDP, 재단 크기와 도련, 여백](https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6/)

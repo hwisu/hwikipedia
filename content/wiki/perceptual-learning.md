@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[퀸트 부흐홀츠]]의 그림을 나란히 놓고 빛이 들어오는 위치만 찾아보는 식으로 시각적인 연습도 설계할 수 있다.
 
+## 정답을 외운 걸까, 차이를 배운 걸까?
+
+한 화가의 그림 스무 점으로 연습한 뒤 같은 그림에서 작가를 잘 맞히는 것은 제목과 이미지를 외운 결과일 수도 있다. 처음 보는 작품에서도 붓질이나 구도의 단서를 이용하는지 확인하면 더 멀리 나아갈 수 있다.
+
+이때 한 작가의 작품만 누렇게 변색된 종이로 보여 줬다면 종이 색이 정답을 알려 줬을 수 있다. 종이나 촬영 상태를 바꾼 자료로 다시 검사하면 실제로 배운 단서가 무엇인지 좁혀 볼 수 있다.
+
 > [!memory]
 > [[감각 적응]]은 지속되는 자극에 대한 반응 변화다. 연습 뒤에도 남는 [[변별 능력]]의 변화와 구분한다.
 
 ## 참고 자료
 
 - [Perceptual learning. · pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/30570213/)
+- [5.1 Sensation versus Perception - Psychology 2e · OpenStax · openstax.org](https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception)

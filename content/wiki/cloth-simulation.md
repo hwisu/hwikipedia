@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[로봇 시뮬레이션]]에서 천을 집을 때도 한 점을 옮겼다는 사실만으로 어디가 접힐지 알기 어렵다. 잡기 전 주름과 바닥의 마찰이 다음 모양을 바꾼다.
 
+## 잘 접히지만 잘 늘어나지 않는 천
+
+종이 한 장을 구부리면 양 끝 사이의 직선거리는 짧아져도 종이를 따라 잰 길이는 거의 같다. 천에서도 이웃한 점 사이가 늘어나는 정도와 이웃한 두 면이 서로 꺾이는 정도는 따로 조절할 수 있다.
+
+두 조건을 한꺼번에 단단하게 만들면 늘어나지는 않지만 판자처럼 뻣뻣해진다. 한쪽 가장자리를 고정하고 늘어뜨려 본 뒤 길이가 얼마나 변했는지, 주름이 얼마나 촘촘한지 따로 본다. 문제에 따라 손볼 값이 달라진다.
+
 > [!tip]
 > 접힌 천이 스스로를 통과하면 두께감이 사라진다. 바닥 충돌 외에 [[자기 충돌]]도 필요한 이유다.
 
 ## 참고 자료
 
 - [Adaptive Cloth Simulation · cs.cmu.edu](https://www.cs.cmu.edu/afs/cs/user/mjs/ftp/thesis-program/2003/wang.pdf#page=1)
+- [Collisions - Blender 5.2 LTS Manual](https://docs.blender.org/manual/en/5.2/physics/cloth/settings/collisions.html)

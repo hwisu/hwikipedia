@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 반복적으로 나타난 요구를 [[프로덕트 매니지먼트]]에 반영하려면 여러 고객이 공통으로 겪는 문제와 특정 고객의 운영 관행을 구분해야 한다.
 
+## 현장용 코드가 사라져도 남을 것
+
+한 고객의 자료를 처음 연결할 때는 개발자가 직접 누락된 값을 골라낼 수도 있다. 그러나 매번 담당자가 눈으로 대조해야만 돌아간다면 자료가 바뀌는 날마다 같은 지원이 필요해진다.
+
+현장에서 발견한 대표 오류를 작은 예제로 만들고, 받아들일 형식과 거절할 조건, 실패했을 때 다시 시작할 지점을 남긴다. 다음 고객이 같은 도구를 쓰지 않더라도 중복과 누락을 구별하는 판단 기준은 다른 연동에 재사용할 수 있다.
+
 > [!tip]
 > 회사마다 역할의 범위가 다르다. [[현장 관찰 연구]]부터 배포 뒤 운영까지 누가 맡는지 살핀다.
 
 ## 참고 자료
 
 - [Palantir Technologies - Forward Deployed Software Engineer · jobs.lever.co](https://jobs.lever.co/palantir/1bb19522-3936-4adc-9ced-c3df8b5900b9)
+- [AWS, SaaS Architecture Fundamentals](https://docs.aws.amazon.com/whitepapers/latest/saas-architecture-fundamentals/the-initial-motivation.html)

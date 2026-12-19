@@ -24,6 +24,12 @@ updated: "2026-12-19"
 
 오늘날 옛 인쇄물을 검색할 수 있는 자료로 옮길 때는 반대 방향의 문제가 생긴다. [[광학 문자 인식]]으로 글자를 되살려도 원래 지면의 단과 주석을 어떻게 읽어야 하는지는 따로 풀어야 한다.
 
+## 한 글자를 다시 쓰기 위해 필요한 일
+
+한 면에 같은 알파벳이 70번 나온다면 그 문자를 새긴 활자도 조판하는 동안 그만큼 필요하다. 한 벌을 갖춰 두었다고 모든 문장을 한꺼번에 짤 수 있는 건 아니다. 반대로 한 면을 다 찍고 나면 활자를 풀어 다음 면에서 다시 조합할 수 있다.
+
+같은 면을 백 장 찍을 때마다 첫 글자부터 다시 배열할 필요도 없다. 이 덕분에 조판할 때 잘못 끼운 글자는 그대로 여러 부에 반복될 수 있다. [[교정쇄]]를 보고 한 번 고치는 일이 뒤이어 찍힐 수많은 쪽을 바꾸는 이유다.
+
 > [!memory]
 > 구텐베르크를 기억할 때는 최초의 금속활자보다, 책을 반복해 생산하고 유통하는 체계가 발전했다는 점이 중요하다.
 
@@ -32,3 +38,5 @@ updated: "2026-12-19"
 - [Library of Congress — The Gutenberg Bible](https://www.loc.gov/exhibits/bibles/the-gutenberg-bible.html)
 - [Library of Congress — Gutenberg Bible Interactive](https://www.loc.gov/exhibits/bibles/interactives/gutenberg/index.html)
 - [UNESCO — Jikji, Memory of the World](https://www.unesco.org/en/memory-world/baegun-hwasang-chorok-buljo-jikji-simche-yojeol-volii-second-volume-anthology-great-buddhist-priests)
+- [미국 의회도서관, 구텐베르크 성서 연구 자료](https://guides.loc.gov/gutenberg/resources)
+- [프랑스국립도서관, 인쇄사의 보물 직지](https://www.bnf.fr/en/jikji-treasure-world-printing)

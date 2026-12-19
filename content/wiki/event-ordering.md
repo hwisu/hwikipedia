@@ -24,9 +24,16 @@ updated: "2026-12-19"
 
 [[이벤트 소싱]]에서는 같은 장부의 사건을 어떤 순서로 다시 적용하느냐에 따라 복원한 상태가 달라질 수 있다.
 
+## 하나의 순서를 정하는 일과 알아내는 일
+
+두 컴퓨터가 동시에 8번을 붙인 변경을 보냈다. 번호가 같을 때는 컴퓨터 이름이 앞인 쪽을 먼저 적용하자고 약속하면, 같은 기록을 모은 모든 복제본이 한 순서로 정렬할 수 있다.
+
+이렇게 결정한 순서는 둘이 실제로 그 순서대로 작업했다는 증거가 아니다. 서로 모른 채 마지막 한 좌석을 각각 배정했다면 어느 쪽을 인정할지와 나머지 손님에게 무엇을 안내할지를 따로 정해야 한다.
+
 > [!tip]
 > [[메시지 큐]]에 먼저 들어간 순서와 여러 작업자가 처리를 끝낸 순서도 다를 수 있다.
 
 ## 참고 자료
 
 - [Leslie Lamport, Time, Clocks, and the Ordering of Events in a Distributed System](https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system/)
+- [microsoft.com · Logical Clock](https://www.microsoft.com/en-us/research/wp-content/uploads/2014/03/time-clocks.pdf#page=1)

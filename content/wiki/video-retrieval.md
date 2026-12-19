@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 같은 장면도 [[비디오 코덱]]의 압축 구조에 따라 찾아낸 위치부터 바로 재생하기 어려울 수 있다. 찾는 시간과 재생을 시작하는 시간을 따로 잰다.
 
+## 검색에 성공했는데 다시 한참 찾아야 한다면
+
+축구 경기 90분에서 골 장면 하나를 찾는다. 경기 영상 자체가 맨 위에 떴다면 어느 경기인지 맞혔다. 그런데 재생 버튼을 누를 때마다 전반전 시작으로 돌아간다면 골 장면은 아직 찾지 못한 셈이다.
+
+정답이 60초에서 70초이고 검색기가 65초에서 75초를 골랐다고 하자. 겹치는 시간은 5초, 둘을 합쳐 차지하는 범위는 15초다. 이 비율은 3분의 1이다. 영상 순위를 따지는 일과 시작점과 끝점을 얼마나 잘 찾았는지 재는 일을 나눌 수 있다.
+
 > [!memory]
 > [[검색 증강 생성]]에 쓸 때는 영상 제목과 함께 찾은 구간의 시각을 남긴다.
 
 ## 참고 자료
 
 - [CLIP4Clip: An Empirical Study of CLIP for End to End Video Clip Retrieval · arxiv.org](https://arxiv.org/abs/2104.08860)
+- [Google Research, Multi-modal Transformer for Video Retrieval](https://research.google/pubs/multi-modal-transformer-for-video-retrieval/)

@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 폭이 늘면 [[접이식 자전거]]의 접힌 두 바퀴가 서로 닿거나 프레임에 간섭할 수 있다. 장착 지름이 같아도 실제 공간을 따로 확인해야 한다.
 
+## 바깥 지름은 어디에 쓸까?
+
+장착 지름이 622mm인 두 타이어라도 림 위로 올라온 높이가 다르면 바깥 지름이 달라진다. 단순 계산으로 양쪽에 30mm씩 더해지면 682mm, 40mm씩 더해지면 702mm다. 높이는 타이어 폭을 그대로 대입한 값이 아니라 가정한 값이다.
+
+바퀴 회전수로 거리를 재는 속도계에는 실제 한 바퀴가 굴러간 거리가 필요하다. 반면 림에 장착할 수 있는지는 비드가 앉는 지름을 봐야 한다. 같은 바퀴라도 용도에 따라 재야 할 곳이 다르다.
+
 > [!tip]
 > 같은 림에 맞아도 실제 폭은 달라질 수 있다. [[접이식 자전거]]에서는 주행 때와 접힌 뒤의 간격을 모두 본다.
 
 ## 참고 자료
 
 - [BICYCLE TIRES · schwalbe.com](https://www.schwalbe.com/media/32/85/58/1694006374/Schwalbe-TechInfo-2015_GB.pdf#page=5)
+- [Tire Sizes at Schwalbe · Schwalbe · schwalbe.com](https://www.schwalbe.com/en/technology-faq/tire-sizes/)

@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[게임 필]]을 보려면 프레임 수 표시를 가리고 버튼을 누른 뒤 캐릭터가 언제 움직이는지도 비교할 만하다.
 
+## 두 장 사이에서 처음 보이는 것들
+
+기둥 뒤에서 자동차가 나온다. 앞 장에는 자동차 앞부분만 보이고 뒤 장에서는 차체 절반이 드러난다. 중간 그림을 만들려면 어느 픽셀이 자동차를 따라 움직였고 어느 부분이 새로 나타난 배경인지 구분해야 한다.
+
+움직임을 잘못 이어 붙이면 가장자리에 잔상이 남거나 고정된 점수판이 뒤의 풍경과 함께 휘어 보일 수 있다. 느린 장면만 볼 때보다 시점을 빠르게 돌리며 얇은 난간과 글자를 동시에 볼 때 이런 차이가 드러나기 쉽다.
+
 > [!tip]
 > [[표시 지연]]과 움직임의 매끄러움은 따로 잰다. 갑자기 드러난 배경과 작은 글자도 비교할 만하다.
 
 ## 참고 자료
 
 - [NVIDIA DLSS · developer.nvidia.com](https://developer.nvidia.com/rtx/dlss?ncid=cont-990340-vt33)
+- [How To Reduce Lag - A Guide To Better System Latency](https://www.nvidia.com/en-us/geforce/guides/system-latency-optimization-guide/)

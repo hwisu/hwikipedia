@@ -46,6 +46,12 @@ updated: "2026-12-19"
 
 [[LLM 기반 로봇 학습 데이터 생성]]은 이렇게 시범을 확보하는 비용을 줄이는 문제와 맞닿아 있다. GR00T 같은 [[VLA 모델]]도 실제·합성 궤적을 비롯한 다양한 데이터를 이용한다. 행동 라벨 없이 영상만 있다면 [[역동역학 모델]]로 추정하는 접근도 있다.
 
+## 두 시범 사이의 평균이 위험할 때
+
+탁자 한가운데 기둥이 있고, 시범 절반은 왼쪽으로 돌아가며 나머지는 오른쪽으로 돌아간다고 하자. 똑같은 화면에서 손의 다음 위치 하나만 예측하게 하고 오차의 제곱을 줄이면 두 시범의 평균인 기둥 쪽을 가리킬 수 있다.
+
+한 번에 여러 동작을 예측하는 [[액션 청킹]]에서는 어느 쪽 길을 택했는지 구간 전체에 걸쳐 비교할 수 있다. 다만 묶음을 통째로 평균 내도 같은 문제가 남는다. 가능한 시범 중 한 경로를 일관되게 고르는지까지 확인해야 한다.
+
 > [!tip] 첫 실험에서 볼 것은 데이터 개수만이 아니다
 > 데이터를 몇 배로 불렸는지보다, 학습에 쓰지 않은 초기 배치에서 얼마나 성공하고 실패 뒤 얼마나 잘 복구하는지를 함께 봐야 한다. 현실에 적용할 계획이라면 [[Sim-to-Real]] 평가도 따로 해야 한다.
 
@@ -53,3 +59,4 @@ updated: "2026-12-19"
 
 - [Ross, Gordon, Bagnell — A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning (AISTATS 2011)](https://proceedings.mlr.press/v15/ross11a.html)
 - [MimicGen: A Data Generation System for Scalable Robot Learning using Human Demonstrations (CoRL 2023)](https://mimicgen.github.io/)
+- [Zhao et al., Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware](https://arxiv.org/abs/2304.13705)

@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[에스프레소 추출]]처럼 잔에 내리는 과정만 달라져도 같은 원두가 다르게 느껴진다. 원두의 차이를 보려면 추출 조건부터 맞춘다.
 
+## 라벨을 보기 전과 본 뒤
+
+같은 커피를 두고도 ‘복숭아 향이 강하다’, ‘이 향이 좋다’, ‘이 농장의 수확 방식에 값을 더 지불할 만하다’는 서로 다른 판단이다. 스페셜티커피협회(SCA)의 커피 가치 평가 체계도 감각 묘사와 품질 인상, 외부 정보를 나눠 기록한다.
+
+먼저 이름을 가린 채 맛과 향을 적고 나중에 가공 방식이나 생산 이력을 공개해 보자. 원두가 바뀌지 않았는데도 지불 의사가 달라졌다면 그 차이는 혀로 느낀 맛만으로 설명하기 어렵다.
+
 > [!memory]
 > [[지각 학습]]의 관점에서는 이름표를 가리고 다시 맛봤을 때도 같은 특징을 찾는지가 흥미롭다.
 
 ## 참고 자료
 
 - [What is Specialty Coffee — Specialty Coffee Association · sca.coffee](https://sca.coffee/what-is-specialty-coffee)
+- [Coffee Value Assessment — Specialty Coffee Association · sca.coffee](https://sca.coffee/value-assessment/)

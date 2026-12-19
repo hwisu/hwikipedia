@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 화면이 뜬 직후에는 요소가 없다가 잠시 뒤 생길 수 있다. [[브라우저 자동화]]에서 기다릴 조건과 찾은 값의 타입을 검사할 조건은 다르다.
 
+## 거짓으로 평가되는 값은 하나가 아니다
+
+배송료가 숫자이거나 아직 계산하지 않았을 때는 값이 없다고 해 보자. 자바스크립트에서 값이 참으로 평가되는지만 확인하면 배송료가 0인 무료 배송과 미계산 상태가 같은 쪽으로 들어간다.
+
+양쪽 모두 숫자로 계산할 수 있는지 묻고 싶었다면 ‘숫자인가’를 검사하고, 값이 정해졌는지만 알고 싶었다면 null이나 undefined인지 명시한다. 어느 쪽으로 갈라야 하는지는 검사 뒤에 할 일이 무엇인지에 따라 다르다.
+
 > [!memory]
 > [[타입 가드]]는 실행되는 검사다. [[타입 시스템]]에 값의 종류를 단언하기만 하면 실제 값은 바뀌지 않는다.
 
 ## 참고 자료
 
 - [TypeScript: Documentation - Narrowing · typescriptlang.org](https://www.typescriptlang.org/docs/handbook/2/narrowing)
+- [TypeScript, Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)

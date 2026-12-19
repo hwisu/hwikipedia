@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[경량 백패킹]]을 예로 들면 가벼운 짐은 걷기 위한 수단이지만 무게를 재고 장비를 고치는 일 자체가 즐거운 취미가 되기도 한다.
 
+## 쉬는 시간에 생긴 역할
+
+동호회에 처음 온 사람은 길을 따라 걷기만 한다. 나중에는 쉬운 코스를 고르고 일정을 짜고 처음 온 사람을 챙긴다. 일주일에 걷는 시간은 그대로여도 약속을 지켜야 하는 이유와 빠졌을 때 미치는 영향은 달라진다.
+
+이런 변화는 그 활동을 잠시 쉬게 됐을 때 더 잘 보인다. 걷는 일만 멈출 수도 있고 주말 대화 상대나 모임 안에서 맡던 역할까지 한꺼번에 줄어들 수도 있다. 여가에 들인 시간만으로는 후자의 빈자리를 재기 어렵다.
+
 > [!memory]
 > [[몰입]]은 한 번의 활동 중에도 생긴다. 정체성은 그 활동을 오랫동안 삶의 일부로 여기는지에 관한 질문이다.
 
 ## 참고 자료
 
 - [The Serious Leisure Perspective (SLP) - Welcome · seriousleisure.net](https://www.seriousleisure.net/)
+- [Concepts - The Serious Leisure Perspective (SLP) · seriousleisure.net](https://www.seriousleisure.net/concepts.html)

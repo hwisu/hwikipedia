@@ -24,9 +24,16 @@ updated: "2026-12-19"
 
 예를 들어 [[ROS 2]]에서 모터 명령과 관절 각도를 [[rosbag]]에 함께 기록해 보자. 두 기록의 시계가 어긋나면 실제로는 없던 모터의 지연까지 모델에 들어갈 수 있다.
 
+## 한 가지 속도만 보고는 구별하기 어렵다
+
+움직이는 동안 필요한 힘을 일정한 마찰력과 속도에 비례하는 저항의 합으로 설명한다고 하자. 매초 1m로만 움직인 기록에서는 두 힘이 각각 2N과 3N인 모형과 4N과 1N인 모형이 모두 5N을 예측한다.
+
+매초 2m로 움직였을 때의 예측은 각각 8N과 6N으로 갈린다. 같은 조건을 수백 번 더 기록하는 것보다 서로 다른 예측을 내는 실험을 설계하는 편이 두 모형을 구별하는 데 유리하다.
+
 > [!memory]
 > 시뮬레이터를 현실에 맞추는 것이 시스템 식별이고, 조금 틀린 시뮬레이터에서도 통하는 정책을 만드는 것이 도메인 랜덤화다.
 
 ## 참고 자료
 
 - [MIT OpenCourseWare — 6.435 System Identification](https://ocw.mit.edu/courses/6-435-system-identification-spring-2005/)
+- [Ch. 15 - Output Feedback (aka Pixels-to-Torques)](https://underactuated.mit.edu/output_feedback.html)

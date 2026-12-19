@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[이상 탐지]]에서 수천 개의 지표를 동시에 검사하면 지표 하나마다 드문 오경보도 전체에서는 자주 보일 수 있다.
 
+## 열 번의 기회가 한꺼번에 움직이면
+
+각자 10% 확률로 지각하는 열 명이 서로 독립적으로 움직이면 한 명 이상 지각할 확률은 1 − 0.9¹⁰으로 약 65%다. 이번에는 열 명이 같은 버스를 타고 그 버스가 늦는 날에만 모두 지각한다고 하자.
+
+버스가 늦을 확률이 10%라면 한 명 이상 지각할 확률도 10%다. 그런데 예상 지각 인원은 두 경우 모두 한 명이다. 한 번의 확률과 사람 수를 알아도 여러 사건이 한꺼번에 일어날 가능성을 모르면 ‘적어도 한 번’을 계산할 수 없다.
+
 > [!memory]
 > [[기댓값]]이 한 건이라고 꼭 한 번 나오는 것은 아니다. [[모델 평가]]에서도 비슷한 장면을 반복하면 독립 가정이 깨질 수 있다.
 
 ## 참고 자료
 
 - [10  The Binomial Distribution – STAT 414 · online.stat.psu.edu](https://online.stat.psu.edu/stat414/Lesson10)
+- [3  Probability Distributions – STAT 500 · Applied Statistics · online.stat.psu.edu](https://online.stat.psu.edu/stat500/Lesson03)

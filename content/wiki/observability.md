@@ -26,9 +26,17 @@ updated: "2026-12-19"
 
 [[합성 모니터링]]으로 일부러 주문을 넣어 본 기록과 실제 손님의 주문 기록을 나눠 두면 새벽처럼 거래가 뜸한 시간에도 장애를 구별하기 쉽다.
 
+## 지표에 붙이는 꼬리표의 비용
+
+요청을 경로 20개, 상태 코드 5개, 지역 3개로 나누면 최대 300개 조합이다. 여기에 회원 번호 10만 개를 붙이면 가능한 조합만 3천만 개가 된다. 실제 저장량은 그중 몇 조합이 나타나는지에 달렸다.
+
+요청별 원인을 찾을 정보는 추적 기록이나 접근을 제한한 로그에 두고, 지표에는 경로 유형처럼 경우의 수가 작은 값을 남기는 식으로 나눈다. 주문 번호까지 들어간 주소와 주문 상세라는 경로 이름의 차이다.
+
 > [!tip]
 > 요청 본문 전체를 남기기 전에 시간, 상태, 처리 단계만으로 답할 수 있는 질문부터 확인한다. [[BYOK]]에 쓰는 키는 로그에 남기지 않는다.
 
 ## 참고 자료
 
 - [OpenTelemetry, Observability primer](https://opentelemetry.io/docs/concepts/observability-primer/)
+- [opentelemetry.io · OTel](https://opentelemetry.io/docs/what-is-opentelemetry/)
+- [OpenTelemetry, HTTP metrics](https://opentelemetry.io/docs/specs/semconv/http/http-metrics/)

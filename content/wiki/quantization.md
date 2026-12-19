@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 전체 가중치가 큰 [[전문가 혼합 모델]]에서는 사용 빈도가 낮은 부분도 자리를 차지한다. 용량을 재려면 실제 파일 크기와 실행 중 최고 점유량을 함께 기록한다.
 
+## 드문 큰 값 하나가 눈금을 바꾼다
+
+백 개의 값이 대부분 −1에서 1 사이인데 하나만 100이라고 하자. 가장 큰 절댓값을 127에 대응시키면 한 칸이 약 0.79가 된다. 0.1과 0.2는 둘 다 0으로 반올림된다. 작은 값들끼리만 묶어 1을 127에 대응시키면 한 칸은 약 0.0079다.
+
+묶음을 작게 나누면 이렇게 오차를 줄일 여지가 생긴다. 대신 각 묶음의 눈금 정보를 저장하고 연산하는 비용이 든다. 몇 비트인지와 함께 몇 개의 값이 같은 눈금을 공유하는지 봐야 한다.
+
 > [!memory]
 > [[LLM 추론]]이 빨라지는지는 해당 장치가 그 표현으로 바로 계산할 수 있는지에 달렸다.
 
 ## 참고 자료
 
 - [Overview · Hugging Face · huggingface.co](https://huggingface.co/docs/transformers/quantization/overview)
+- [ONNX, QuantizeLinear](https://onnx.ai/onnx/operators/onnx__QuantizeLinear.html)

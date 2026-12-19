@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 터널을 통과한 다음 업무 시스템이 별도로 [[상호 TLS]]를 요구할 수도 있다. 네트워크 경로와 접속 장치 확인은 맡은 역할이 다르다.
 
+## 접속 표시는 뜨는데 주소가 안 열린다면?
+
+사내 자료실을 여는 데에는 우선 그 이름을 주소로 바꾸는 일이 필요하다. 회사 안에서만 아는 이름을 외부 DNS 서버에 물었다면 터널이 정상이어도 목적지를 모른다.
+
+이름을 올바르게 풀었다면 그 주소가 어느 경로에 걸리는지, 목적지에서 기기로 답을 돌려보낼 길이 있는지 살핀다. 특히 [[분할 터널링]]에서는 사내망과 현재 연결한 망이 같은 주소 대역을 쓰는지도 확인할 만하다.
+
 > [!tip]
 > [[IP 주소와 CIDR]]로 어떤 대역이 터널을 쓰는지 확인한다. 터널 밖의 연결까지 보호되는 것은 아니다.
 
 ## 참고 자료
 
 - [What is a VPN? · cloudflare.com](https://www.cloudflare.com/learning/access-management/what-is-a-vpn/)
+- [learn.microsoft.com · Split Tunneling](https://learn.microsoft.com/windows/security/operating-system-security/network-security/vpn/vpn-routing)

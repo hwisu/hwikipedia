@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 같은 자료로 서로 다른 질문을 받을 때와 매번 다른 자료를 길게 요약할 때를 나눠 측정한다. [[추측 디코딩]]을 실험할 때도 이 구분을 유지해야 결과를 비교하기 쉽다.
 
+## 캐시가 맞아도 답이 늦을 때
+
+공통 설명서 8천 토큰과 질문 2천 토큰을 함께 보낸다. 앞 8천 토큰의 계산을 재사용해도 새 질문을 읽고 답을 이어 쓰는 시간은 남는다. 답이 길면 입력의 80%가 일치해도 전체 시간이 80% 줄지 않는다.
+
+반복 실험에서는 첫 요청과 그 직후의 요청을 나눈다. 다른 사용자의 요청이 많이 들어와 저장 공간에서 밀려난 뒤에도 다시 재 보면, 일치할 수 있는 분량과 실제로 남아 있던 분량의 차이가 드러난다.
+
 > [!memory]
 > 답변은 새로 생성한다. 질문의 뜻이 비슷해도 앞부분이 다르면 이 방식의 이득은 작다.
 
 ## 참고 자료
 
 - [Prompt caching · developers.openai.com](https://developers.openai.com/api/docs/guides/prompt-caching/)
+- [Automatic Prefix Caching - vLLM](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/)

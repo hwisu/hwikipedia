@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 팀의 [[AI 도구 사용 정책]]과 출품처의 규정이 다르면 같은 시안이라도 허용되는 사용 범위가 달라진다. 기획 참고용과 최종 제출물을 구분해 둔다.
 
+## 연작에서 무엇을 고정하고 무엇을 바꿀까?
+
+첫 장에서 인물이 왼손으로 우산을 들고 오른손에 편지를 쥐었다. 다음 장의 그림을 뒤집어 구도를 맞추자 두 물건이 손을 바꿨다. 얼굴이 꼭 닮았어도 장면 사이의 행동은 어긋난다.
+
+장면마다 인물이 가진 물건, 몸의 방향, 시선이 닿는 대상을 표로 놓고 의도한 변화에만 표시를 해 둔다. 원안과 수정본을 짝지어 저장하면 어떤 선택을 유지하려고 다시 그렸는지 다음 장을 작업할 때 확인할 수 있다.
+
 > [!memory]
 > 미국 저작권청의 창작 기여 논의와 [[일러스트레이션 공모전]]의 도구 허용 규정은 서로 다른 기준이다.
 
 ## 참고 자료
 
 - [NewsNet Issue 1060 · copyright.gov](https://www.copyright.gov/newsnet/2025/1060.html)
+- [Content Credentials :: C2PA Specifications](https://spec.c2pa.org/specifications/specifications/2.5/specs/ContentCredentials.html)

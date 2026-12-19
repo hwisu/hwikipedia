@@ -22,9 +22,16 @@ updated: "2026-12-19"
 
 움직임까지 담을 때는 무엇이 선명하게 남고 무엇이 흐려지는지도 시선을 이끈다. [[모션 블러]]가 빠르게 지나간 물체의 방향을 드러내는 경우다.
 
+## 색을 지우고 윤곽만 남겨 보면
+
+두 사람과 화분을 검은 실루엣으로 칠해 보자. 받는 사람의 손끝이 난간의 윗선에 정확히 닿아 있으면 손이 난간 위에 놓인 것처럼 보일 수 있다. 뒤에 있는 선 하나가 앞에서 일어나는 동작의 뜻을 바꾼다.
+
+이때는 손가락을 더 세밀하게 그리기 전에 난간의 높이를 조금 낮춘 판본과 손이 난간을 분명히 가리는 판본을 만들어 볼 수 있다. 작은 화면에서도 손과 화분의 앞뒤가 읽힌다면 색과 질감을 얹기 전에 공간 관계를 정리한 셈이다.
+
 > [!memory]
 > [[시각 문해력]]을 확인하는 간단한 질문은 ‘무슨 일이 벌어졌나’에 이어 ‘어디를 보고 그렇게 생각했나’라고 묻는 것이다.
 
 ## 참고 자료
 
 - [Getty, Understanding Formal Analysis](https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html)
+- [Adobe, Negative space photography](https://www.adobe.com/creativecloud/photography/discover/negative-space-photography.html)

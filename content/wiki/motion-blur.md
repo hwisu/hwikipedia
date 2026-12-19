@@ -16,7 +16,13 @@ updated: "2026-12-19"
 
 삼각대 위에서 오래 노출하면 건물은 또렷하고 행인은 흐려진다. 반대로 달리는 차를 따라 카메라를 돌리는 [[패닝]]에서는 차가 비교적 또렷하고 배경에 선이 남는다.
 
-흔들린 사진을 보고 [[영상 안정화]]를 먼저 떠올릴 수 있다. 하지만 한 장 안에서 퍼진 선은 카메라 위치만 되돌려도 원래 선으로 돌아오지 않는다.
+삼각대로 카메라를 고정했는데도 길게 늘어진 것이 자동차의 불빛뿐이라면 피사체가 이동한 흔적이다. 같은 장면에서 멀리 있는 건물의 불빛까지 나란히 길어졌다면 촬영 중 카메라가 움직였을 가능성도 있다.
+
+## 같은 속도에 번짐이 두 배가 되는 경우
+
+화면 위를 초당 600픽셀씩 움직이는 공이 있다고 하자. 노출 시간이 60분의 1초라면 셔터가 열려 있는 동안 10픽셀, 120분의 1초라면 5픽셀을 지난다. 같은 방향과 속도를 유지하고 카메라도 고정했다는 가정이다.
+
+초당 30장을 찍는 카메라에서도 두 노출 시간을 모두 쓸 수 있다. 촬영 간격은 공이 다음 장에서 얼마나 멀리 갈지를, 노출 시간은 한 장 안에 얼마만큼의 궤적이 남을지를 정한다. 초당 장수만 보고 번짐을 맞힐 수 없는 이유다.
 
 > [!memory]
 > [[영상 안정화]]가 프레임의 위치를 맞춰도 한 프레임 안에 쌓인 흐림까지 자동으로 사라지지는 않는다.
@@ -24,3 +30,4 @@ updated: "2026-12-19"
 ## 참고 자료
 
 - [Understanding Shutter Speed: Capturing Time in Photography · nikonusa.com](https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/understanding-shutter-speed)
+- [Nikon, Capturing or Freezing Motion in Photos](https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/capturing-or-freezing-motion-in-photos)

@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 동일한 요청이 반복될 때는 [[요청률 제한]]도 필요하다. 호출 수만 같다고 서버가 한 일이 같은 건 아니므로 건당 비용과 빈도를 나눠 본다.
 
+## 한 번에 읽는 개수로만 셀 수 없는 일
+
+첫 페이지에 글 열 개만 달라고 하면서 조건에 맞는 글이 모두 몇 개인지도 물었다. 앞의 열 개는 정렬된 인덱스를 따라 금방 찾더라도 전체 건수는 훨씬 많은 후보를 검사해야 구할 수 있다.
+
+다음 페이지가 있는지만 궁금하다면 열한 번째 후보까지만 찾아 한 건 더 있었는지 알려 주는 방법이 있다. 정확한 전체 건수가 필요한 화면과 끝없이 내려 읽는 화면에서 요청할 필드를 달리 잡는 이유다.
+
 > [!memory]
 > [[DataLoader]]가 조회 횟수를 줄여도 응답에 담을 책의 수는 그대로다.
 
 ## 참고 자료
 
 - [Excessive query complexity · goldenpath.graphql.org](https://goldenpath.graphql.org/problems/query-complexity/)
+- [relay.dev · Pagination](https://relay.dev/graphql/connections.htm)

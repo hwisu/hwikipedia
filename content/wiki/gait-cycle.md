@@ -20,9 +20,16 @@ updated: "2026-12-19"
 
 발이 바닥에서 미끄러지면 같은 각도로 다리를 움직여도 앞으로 나아간 거리가 달라진다. [[로봇 시뮬레이션]]에서는 관절 각도와 함께 발의 접촉 시점, 바닥과의 상대 속도, 몸통의 이동을 본다.
 
+## 느린 걸음과 빠른 걸음을 겹쳐 보기
+
+두 사람이 오른발을 다시 디딜 때까지 각각 1초와 1.5초가 걸렸다. 영상의 0.6초 지점을 자르면 첫 사람은 주기의 60%, 둘째 사람은 40%를 지난 셈이다. 서로 다른 동작을 비교할 수 있다.
+
+첫 접촉을 0%, 다음 접촉을 100%로 놓고 중간을 같은 간격으로 다시 나누면 각도 변화의 모양을 겹쳐 보기 좋다. 다만 이 그림에서 기울기가 같아도 초당 관절이 돌아간 각도까지 같지는 않다. 실제 주기 길이를 곁에 적어 둘 이유다.
+
 > [!tip]
 > [[모방학습]]용 보행 영상을 맞출 때도 프레임 번호보다 접촉 사건을 기준으로 정렬하면 서로 다른 속도의 걸음을 비교하기 쉽다.
 
 ## 참고 자료
 
 - [Towards Effective Non-Invasive Brain-Computer Interfaces Dedicated to Gait Rehabilitation Systems, 보행 주기 설명](https://pmc.ncbi.nlm.nih.gov/articles/PMC4066236/)
+- [Mechanics of very slow human walking](https://pmc.ncbi.nlm.nih.gov/articles/PMC6889403/)

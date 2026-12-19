@@ -20,9 +20,16 @@ updated: "2026-12-19"
 
 샤워기 온도가 늦게 바뀌면 뜨거운 쪽으로 너무 많이 돌렸다가 곧 찬 쪽으로 되돌리게 된다. [[피드백 제어]]에서는 이런 [[시간 지연]]과 조절 폭을 함께 살핀다. 센서가 계속 낮게 읽는다면 목표 온도 자체도 어긋난다.
 
+## 루프를 끊어 보면 보이는 것
+
+실내 온도에 따라 자동으로 움직이는 난방기를 잠시 수동으로 놓는다고 상상해 보자. 사람이 같은 세기로 계속 가열할 때 방 온도가 어떻게 바뀌는지가 난방기와 방 자체의 반응이다. 자동 상태에서는 그 온도를 읽고 난방 세기를 줄인 결과까지 섞인다.
+
+기록에서 실내 온도가 높을 때 난방 출력이 낮다고 해서 난방을 켜면 방이 차가워진다고 해석할 수 없다. 출력에서 온도로 가는 길과 온도에서 다시 출력으로 돌아오는 길이 함께 있기 때문이다.
+
 > [!memory]
 > [[의도적 수련]]에서 결과를 확인한다는 말도 같은 질문으로 풀 수 있다. 무엇을 측정하고 그 결과로 다음 시도에서 무엇을 바꾸는가?
 
 ## 참고 자료
 
 - [Åström과 Murray, Feedback Systems](https://www.fbsbook.org/)
+- [Closing Feedback Loops with Time Delays - MATLAB & Simulink · se.mathworks.com](https://se.mathworks.com/help/control/ug/closing-feedback-loops-with-time-delays.html)

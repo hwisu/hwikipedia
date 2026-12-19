@@ -18,9 +18,17 @@ updated: "2026-12-19"
 
 [[난소예비력]] 검사가 대답하는 질문은 이 과정 중 일부에 국한된다. 약물 자극에 얼마나 반응할지와 이식 뒤의 경과는 서로 다른 문제다.
 
+## 같은 출생 기록에서 두 비율이 나오는 경우
+
+계산 예로 채취를 목표로 시작한 100주기 중 80주기에서 한 차례씩 이식하고 24주기에서 출생이 있었다고 하자. 이식 한 번당 출생으로 이어진 비율은 24 ÷ 80 = 30%다. 처음 시작한 주기를 기준으로 삼으면 24%다.
+
+동결한 배아를 나중에 이식한 결과까지 포함하면 집계 기간도 중요해진다. 처음 채취한 때부터 언제까지의 이식을 같은 묶음으로 셌는지에 따라 누적 결과가 달라진다. 위 숫자는 분모를 설명하기 위한 가정이다.
+
 > [!memory]
 > [[배아 발달]] 과정에서 채취 시도당 결과와 이식당 결과는 분모가 달라 같은 수치로 읽기 어렵다.
 
 ## 참고 자료
 
 - [About ART · cdc.gov](https://www.cdc.gov/art/about/index.html)
+- [In vitro fertilisation (IVF) · HFEA · hfea.gov.uk](https://www.hfea.gov.uk/treatments/explore-all-treatments/in-vitro-fertilisation-ivf/?nis=8)
+- [ART Success Rates · cdc.gov](https://www.cdc.gov/art/success-rates/index.html)

@@ -24,9 +24,16 @@ updated: "2026-12-19"
 
 그림 속 단서가 앞 장면에서 왔는지, 그보다 훨씬 오래된 문화적 관습에서 왔는지도 구별할 만하다. 반복되는 인물과 상징을 당시의 문헌과 견주는 방법은 [[도상학]]에서 다룬다.
 
+## 사진의 바깥을 되돌려 놓으면
+
+한 사람이 팔을 들어 소리치는 사진이 있다. 얼굴만 잘라 놓으면 화가 난 듯 보인다. 화면을 넓혀 양옆의 달리는 사람과 결승선을 넣으면 같은 표정이 환호로 보일 수 있다. 사진에 적힌 설명부터 읽었다면 처음부터 한쪽으로만 해석했을지도 모른다.
+
+여러 사람이 한 장을 볼 때는 먼저 각자 처음 본 세 가지를 적고 그 뒤에 사진 설명과 촬영 시점을 공개해 보자. [[이미지 문법]]에서 다루는 시선의 방향과 배치, 사진 밖에서 얻은 정보가 각각 어떤 해석을 만들었는지 추적하기 쉽다.
+
 > [!memory]
 > [[이미지 문법]]을 익힐 때는 해석을 먼저 정하기보다 그 생각을 바꿀 만한 단서도 화면 안에서 찾아보면 좋다.
 
 ## 참고 자료
 
 - [ACRL, Visual Literacy Competency Standards for Higher Education](https://www.ala.org/acrl/standards/visualliteracy)
+- [군터 크레스·테오 판레이우언, Reading Images](https://www.routledge.com/Reading-Images-The-Grammar-of-Visual-Design/Kress-vanLeeuwen/p/book/9780415672566)

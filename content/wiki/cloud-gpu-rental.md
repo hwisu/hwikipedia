@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[기계학습 데이터 파이프라인]]에서 학습 장비를 기다리게 만드는 단계가 어디인지 보자. 데이터를 읽는 쪽이 느리다면 더 빠른 GPU를 빌려도 빈 시간은 늘어날 수 있다.
 
+## 한 시간 가격에서 한 번의 실험 비용으로
+
+가상의 장비 A가 시간당 2단위에 세 시간, 장비 B가 시간당 3단위에 한 시간 반 걸린다. 순수 학습비는 각각 6과 4.5다. 데이터를 옮기고 검사를 하는 동안 같은 장비를 두 시간 더 점유한다면 총액은 10과 10.5로 순서가 뒤집힌다.
+
+시간에 비례해 과금한다는 가정의 예시다. 실제 비교에서는 같은 품질에 도달한 시점, 실패로 다시 시작한 횟수, 남은 저장장치와 전송 비용을 같은 범위로 맞춘다.
+
 > [!memory]
 > 인스턴스를 멈춘 뒤에도 [[블록 스토리지]] 비용이 남을 수 있다. [[총소유비용]]에 넣어야 한다.
 
 ## 참고 자료
 
 - [Purchasing On-Demand Instances for Amazon EC2 - Amazon Elastic Compute Cloud · docs.aws.amazon.com](https://docs.aws.amazon.com/us_en/AWSEC2/latest/UserGuide/ec2-on-demand-instances.html)
+- [AWS, Amazon EBS persistent block storage for Amazon EC2 instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/storage_ebs.html)

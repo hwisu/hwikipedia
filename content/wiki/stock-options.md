@@ -24,9 +24,16 @@ updated: "2026-12-19"
 
 옵션을 전부 행사했다고 가정한 지분율은 [[지분구조표]]에서 주식으로 바뀔 수 있는 다른 권리까지 분모에 넣었는지에 따라 달라진다.
 
+## 권리를 쓰려면 필요한 돈
+
+주당 행사가격 5천 원에 1천 주를 살 권리가 있다고 하자. 전량을 현금으로 행사하려면 먼저 500만 원이 필요하다. 그날 주당 평가액이 8천 원이면 두 금액의 차이는 300만 원이지만, 800만 원에 전량을 팔 수 있어야 그 차이가 실현된다.
+
+매수자가 없어서 보유한 채 가격이 떨어질 수도 있다. 행사에 필요한 현금과 예상 매각 시점, 계약상 기한을 따로 적어야 권리의 평가액과 현금 사정이 어떻게 다른지 보인다.
+
 > [!memory]
 > 과거 자료로 행사 전략을 [[백테스트]]할 때는 주가가 가장 높았던 날에 실제로 매각할 수 있었는지부터 확인한다. 여러 해에 걸친 매각 대금을 비교할 때는 [[구매력]]도 달라진다.
 
 ## 참고 자료
 
 - [국가법령정보센터, 상법 제340조의2](https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032016925)
+- [미국 SEC, 사모 증권의 유동성 위험](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/private-placements-under-regulation-d-updated-investor-bulletin)

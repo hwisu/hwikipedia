@@ -22,9 +22,17 @@ updated: "2026-12-19"
 
 [[노화 연구]]가 한 개체의 생애에서 일어나는 변화를 다룬다면 여기서는 전체 인구에서 각 연령층의 몫이 어떻게 바뀌는지를 본다. 이 구성은 [[조이혼율]]처럼 전체 인구를 분모로 쓰는 지표에도 영향을 준다.
 
+## 고령층 안의 나이도 달라진다
+
+두 마을의 65세 이상 주민이 각각 100명이라고 하자. 한쪽은 그중 80명이 65~69세이고 다른 한쪽은 80명이 80세 이상이라면 같은 고령 인구 수로 묶여도 필요한 교통과 주거, 돌봄의 양상이 다를 수 있다.
+
+그래서 시설 수요를 추산할 때는 고령 인구를 몇 개 구간으로 더 나눠 연령별 이용률을 곱해 본다. 이 계산도 건강 상태와 가구 구성, 실제로 이용할 수 있는 서비스가 달라지면 바뀐다.
+
 > [!memory]
 > 교통이나 돌봄을 계획한다면 비율과 실제 인원, 이동할 수 있는 거리까지 살펴야 한다. 연령만으로 [[사회적 배제]]의 정도를 알 수는 없다.
 
 ## 참고 자료
 
 - [UN DESA, Demographic Components of Population Ageing](https://desapublications.un.org/publications/demographic-components-population-ageing)
+- [미국 인구조사국, A Century of Population Change](https://www.census.gov/dataviz/visualizations/055/)
+- [국가통계포털, 유소년부양비와 노인부양비](https://kosis.kr/visual/populationKorea/PopulationDashBoardDetail.do?listId=A_02&statJipyoId=3772&vStatJipyoId=4914)

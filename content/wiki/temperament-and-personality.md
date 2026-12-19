@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[애착 이론]]이 관계 속에서 안정을 찾는 방식을 본다면 기질은 그 상황에서 나타나는 반응의 빠르기나 강도에도 관심을 둔다.
 
+## 같은 행동이 다른 성향에서 나올 때
+
+두 아이가 낯선 놀이방 문 앞에 잠시 서 있었다. 한 아이는 처음 보는 사람이 많아 긴장했고, 다른 아이는 좋아하는 장난감이 어디 있는지 살피고 있었다고 하자. 입장까지 걸린 시간만 재면 두 행동은 똑같다.
+
+처음 반응이 얼마나 강했는지, 익숙해지기까지 얼마나 걸렸는지, 다른 장소에서도 비슷한지 나눠 보면 차이가 드러난다. 기질은 한 번의 행동에 붙인 별명보다 여러 상황에서 되풀이되는 반응 경향에 가깝다.
+
 > [!memory]
 > [[유전과 환경]]을 각각 기질과 성격에 일대일로 대응시키면 발달 과정이 빠진다.
 
 ## 참고 자료
 
 - [Is temperament determined by genetics?: MedlinePlus Genetics · medlineplus.gov](https://medlineplus.gov/genetics/understanding/traits/temperament/)
+- [Building Core Capabilities for Life · developingchild.harvard.edu](https://developingchild.harvard.edu/wp-content/uploads/2024/10/Building-Core-Capabilities-for-Life.pdf#page=5)

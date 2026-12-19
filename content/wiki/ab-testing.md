@@ -24,9 +24,16 @@ updated: "2026-12-19"
 
 오류가 드물면 두 집단에서 모두 한 건도 안 나올 수 있다. 그 결과가 얼마나 뜻있는지는 [[희귀 사건과 시행 횟수]]의 관계를 봐야 알 수 있다.
 
+## 퍼센트와 퍼센트포인트
+
+기존 화면에서 천 명 중 40명, 새 화면에서 천 명 중 50명이 가입했다. [[전환율|가입률]]은 4%에서 5%로 올라 차이는 1%포인트다. 기존 값을 기준으로 나누면 상대 상승률은 25%다. 같은 실험도 두 숫자가 주는 인상은 꽤 다르다.
+
+가입자가 열 명 더 관찰됐다는 사실만으로 다음 천 명에서도 열 명이 늘어난다고 확정할 수는 없다. 두 집단의 표본 수와 효과의 불확실성을 함께 제시하고 그 범위가 실제 변경 비용을 감당할 만한지 판단한다.
+
 > [!tip]
 > 매일 결과를 열어 보고 처음 유의해진 날 끝내면 우연한 차이를 잡기 쉽다. 중간에 멈출 계획이라면 [[순차 검정]]처럼 그 절차를 고려한 방법을 쓴다.
 
 ## 참고 자료
 
 - [Microsoft Research, Online Experimentation at Microsoft](https://www.microsoft.com/en-us/research/publication/online-experimentation-at-microsoft/)
+- [Johari 외, Always Valid Inference](https://arxiv.org/abs/1512.04922)

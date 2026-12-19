@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 바질 향이 중요한 [[페스토]]를 곁들일 때는 오븐에서 나온 뒤 더한 것과 함께 구운 것의 향을 비교해 볼 수 있다.
 
+## 두 번째 판에서 달라지는 것
+
+첫 피자를 올리면 반죽이 받는 열만큼 판 표면에서는 에너지가 빠져나간다. 꺼낸 직후 다음 반죽을 올리면 공기 온도계는 전과 비슷해도 판이 충분히 다시 데워지지 않았을 수 있다. 윗면은 잘 익는데 바닥만 옅어질 수 있는 이유다.
+
+반대로 토핑에서 물이 많이 나오면 그 물이 데워지고 증발하는 동안 윗면의 온도 상승이 더뎌진다. 두 판을 비교할 때는 굽는 시간과 설정 온도 외에도 판 사이의 간격과 토핑 물기를 함께 본다.
+
 > [!tip]
 > [[반죽의 물성]]뿐 아니라 토핑의 수분과 판의 예열 상태도 살핀다. 바닥만 먼저 익는다면 위아래 열의 균형이 단서다.
 
 ## 참고 자료
 
 - [Pizza steel vs. stone: What’s best for making pizza? · kingarthurbaking.com](https://www.kingarthurbaking.com/blog/2026/07/17/pizza-steel-vs-stone)
+- [1.6 Mechanisms of Heat Transfer - University Physics Volume 2 · OpenStax · openstax.org](https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer)

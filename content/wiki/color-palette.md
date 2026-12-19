@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[퀸트 부흐홀츠]]의 그림처럼 넓은 여백이 있는 화면은 작은 물체를 빼고 볼 때와 남겨 둘 때 시선이 향하는 자리가 크게 달라질 수 있다.
 
+## 사진 한 장에서 팔레트를 두 벌 얻는 법
+
+저녁 풍경을 아주 작게 줄이면 넓은 하늘과 땅, 그 사이 건물의 색이 남는다. 이 세 색을 면적에 맞춰 띠로 배열하면 장면 전체의 분위기를 만드는 배합이 보인다. 이번에는 원본에서 눈이 처음 멈춘 곳만 골라 그 색을 따로 적는다.
+
+두 번째 목록의 색을 첫 번째 목록과 같은 넓이로 칠해 보면 인상이 크게 달라지기도 한다. 작은 창문에 있던 노랑을 하늘 절반에 펴 바른 셈이다. 팔레트를 다른 그림에 옮길 때 색상값 옆에 쓰인 면적과 역할을 함께 남겨 두면 편하다.
+
 > [!tip]
 > [[장면 구성]]을 비교할 때 색 견본에 실제 면적 비율까지 붙여 보면 분위기가 달라지는 이유가 보인다.
 
 ## 참고 자료
 
 - [Recolor artwork in Illustrator · helpx.adobe.com](https://helpx.adobe.com/uk/illustrator/desktop/manage-colors/modify-colors/recolor-artwork.html)
+- [U.S. Web Design System, Using color](https://designsystem.digital.gov/components/colors/)

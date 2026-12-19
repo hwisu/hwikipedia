@@ -24,9 +24,17 @@ updated: "2026-12-19"
 
 [[VLA 모델]]이나 [[로봇 정책]]이 손끝의 목표 위치를 출력하는 경우 역기구학을 중간 단계로 사용할 수 있다. 모든 로봇 정책에 반드시 필요한 것은 아니다.
 
+## 딱 닿는 지점이 오히려 까다롭다
+
+평면에서 길이가 각각 30㎝, 20㎝인 두 막대를 이었다. 관절 제한이 없다면 뿌리에서 10㎝보다 가깝거나 50㎝보다 먼 점에는 끝을 둘 수 없다. 그 사이에 있는 점에는 팔꿈치를 위나 아래로 접어 닿을 수 있다.
+
+거리가 정확히 50㎝가 되면 두 해가 팔을 일자로 편 자세 하나로 만난다. 이때 관절을 조금 돌리면 처음에는 옆으로 움직이고 뿌리 쪽으로 줄어드는 길이는 훨씬 작다. [[자코비안]]을 이용하는 풀이에서 이 근방을 주의하는 이유다.
+
 > [!memory]
 > 순기구학은 '관절이 이 각도라면 손은 어디에 있을까?', 역기구학은 '손을 여기 놓으려면 관절은 어떻게 움직여야 할까?'다.
 
 ## 참고 자료
 
 - [Modern Robotics — Chapter 6: Inverse Kinematics](https://modernrobotics.northwestern.edu/chapters/chapter6/)
+- [4.1.1. Product of Exponentials Formula in the Space Frame – Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/4-1-1-product-of-exponentials-formula-in-the-space-frame/)
+- [Velocity Kinematics and Statics – Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/velocity-kinematics-and-statics/)

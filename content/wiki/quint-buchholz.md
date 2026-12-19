@@ -18,9 +18,17 @@ updated: "2026-12-19"
 
 빛이 닿는 곳만 손으로 가려 보거나 [[색상 팔레트]]에서 가장 밝은 색의 면적을 줄여 상상하면 화면이 어느 방향으로 열려 있는지 느낄 수 있다.
 
+## 《순간 수집가》에서 그림을 만나는 순서
+
+1997년에 나온 《순간 수집가》에서 소년은 이웃의 화가 막스가 긴 여행을 떠난 뒤 방에 남은 그림들을 만난다. 자신을 위해 마련된 작은 전시를 보면서 소년은 그동안 알던 사람을 그림으로 다시 알아 간다.
+
+한 장의 그림 앞에서는 그 장면 바로 전후가 궁금하다. 여러 점을 이어 보면 왜 막스가 이 순간들을 골라 소년에게 남겼는지도 궁금해진다. 작품을 고르는 [[큐레이션]]이 책의 줄거리가 되고, 그림 사이의 시간을 짐작하는 일이 독자의 몫으로 남는 구조다.
+
 > [!memory]
 > [[장면 구성]]을 읽는 한 가지 방법이다. [[정적 구도]]라는 해석과 작가가 직접 밝힌 의도는 구별한다.
 
 ## 참고 자료
 
 - [Quint Buchholz · quintbuchholz.de](https://www.quintbuchholz.de/)
+- [퀸트 부흐홀츠 공식 사이트, 작품 목록](https://www.quintbuchholz.de/en/prints-etc/books/)
+- [Farrar, Straus & Giroux, The Collector of Moments 소개](https://books.google.com/books/about/The_Collector_of_Moments.html?id=7SrkxwEACAAJ)

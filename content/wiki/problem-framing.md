@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[프로덕트 매니지먼트]]에서는 같은 요청이 여러 번 들어왔을 때 하나의 원인인지 서로 다른 불편인지부터 나누면 우선순위가 달라진다.
 
+## 고쳤다고 말할 기준 정하기
+
+검색을 시작하지 못하는 문제와 검색해도 결과를 못 찾는 문제를 구분해 보자. 전자는 검색창을 발견한 사람의 비율을, 후자는 원하는 자료에 도착한 사람의 비율을 세는 편이 알맞다. 둘을 합치면 어디가 나아졌는지 알기 어렵다.
+
+검색창을 키운 뒤 검색 횟수가 늘었다고 하자. 못 찾은 사람이 같은 단어를 여러 번 고쳐 친 결과일 수도 있다. 처음 질문을 적을 때부터 어떤 관찰이 나오면 해결됐다고 볼지 짝지어 두면 이런 오해를 줄일 수 있다.
+
 > [!memory]
 > [[현장 관찰 연구]]에서 본 행동으로 [[문제 진술]]을 고쳐 쓴 뒤 작은 [[게임 프로토타입]]처럼 가정을 시험할 수 있다.
 
 ## 참고 자료
 
 - [The Double Diamond - Design Council · designcouncil.org.uk](https://www.designcouncil.org.uk/resources/the-double-diamond/)
+- [Design Kit · designkit.org](https://www.designkit.org/methods/how-might-we.html)

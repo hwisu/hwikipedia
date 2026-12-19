@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[포워드 디플로이드 엔지니어]]처럼 같은 직함 아래 현장 조사와 프로그래밍이 함께 들어가는 직무에서는 두 활동이 차지하는 시간도 물어볼 만하다.
 
+## 직무의 어느 부분에 맞았을까?
+
+한 공고에는 고객 상담과 분석 업무가 똑같이 한 줄씩 적혀 있다. 실제로 한 팀에서는 상담이 주당 하루, 다른 팀에서는 나흘이라면 요구하는 경험과 일상은 크게 다르다. 공고에 나온 단어의 수만으로는 차이를 읽기 어렵다.
+
+최근 한 주에 맡은 일을 시간 순서로 예시해 보고, 스스로 결정한 일과 다른 사람의 승인을 기다린 일을 구분해 본다. 같은 기술을 써도 원하는 작업 리듬과 [[의사결정권]]이 다를 수 있다.
+
 > [!memory]
 > [[직무 분석]]에서 반복되는 과업과 필수 자격을 나눈다. [[추천 시스템]]의 일치율만으로는 두 차이를 알기 어렵다.
 
 ## 참고 자료
 
 - [O*NET OnLine Help: Job Duties Custom List · onetonline.org](https://www.onetonline.org/help/online/task)
+- [U.S. OPM, Job Analysis](https://www.opm.gov/policy-data-oversight/assessment-and-selection/job-analysis/)

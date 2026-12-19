@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[타입 시스템]]이 서로 다른 언어 사이에서는 같은 정수라는 설명만으로 부족하다. 몇 비트인지, 음수를 허용하는지도 약속한다.
 
+## 문자열 길이 1이 뜻하는 것
+
+‘가’ 한 글자는 유니코드 코드 포인트로 하나고 UTF-8로 적으면 세 바이트다. 끝에 0 한 바이트를 붙이는 규약이라면 저장 공간은 네 바이트가 든다. 마지막 0까지 길이에 넣는지에 따라서도 인수가 달라진다.
+
+길이와 별개로 언제까지 그 공간을 읽어도 되는지도 정한다. 호출이 끝나면 사라지는 임시 문자열이라면 상대가 주소만 저장해 뒀다가 나중에 읽을 수 없다. 내용을 복사할지 원본을 유지할지까지가 양쪽의 약속이다.
+
 > [!tip]
 > [[원격 프로시저 호출]]과 비교하면 같은 프로세스 안에서 주소를 직접 건넬 수 있는 만큼 수명 관리가 중요하다.
 
 ## 참고 자료
 
 - [FFI - The Rustonomicon · doc.rust-lang.org](https://doc.rust-lang.org/nomicon/ffi.html?highlight=C)
+- [Microsoft, x64 calling convention](https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention)

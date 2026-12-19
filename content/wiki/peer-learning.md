@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[의도적 수련]]에서 약점을 찾아 연습하듯, 상대가 다시 설명하기 어려워한 한 단계만 골라 다음 문제를 만들 수도 있다.
 
+## 옆 사람이 고개를 끄덕인 다음
+
+문제를 푼 사람이 풀이를 보여 주면 듣는 쪽은 단계를 따라가면서 이해했다고 느끼기 쉽다. 풀이를 덮고 숫자나 조건 하나만 바꾼 문제를 각자 풀어 보면 혼자서도 같은 원리를 꺼낼 수 있는지 드러난다.
+
+두 답이 다르면 계산 결과를 맞추기 전에 처음으로 풀이가 갈린 줄을 찾아본다. 그 줄에서 무엇을 가정했는지 설명하게 하면 막연한 ‘모르겠다’가 ‘이 조건에서도 같은 공식을 써도 되나?’라는 검토 가능한 질문으로 바뀐다.
+
 > [!memory]
 > 가르치는 역할을 번갈아 맡는 [[상호 교수]]에서는 잘못된 설명이 굳지 않도록 [[피드백 루프]]도 마련한다.
 
 ## 참고 자료
 
 - [Peer tutoring · educationendowmentfoundation.org.uk](https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/peer-tutoring/)
+- [Reciprocal Teaching of Comprehension-Fostering and Comprehension-Monitoring Activities. · images.scholastic.co.uk](https://images.scholastic.co.uk/assets/a/d6/6f/palincsar-reciprocal-teaching-1619152.pdf#page=4)

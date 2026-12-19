@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 한 덩어리씩 처리하는 [[스트림 처리]]에서도 덩어리 하나를 다루는 계산이 길면 다른 요청은 그 시간만큼 밀린다.
 
+## 0초 타이머도 기다리는 이유
+
+타이머를 등록한 직후 같은 실행 흐름에서 200밀리초짜리 계산을 시작했다. 대기 시간을 아주 짧게 정했어도 현재 계산이 실행권을 돌려줄 때까지 타이머 [[콜백]]은 끼어들 수 없다. 시간을 채웠다는 사실은 실행할 자격을 얻었다는 뜻에 가깝다.
+
+큰 계산을 작은 묶음으로 나누고 중간에 다른 일을 처리할 차례를 주면 전체 계산량은 그대로여도 다른 요청이 기다리는 시간은 줄어들 수 있다.
+
 > [!memory]
 > [[비동기 쓰기]]로 바꿔도 쓰기 전에 하는 계산량은 그대로다.
 
 ## 참고 자료
 
 - [Don't Block the Event Loop (or the Worker Pool) · nodejs.org](https://nodejs.org/learn/asynchronous-work/dont-block-the-event-loop)
+- [nodejs.org · Callback](https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick)

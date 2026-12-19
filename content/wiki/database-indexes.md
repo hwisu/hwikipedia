@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 두 열을 함께 찾는 [[복합 키]] 조회라면 한 열만 찾을 때도 같은 계획을 쓸 거라고 가정하지 말고 실제 조건별로 비교해 본다.
 
+## 두 칸짜리 찾아보기의 순서
+
+가게 번호를 먼저, 주문 시각을 그다음으로 정렬했다고 하자. 7번 가게의 어제 주문은 [[B 트리]] 안에서 한 구간에 모인다. 반면 모든 가게의 어제 주문은 가게별로 따로 떨어져 있다.
+
+같은 두 열을 쓰더라도 시각을 앞에 두면 이번에는 어제 주문 전체가 한데 모인다. 어떤 열을 먼저 둘지 정할 때는 실제로 자주 쓰는 검색 조건과 결과를 보여 줄 순서를 같이 본다.
+
 > [!tip]
 > [[타입 안전 쿼리 빌더]]가 만든 SQL도 실행 계획과 실제 읽은 행 수를 확인한다.
 
 ## 참고 자료
 
 - [PostgreSQL: Documentation: 19: EXPLAIN · postgresql.org](https://www.postgresql.org/docs/19/sql-explain.html)
+- [postgresql.org · B-tree](https://www.postgresql.org/docs/current/btree.html)

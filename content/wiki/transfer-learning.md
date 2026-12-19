@@ -20,9 +20,16 @@ updated: "2026-12-19"
 
 공개 가중치로 출발하면 첫 학습에 들어간 자원을 직접 쓰지 않아도 된다. 대신 새 시범 수집과 조정, [[모델 평가]] 비용은 남는다. 여러 작업에 반복 사용할 계획이면 [[총소유비용]]을 작업별로 나눠 볼 만하다.
 
+## 시범을 늘릴 것인가, 기존 모델을 쓸 것인가
+
+각각 시범 10개, 50개, 200개에서 처음부터 학습한 모델과 사전학습 모델을 나란히 시험해 보자. 10개에서는 차이가 크고 200개에서는 비슷하다면 이 사례의 이점은 최종 실력보다 필요한 시범 수를 줄이는 데 있다.
+
+비교할 때 시범을 무작위로 뽑는 과정도 맞춘다. 한쪽에만 모든 종류의 물체가 들어갔다면 출발점이 좋았는지 단지 연습할 기회가 더 많았는지 구별하기 어렵다.
+
 > [!memory]
 > 먼저 배운 대상과 새 데이터가 너무 다르면 오히려 성능이 나빠지기도 한다. 이를 [[부정적 전이]]라고 한다.
 
 ## 참고 자료
 
 - [TensorFlow, Transfer learning and fine-tuning](https://www.tensorflow.org/tutorials/images/transfer_learning)
+- [Characterizing and Avoiding Negative Transfer](https://openaccess.thecvf.com/content_CVPR_2019/papers/Wang_Characterizing_and_Avoiding_Negative_Transfer_CVPR_2019_paper.pdf)

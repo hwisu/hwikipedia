@@ -22,9 +22,16 @@ updated: "2026-12-19"
 
 [[가스파르 쾨니그의 《지옥》]]에서 공항을 오가는 인물은 계속 무언가를 고를 수 있다. 그 생활 자체를 그만둘 수도 있느냐고 물으면 자유의 다른 면이 드러난다.
 
+## 선택지가 남아 있다는 말의 한계
+
+학교가 한 강좌의 수강을 금지한 경우와 강좌는 열어 두되 수업을 대중교통이 끊긴 시간으로 옮긴 경우를 비교해 보자. 두 번째 경우에는 등록 버튼이 살아 있어도 이동 수단이 없는 사람은 수업에 가기 어렵다.
+
+그렇다고 모든 어려움을 같은 방식의 강제로 묶으면 누가 무엇을 바꿀 수 있는지 흐려진다. 직접 금지한 주체, 선택을 어렵게 만든 조건, 본인이 숙고해 정한 목적을 나눠 보면 서로 다른 자유의 문제가 드러난다.
+
 > [!memory]
 > [[공동선]]을 내세워 당사자의 진정한 이익을 다른 사람이 대신 정할 때는 [[온정주의]]의 문제가 따라온다.
 
 ## 참고 자료
 
 - [Stanford Encyclopedia of Philosophy, Positive and Negative Liberty](https://plato.stanford.edu/entries/liberty-positive-negative/index.html)
+- [Paternalism (Stanford Encyclopedia of Philosophy) · plato.stanford.edu](https://plato.stanford.edu/entries/paternalism/)

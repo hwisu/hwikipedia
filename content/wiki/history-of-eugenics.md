@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 피해자의 기록을 읽으면 제도 바깥으로 밀려난 [[사회적 배제]]가 누가 가족을 꾸릴 수 있는지까지 좌우했음을 알 수 있다.
 
+## 가계도가 보여 주지 못한 것
+
+우생학 운동은 가난이나 범죄처럼 여러 조건이 얽힌 사회적 현상을 가계도에 표시하고 가족 안에서 반복된다는 이유로 단순한 유전 형질처럼 다뤘다. 같은 가족이 교육 기회나 거주 환경, 재산을 공유한다는 설명은 그 그림에서 쉽게 사라졌다.
+
+더 근본적으로 어떤 성향에 유전적 영향이 확인되더라도 국가가 누군가의 출산을 제한해도 된다는 결론이 따라오지는 않는다. 원인을 설명하는 명제와 타인의 권리를 빼앗는 판단 사이에는 별도의 가치 전제가 숨어 있다.
+
 > [!memory]
 > [[유전과 환경]]을 연구하는 일에서 어떤 삶이 더 가치 있다는 결론은 나오지 않는다. [[논증]]에 숨어 있는 가치 판단을 살펴야 한다.
 
 ## 참고 자료
 
 - [Eugenics and Scientific Racism · genome.gov](https://www.genome.gov/about-genomics/fact-sheets/Eugenics-and-Scientific-Racism)
+- [Eliminating forced, coercive and otherwise involuntary sterilization · who.int](https://www.who.int/publications/i/item/9789241507325)

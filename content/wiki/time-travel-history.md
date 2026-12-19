@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[과학소설의 사고실험]]의 설정이 한 시대의 권력 관계를 드러내는 셈이다. 돌아올 수 있다는 가능성이 사라지는 순간 어떤 선택이 남는지도 생각해 볼 만하다.
 
+## 결말을 알아도 바꾸기 힘든 일
+
+어느 항구가 다음 날 침수된다는 사실을 알고 백 년 전으로 돌아갔다고 하자. 항구가 잠긴 시각과 수위는 기억해도 누가 경보를 낼 권한을 가졌는지, 그 사람이 낯선 여행자의 말을 믿을지는 모른다. 사료에 남은 결과를 안다는 것과 그때의 수단을 갖춘다는 것은 다르다.
+
+작품을 읽으며 여행자가 가져온 지식과 당시에도 구할 수 있는 증거를 나눠 적어 보자. 강물이 불어나는 모습을 직접 보여 주는 장면 하나가 미래의 기록 전체보다 그 시대 사람을 설득하는 데 더 큰 힘을 가질 수 있다.
+
 > [!memory]
 > [[역사 서술]]의 사료와 소설의 체험은 다르다. [[시대착오]]를 의도한 설정인지 당시 관습을 설명하는 장면인지 나눠 읽는다.
 
 ## 참고 자료
 
 - [Kindred by Octavia Butler: 9780807034033 · penguinrandomhouse.com](https://www.penguinrandomhouse.com/books/643834/kindred-by-octavia-e-butler/)
+- [Cambridge Dictionary, Anachronism](https://dictionary.cambridge.org/us/dictionary/english/anachronism)

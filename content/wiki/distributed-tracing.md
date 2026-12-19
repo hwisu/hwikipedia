@@ -22,9 +22,16 @@ updated: "2026-12-19"
 
 [[원격 프로시저 호출]] 한 번에 생긴 지연이 네트워크를 오간 시간인지 상대 서버가 일을 기다린 시간인지 양쪽 기록을 붙여 살핀다.
 
+## 형제 구간이 겹칠 때의 계산
+
+상위 요청이 900밀리초 걸렸다. 그 안에서 조회 A는 100~600밀리초, B는 200~800밀리초에 실행됐다. 두 조회에 걸린 시간을 단순히 더하면 1,100밀리초로 상위 요청보다 길다.
+
+실제 시간축에서 둘 중 하나라도 실행된 구간은 100~800밀리초의 700밀리초다. 다른 일이 그대로라면 A를 100밀리초 줄여도 더 늦게 끝나는 B를 기다려야 한다. 긴 구간과 전체 완료를 늦추는 구간이 항상 같지는 않다.
+
 > [!tip]
 > [[관측성]]을 높이려면 전체 스팬의 시간을 더하기보다 마지막 응답을 실제로 늦춘 경로가 어디인지 살펴본다.
 
 ## 참고 자료
 
 - [OpenTelemetry, Traces](https://opentelemetry.io/docs/concepts/signals/traces/)
+- [opentelemetry.io · Trace Context Propagation](https://opentelemetry.io/docs/concepts/context-propagation/)

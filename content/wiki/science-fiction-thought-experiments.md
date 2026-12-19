@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 시간을 건너가는 [[역사소설과 시간여행]]에서는 독자와 인물이 과거의 결말을 이미 안다는 조건 하나만으로 긴장이 생기기도 한다.
 
+## 설정을 조금만 바꿔 보면
+
+구조선에 단 한 사람만 탈 수 있다고 하자. 두 사람 중 누구를 살리느냐를 묻는 이야기처럼 보인다. 그런데 한쪽의 기억을 지상으로 전송할 수 있다는 조건을 더하면 독자는 전송에 성공한 사람을 생존자로 칠지부터 결정해야 한다.
+
+이때 기억을 옮기자마자 원본을 지우는 판본과 그대로 두는 판본을 나란히 놓아 보자. 답이 달라지는 지점은 기억의 정확성일 수도, 같은 기억을 가진 사람이 둘로 갈라질 수 있다는 점일 수도 있다. 조건 하나가 어떤 직관을 건드렸는지 확인하는 방법이다.
+
 > [!memory]
 > 《[[불새 미래편]]》처럼 시간의 규모를 늘리는 설정도 한 사람의 생애와 문명의 끝을 다르게 보게 한다.
 
 ## 참고 자료
 
 - [SFE: Thought Experiment · sf-encyclopedia.com](https://sf-encyclopedia.com/entry/thought_experiment)
+- [Stanford Encyclopedia of Philosophy, Personal Identity](https://plato.stanford.edu/entries/identity-personal/)

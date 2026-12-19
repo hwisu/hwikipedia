@@ -22,9 +22,16 @@ updated: "2026-12-19"
 
 문헌 밖의 흔적까지 동원하는 [[인구 집단의 연속성]] 연구에서는 한 지역에서 토기가 바뀐 시점과 사람들이 이동한 시점이 같은지 따로 따져야 한다.
 
+## 두 기록의 날짜가 어긋날 때
+
+사건을 직접 겪은 날 쓴 편지에는 회의가 화요일이라고 적혔고 수십 년 뒤 펴낸 회고록에는 수요일이라고 적혔다. 시간이 가까운 편지가 유리해 보이지만 예정일을 쓴 편지인지, 회의 뒤에 쓴 보고인지부터 살펴야 한다.
+
+다른 참석자의 일기에서 연기됐다는 문장을 찾으면 두 기록이 동시에 맞을 수도 있다. 모순을 없애려고 한 날짜를 먼저 지우기보다 어느 질문에 답하는 기록인지 나눠 놓는 편이 서술의 근거를 더 잘 보여 준다.
+
 > [!tip]
 > [[담대한 희망]]을 정치사 자료로 읽는다면 저자가 당시에 어떤 입장을 내세웠는지와 그 입장이 훗날 어떤 결과를 낳았는지를 따로 확인해야 한다.
 
 ## 참고 자료
 
 - [Stanford Encyclopedia of Philosophy, Philosophy of History](https://plato.stanford.edu/entries/history/)
+- [Teacher's Guide: Analyzing Manuscripts · Teacher Resources - Library of Congress · loc.gov](https://www.loc.gov/static/programs/teachers/getting-started-with-primary-sources/documents/Analyzing_Manuscripts.pdf#page=1)

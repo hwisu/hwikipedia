@@ -22,9 +22,16 @@ updated: "2026-12-19"
 
 처음에는 한 번의 활동이 재미있어 빠져들었어도 시간이 흐르면 함께한 사람과 자신을 설명하는 방식까지 달라질 수 있다. [[여가와 정체성]]에서 다루는 변화다.
 
+## 도전의 수준은 누구를 기준으로 할까?
+
+한 곡을 같은 속도로 연주해도 초보자는 다음 음을 찾느라 뒤처지고 숙련자는 별다른 결정을 내릴 일이 없을 수 있다. 악보에 붙은 난이도 하나로 두 사람의 몰입 가능성을 설명하기 어려운 이유다.
+
+여기서 속도를 낮추면 첫 사람에게는 손을 고칠 틈이 생긴다. 둘째 사람에게는 반대로 같은 속도에서 음색을 섬세하게 구분하라는 과제를 더할 수 있다. 도전을 바꾸는 방법이 꼭 속도를 높이는 것만은 아니다.
+
 > [!memory]
 > 시간이 빨리 갔다는 느낌 하나로 몰입을 단정하기는 어렵다. 활동 자체가 보상이 되는 [[내재적 동기]]와 집중의 양상도 함께 살핀다.
 
 ## 참고 자료
 
 - [Frontiers in Psychology, Fostering flow experiences at work](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2023.1143654/full)
+- [Intrinsic Motivation – selfdeterminationtheory.org · selfdeterminationtheory.org](https://selfdeterminationtheory.org/topics/application-intrinsic-motivation/)

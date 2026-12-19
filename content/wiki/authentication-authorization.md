@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 서로 다른 사이트에서 브라우저가 응답을 읽게 해 주는 [[CORS]]도 계정의 권한을 정하는 규칙과는 다르다.
 
+## 로그인한 뒤 권한이 바뀌는 경우
+
+문서 편집 권한을 받았던 사람이 팀을 옮겼다. 어제 로그인한 사람과 오늘 접속한 사람이 같다는 판단은 여전히 맞을 수 있다. 하지만 지난번에 열었던 문서를 지금도 고쳐도 되는지는 다시 살펴야 한다.
+
+서버가 권한을 읽어 둔 사본에 얼마나 오래 의존하는지에 따라 변경이 반영되는 시간이 달라진다. 공유를 철회할 때는 목록, 원문, 첨부 파일에서 같은 시점에 접근이 막히는지도 확인한다.
+
 > [!memory]
 > 화면에서 버튼을 숨기는 것만으로는 [[객체 수준 접근 제어]]를 대신할 수 없다.
 
 ## 참고 자료
 
 - [What is Authentication vs. Authorization? Find out the Differences · auth0.com](https://auth0.com/intro-to-iam/authentication-vs-authorization)
+- [cheatsheetseries.owasp.org · Object-Level Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)

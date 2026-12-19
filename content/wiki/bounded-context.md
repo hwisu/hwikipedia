@@ -24,9 +24,16 @@ updated: "2026-12-19"
 
 [[모놀리스와 마이크로서비스]] 중 어느 쪽을 택해도 업무의 경계는 필요하다. 주문과 배송이 [[도메인 이벤트]]로 주고받을 사실을 먼저 적어 보면 어디까지 함께 바뀌어야 하는지 드러난다.
 
+## 서로 다른 숫자를 바꾸는 자리
+
+상점은 상품 세 개를 한 묶음으로 팔지만 창고는 낱개로 센다고 하자. 주문 수량 2를 창고에 그대로 넘기면 여섯 개를 보내야 할 자리에 두 개가 나간다. 같은 정수라도 단위가 다르다.
+
+경계에서 주문 당시 묶음 구성을 찾아 낱개 여섯 개로 바꾸고, 품절일 때는 어느 쪽이 취소를 결정하는지도 정한다. 이 규칙을 한곳에 모으면 창고가 상점의 할인 묶음 종류까지 알 필요가 없다.
+
 > [!memory]
 > 두 부서가 같은 말을 다르게 쓰는 곳을 찾으면 [[유비쿼터스 언어]]가 어디까지 통하는지 보인다.
 
 ## 참고 자료
 
 - [Martin Fowler, Bounded Context](https://martinfowler.com/bliki/BoundedContext.html)
+- [martinfowler.com · Ubiquitous Language](https://martinfowler.com/bliki/UbiquitousLanguage.html)

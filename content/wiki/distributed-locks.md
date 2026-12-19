@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 같은 행을 두 요청이 갱신하는 문제라면 [[낙관적 잠금]]으로 충분할 때도 있다. 따로 잠금 서버를 두면 그 서버와 통신하지 못한 경우도 결정해야 한다.
 
+## 해제 요청도 주인을 확인해야 한다
+
+작업자 A가 끝났다고 알렸지만 해제 요청이 네트워크에서 오래 머물렀다. 사이에 A의 임대가 끝나고 B가 같은 이름의 잠금을 얻었다. 이때 이름만 보고 지우면 B의 잠금까지 풀린다.
+
+잠금을 얻을 때 받은 소유 표식과 현재 값을 비교해 일치할 때만 지우는 동작을 한 번에 처리한다. 이 표식은 같은 소유인지 묻는다. [[펜싱 토큰]]은 어느 쪽이 더 최근의 권한인지 묻는다는 점에서 쓰임이 다르다.
+
 > [!tip]
 > [[데이터베이스 트랜잭션]] 안에서 해결할 수 있는 문제인지 먼저 살핀다.
 
 ## 참고 자료
 
 - [Distributed Locks with Redis · redis.io](https://redis.io/docs/latest/reference/patterns/distributed-locks/)
+- [martin.kleppmann.com · Fencing Token](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)

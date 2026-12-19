@@ -18,9 +18,17 @@ updated: "2026-12-19"
 
 [[시크릿 관리]]의 대상에 장치별 개인 키도 들어간다. 오래된 단말을 폐기할 때 그 단말의 권한만 거둘 수 있는지 확인한다.
 
+## 서버를 바꿔도 클라이언트가 준비돼 있을까?
+
+서버 인증서와 장치 인증서의 발급 기관을 같은 날 바꾼다고 하자. 새 서버를 장치가 믿어야 하고, 새 장치를 서버도 믿어야 한다. 한쪽에만 새 신뢰 설정을 배포하면 평소에 되던 연결도 중간에 끊긴다.
+
+기존 발급 경로가 여전히 안전한 정기 교체라면 두 경로를 모두 확인할 수 있는 기간을 두고 인증서를 옮긴 뒤 옛 경로를 정리할 수 있다. 개인 키가 노출돼 긴급히 권한을 거두는 상황은 따로 다뤄야 한다.
+
 > [!tip]
 > [[인증 기관]]이 확인한 장치라는 사실과 주문을 취소할 권한은 다르다. [[인증과 인가]]를 분리한다.
 
 ## 참고 자료
 
 - [What is mutual TLS (mTLS)? · cloudflare.com](https://www.cloudflare.com/learning/ssl/what-is-mutual-tls/)
+- [rfc-editor.org · Certificate Authority](https://www.rfc-editor.org/info/rfc5280/)
+- [RFC 8446, TLS 1.3](https://www.rfc-editor.org/info/rfc8446/)

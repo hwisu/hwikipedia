@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 두 작업을 합친 뒤 [[Git 병합과 리베이스]] 중 어떤 방법을 썼는지에 따라 원래 커밋에서 최종 결과로 가는 길이 달라진다.
 
+## 내 컴퓨터의 main은 어느 쪽일까?
+
+로컬 브랜치 main과 원격 추적 브랜치 origin/main은 각각 다른 참조다. 후자는 대개 원격에서 마지막으로 받아 온 위치를 기록한다. 다른 사람이 그 뒤 새 커밋을 올려도 내 컴퓨터의 기록이 실시간으로 따라가지는 않는다.
+
+원격 정보를 새로 받아 오면 원격 추적 쪽만 먼저 움직일 수 있다. 이때 두 이름이 다른 커밋을 가리키더라도 파일을 잃은 것은 아니다. 어느 쪽에서 몇 번의 변경이 생겼는지 대조한 뒤 합칠 경로를 정한다.
+
 > [!memory]
 > 참조를 지워도 다른 이름이나 [[reflog]]에서 닿는 객체가 곧바로 사라지지는 않는다.
 
 ## 참고 자료
 
 - [Git - Git References · git-scm.com](https://git-scm.com/book/en/v2/Git-Internals-Git-References)
+- [Git, git-reflog](https://git-scm.com/docs/git-reflog)

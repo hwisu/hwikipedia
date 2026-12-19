@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[생성형 이미지와 창작]]에서는 입력한 자료의 이용 권한과 결과를 외부에 공개해도 되는지도 검토한다. 사용료를 지불했다는 사실만으로 두 문제가 해결되지는 않는다.
 
+## 자료가 지나는 길을 따라가기
+
+문서 한 장을 요약할 때도 원본, 검색을 위해 잘라 둔 문단, 모델에 보낸 입력, 오류 기록에 남은 일부 문장이 서로 다른 곳에 보관될 수 있다. 원본을 지웠을 때 어느 사본까지 없어지는지 확인하려면 각 단계의 저장 위치와 삭제 조건이 필요하다.
+
+허용된 입력과 출력의 공개 범위도 구별한다. 내부용으로 승인된 요약문을 곧바로 외부 게시물에 붙여도 된다는 뜻은 아니다. 예외를 승인한 대상과 만료 시점을 남기면 뒤에 범위를 점검하기 쉽다.
+
 > [!memory]
 > [[BYOK]]를 써도 중개 경로가 사라지지는 않는다. 사고 시 기록과 검토 책임은 [[AI의 책임 소재]]와 이어진다.
 
 ## 참고 자료
 
 - [Appendix A. Primary GAI Considerations · airc.nist.gov](https://airc.nist.gov/docs/NIST.AI.600-1.GenAI-Profile.ipd.pdf#page=67)
+- [NIST, FIPS 199 · Standards for Security Categorization](https://csrc.nist.gov/files/pubs/fips/199/final/docs/fips-pub-199-final.pdf)

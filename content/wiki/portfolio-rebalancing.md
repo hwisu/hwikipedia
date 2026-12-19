@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 연금계좌처럼 외부에서 돈을 넣거나 꺼내는 데 조건이 있는 경우에는 [[연금저축·IRP·ISA]]의 제약에 따라 실제 조정 방법이 달라진다.
 
+## 달력을 볼까, 벌어진 폭을 볼까?
+
+목표가 주식 60%인 포트폴리오에 두 가지 가상의 규칙을 적용해 보자. 첫째는 연말에만 원래 비중으로 맞추는 방식이다. 둘째는 목표에서 5%포인트 이상 벗어나면 바로 조정하는 방식이다. 6월에 66%가 됐다가 12월에 60%로 돌아온다면 거래 시점과 횟수가 달라진다.
+
+중간에 조정하면 이후 보유 수량 자체가 달라진다. 결과를 비교하려면 매매 비용과 추가 납입까지 같은 가정으로 놓고 계산해야 한다.
+
 > [!memory]
 > [[자산 배분]] 목표를 바꾸는 결정과 원래 목표를 복구하는 거래는 다르다. [[백테스트]]에서는 주기와 비용을 함께 정한다.
 
 ## 참고 자료
 
 - [Rebalancing · investor.gov](https://www.investor.gov/introduction-investing/investing-basics/glossary/rebalancing)
+- [미국 SEC, 자산 배분과 분산 투자](https://www.investor.gov/introduction-investing/getting-started/asset-allocation)

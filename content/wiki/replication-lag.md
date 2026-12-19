@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 여러 지역에서 [[공동 편집]]을 할 때는 화면에 표시된 마지막 수정 시각만으로 방금 한 변경이 모두에게 전달됐는지 판단하기 어렵다.
 
+## 몇 초를 기다리면 안전할까?
+
+쓰기 뒤 2초만 원본을 읽게 만들면 평소에는 불편이 줄어든다. 그런데 복제본에 밀린 일이 5초치라면 그다음 조회는 여전히 옛값일 수 있다. 기다린 시간으로 반영 완료를 확정할 수는 없다.
+
+[[자기 쓰기 읽기]]가 꼭 필요하다면 저장할 때 확인한 변경 위치를 조회할 때도 사용한다. 수신했지만 아직 적용하지 않은 기록은 화면에 보이지 않을 수 있으므로, 복제본이 받은 위치와 실제로 반영한 위치도 나눠 살핀다.
+
 > [!tip]
 > [[비동기 쓰기]]와 구별하려면 원본의 완료 시각부터 본다. 방금 쓴 값을 읽게 하는 보장을 [[자기 쓰기 읽기]]라 한다.
 
 ## 참고 자료
 
 - [PostgreSQL: Documentation: 19: 26.2. Log-Shipping Standby Servers · postgresql.org](https://www.postgresql.org/docs/current/warm-standby.html)
+- [learn.microsoft.com · Read Your Writes](https://learn.microsoft.com/azure/cosmos-db/consistency-levels)

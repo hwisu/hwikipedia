@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 압력을 일정하게 유지하는 [[피드백 제어]]가 있어도 물이 커피층을 균일하게 통과한다는 보장은 없다. 측정 위치와 실제 흐름을 구분해야 한다.
 
+## 무게가 같은 두 잔의 농도가 다르다면
+
+원두 18g으로 음료 36g을 받았다면 원두와 음료의 질량비는 1대 2다. 이때 음료 질량 중 녹아 나온 고형물의 비율이 10%라면 커피에서 나온 고형물은 3.6g이다. 원두 질량으로 나누면 수율은 약 20%다.
+
+같은 무게의 음료라도 농도가 8%라면 수율은 16%로 내려간다. 음료를 몇 g 받았는지와 원두에서 성분을 얼마나 꺼냈는지는 다른 질문이다. 잔 전체의 수율을 구해도 커피층 곳곳이 균일하게 추출됐는지는 따로 봐야 한다.
+
 > [!tip]
 > 물이 한쪽으로 몰리는 [[채널링]]도 살펴본다. [[스페셜티 커피]]의 향미를 비교할 때는 원두 양과 잔에 받은 양부터 맞춘다.
 
 ## 참고 자료
 
 - [Designing Flavor: Why the Grinder Is Becoming Coffee’s Most Critical Brewing Tool  —… · sca.coffee](https://sca.coffee/sca-news/designing-flavor-ceado)
+- [Systematically Improving Espresso: Insights from Mathematical Modeling and Experiment… · sciencedirect.com](https://www.sciencedirect.com/science/article/pii/S2590238519304102)

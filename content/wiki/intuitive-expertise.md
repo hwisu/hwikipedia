@@ -24,9 +24,16 @@ updated: "2026-12-19"
 
 [[지각 학습]]을 통해 작은 차이를 구별하게 된 사람도 무엇이 달라서 알아챘는지 바로 설명하기는 어렵다. [[인지 작업 분석]]에서는 실제 판단을 내린 순간을 되짚는다.
 
+## 확신이 얼마나 잘 맞는지 알아보려면
+
+전문가가 결과를 예측할 때 결론 옆에 자신 있는 정도까지 남긴다고 하자. 성공 가능성을 80%로 적은 예측이 충분히 쌓였을 때 실제로 열 건 중 여덟 건 안팎이 성공했는지 볼 수 있다. 결과를 알고 난 뒤에 예전 확신을 물으면 판단이 달라질 수 있다.
+
+다만 열 건 중 아홉 건이 원래 성공하는 분야라면 무조건 성공이라고 말해도 적중률이 높다. 경험이 더해 준 정보를 보려면 같은 사례에 단순한 기준을 적용한 결과와 견줘야 한다.
+
 > [!memory]
 > 과거에 정확했던 직관도 [[분포 이동]]으로 단서와 결과의 관계가 달라지면 다시 점검해야 한다.
 
 ## 참고 자료
 
 - [Kahneman과 Klein, Conditions for Intuitive Expertise](https://pubmed.ncbi.nlm.nih.gov/19739881/)
+- [Analyzing and Interpreting Data · Field Epi Manual · CDC · cdc.gov](https://www.cdc.gov/field-epi-manual/php/chapters/analyze-interpret-data.html)

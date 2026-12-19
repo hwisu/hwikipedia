@@ -24,9 +24,16 @@ updated: "2026-12-19"
 
 [[코드 자동완성]]을 받아들일 때 직접 떠올리지 않아도 되는 문법과 여전히 검토해야 할 동작을 나눠 보면 맡긴 일의 범위가 보인다.
 
+## 기록을 남기는 비용과 찾는 비용
+
+회의 내용을 전부 녹음하면 발언을 기억하는 부담은 줄지만 다음에 결정 하나를 찾으려고 두 시간을 다시 들을 수 있다. 결정이 나온 시각과 안건을 적어 두면 나중에 찾을 때 필요한 일이 달라진다.
+
+정보 자체와 정보가 있는 곳을 기억하는 일도 구별할 만하다. 문서를 보관한 위치만 잘 기억해도 원문을 열 수 있으면 충분한 업무가 있다. 반면 현장에서 곧장 이상을 알아채야 한다면 무엇을 이상으로 볼지부터 익혀 둘 필요가 있다.
+
 > [!tip]
 > [[LLM 추론]]으로 얻은 요약을 기억의 단서로 쓸 때는 원문 위치까지 남겨 두면 생략된 조건을 다시 찾기 쉽다.
 
 ## 참고 자료
 
 - [Risko와 Gilbert, Cognitive Offloading](https://pubmed.ncbi.nlm.nih.gov/27542527/)
+- [Test-enhanced learning: taking memory tests improves long-term retention. · pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/16507066/)

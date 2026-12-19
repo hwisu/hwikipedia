@@ -22,9 +22,16 @@ updated: "2026-12-19"
 
 출판된 그림책과 그 원화의 관계에 관심이 있다면 [[브라티슬라바 일러스트레이션 비엔날레]]의 출품 단위와 비교해 볼 만하다.
 
+## 나란히 펼쳤을 때 보이는 것
+
+한 인물이 버스를 기다리는 그림을 다섯 점 그렸다고 하자. 얼굴 표정만 달라진 다섯 장과, 정류장 전체에서 출발해 차창에 비친 얼굴까지 거리를 바꾼 다섯 장은 서로 다른 능력을 보여 준다. 전자는 작은 감정 변화가, 후자는 거리가 바뀌어도 인물을 알아볼 수 있게 하는 단서가 눈에 띈다.
+
+작은 크기로 나란히 놓고 중간 한 장을 가려 보면 그 장이 맡은 역할을 가늠할 수 있다. 연작을 읽어 보는 한 방법으로, 공식 심사 항목과는 구분해 두자.
+
 > [!tip]
 > 심사에 제출할 [[포트폴리오]]와 전시용 원본의 제출 조건은 구분해서 읽는다. 출품 규격과 출간 시점 요건은 해당 연도 공고가 기준이다.
 
 ## 참고 자료
 
 - [Bologna Children’s Book Fair, Illustrators Exhibition](https://www.bolognachildrensbookfair.com/en/focus-on/illustrators/how-to-take-part/1041.html)
+- [SCBWI, 아트디렉터 마리아 엘리아스 인터뷰](https://www.scbwi.org/scbwi-exclusive-with-maria-elias-art-director-rise-x-penguin-workshop)

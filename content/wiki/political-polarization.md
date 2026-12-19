@@ -31,9 +31,16 @@ updated: "2026-12-19"
 
 가령 해고 사건이 손실 액수 한 줄로 요약되면 의견은 금세 찬반으로 갈릴 수 있다. [[징계해고의 정당성]]을 따진 판결에서 법원이 실제로 인정한 행위를 함께 읽으면 사실에 대한 다툼과 가치 판단을 가르기 쉽다.
 
+## 평균값에 가려지는 두 집단
+
+정책 찬성 정도를 0부터 10까지로 묻는다고 하자. 모든 사람이 5를 고른 경우와 절반이 0, 나머지가 10을 고른 경우의 평균은 모두 5다. 두 번째 집단에서는 가운데 입장을 고른 사람이 한 명도 없다.
+
+그래서 의견이 얼마나 갈렸는지 보려면 점수 분포와 정당 지지층별 응답을 함께 확인한다. 상대 정당 지지자와 이웃으로 살고 싶은지를 묻는 문항은 정책 거리를 넘어 상대 집단에 대한 감정을 살핀다.
+
 > [!misconception]
 > 양극화를 완화하는 것이 모든 정책에서 상대와 중간값으로 타협하라는 뜻은 아니다. 사실 판단과 권리에 관한 기준은 유지하면서도 정치적 상대방을 시민으로 인정하는 문제는 별도로 다룰 수 있다.
 
 ## 참고 자료
 
 - [Pew Research Center — Political Polarization in the American Public (2014)](https://www.pewresearch.org/politics/2014/06/12/political-polarization-in-the-american-public/)
+- [Pew Research Center, Political Polarization and Growing Partisan Antipathy](https://www.pewresearch.org/politics/2014/06/12/section-2-growing-partisan-antipathy/)

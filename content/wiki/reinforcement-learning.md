@@ -24,9 +24,16 @@ updated: "2026-12-19"
 
 실제 로봇에서는 실패 자체가 비용이나 고장을 부르므로 시뮬레이션을 활용하는 경우가 많다. [[Sim-to-Real]]과 [[도메인 랜덤화]]는 그곳에서 배운 정책이 현실에서도 통하는지를 다루는 문제다.
 
+## 당장 3점과 두 걸음 뒤의 5점
+
+갈림길 왼쪽으로 가면 곧바로 3점을 받고 끝난다. 오른쪽으로 가면 이번과 다음 차례에 0점씩, 그다음에 5점을 받는다. 한 단계가 지날 때마다 가치를 0.9배로 치면 오른쪽의 현재 가치는 5 × 0.9 × 0.9 = 4.05점이다. 이 비율이 0.5라면 1.25점으로 줄어 왼쪽이 유리하다.
+
+같은 길과 점수판을 놓고도 미래를 얼마나 멀리 내다보느냐에 따라 배울 행동이 바뀐다. 여기에 도중에 넘어질 확률까지 있다면 가능한 결과에 각각 확률을 곱해 더해야 한다.
+
 > [!memory]
 > 모방학습은 어떻게 했는지를, 강화학습은 그렇게 했더니 어떻게 됐는지를 학습의 단서로 삼는다.
 
 ## 참고 자료
 
 - [Sutton & Barto — Reinforcement Learning: An Introduction (2nd ed.)](https://mitpress.mit.edu/9780262039246/reinforcement-learning/)
+- [Sutton & Barto, Reinforcement Learning · Finite Markov Decision Processes](https://www.incompleteideas.net/book/bookdraft2018mar21.pdf)

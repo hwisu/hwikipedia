@@ -24,9 +24,16 @@ updated: "2026-12-19"
 
 이런 책을 화면에 옮길 때는 [[원화 디지털화]]만으로 놓치는 정보도 많다. 종이를 빛에 비췄을 때 뒷장이 얼마나 비치는지, 어느 방향으로 접히는지가 작품의 일부일 수 있기 때문이다.
 
+## 도로 하나를 한 권으로 접어 넣기
+
+에드 루샤의 1966년작 《Every Building on the Sunset Strip》은 로스앤젤레스 거리 양편의 건물 사진을 이어 붙인 책이다. 뉴욕 현대미술관의 설명에 따르면 아코디언처럼 접힌 종이를 펼치면 길이가 약 7.6m에 이른다.
+
+조금씩 넘기면 한 건물씩 지나치는 사람의 시야를, 길게 펴면 거리 양쪽이 이어지는 지도의 시야를 얻게 된다. 같은 사진을 한 장씩 잘라 벽에 걸면 건물은 그대로 남아도 걸어갈 만큼만 거리를 펴는 독자의 동작은 사라진다.
+
 > [!memory]
 > 책에 어떤 그림이 들어갈까가 아니라, 이 책 자체로 무엇을 보여 줄 수 있을까를 묻는 것이 아티스트 북의 출발점이다.
 
 ## 참고 자료
 
 - [Tate Library — Artists' Books](https://tate.libguides.com/c.php?g=707984&p=5104114)
+- [MoMA, Edward Ruscha의 Every Building on the Sunset Strip](https://www.moma.org/collection/works/146931?art_term_slug=photobook&sov_referrer=art_term)

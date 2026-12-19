@@ -22,9 +22,16 @@ updated: "2026-12-19"
 
 버전을 옮길 때는 이전 노드가 발행하던 이름, 메시지 필드의 단위와 시간 기준을 표로 맞춰 본다. 새 노드가 메시지를 받았다는 사실만으로 같은 값을 해석한다고 보기는 어렵다.
 
+## 통신 방식을 고르는 작은 기준
+
+배송 로봇이 엘리베이터를 기다린다. 같은 층이라도 문이 열린 시각은 계속 달라지므로 문 상태를 토픽으로 받아 둔다. 특정 층에 갈 수 있는지를 한 번 물으려면 서비스를, 실제로 그 층까지 이동하도록 맡길 때는 액션을 쓸 수 있다.
+
+특히 액션에서는 목표를 받아들였다는 응답과 이동에 성공했다는 최종 결과를 나눠야 한다. 중간에 장애물을 만나 포기한 경우에도 처음의 목표 수락은 정상일 수 있다.
+
 > [!tip]
 > [[rosbag]]으로 실제 메시지를 기록해 두면 하드웨어가 없어도 수신 프로그램의 상당 부분을 다시 시험할 수 있다.
 
 ## 참고 자료
 
 - [ROS 2 문서, Topics vs Services vs Actions](https://docs.ros.org/en/humble/Concepts/Basic/Interfaces-Topics-Services-Actions.html)
+- [ROS 2, Quality of Service settings](https://github.com/ros2/ros2_documentation/blob/rolling/source/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.rst)

@@ -20,9 +20,16 @@ updated: "2026-12-19"
 
 예컨대 [[GLP-1 수용체 작용제]]를 쓴 사람과 쓰지 않은 사람은 치료 전부터 건강 상태가 달랐을 수 있다. 약을 쓰게 된 이유 자체가 비교에 끼어드는 셈이다.
 
+## 관계의 방향을 묻는 방법
+
+독서 모임의 효과를 알아보려고 참가자와 비참가자의 연말 독서량만 비교했다. 그해에 참가자가 더 읽었어도 가입하기 전부터 차이가 컸다면 해석은 달라진다. 적어도 가입 전 기록이 있어야 변화량을 비교할 수 있다.
+
+그런데 두 집단에서 읽는 양이 비슷하게 늘다가 한 집단에서만 직장 도서비 지원이 시작됐다면 어떨까? 전후 차이까지 비교해도 모임과 지원의 효과가 섞인다. 비교를 성립시키는 가정을 함께 적는 이유다.
+
 > [!memory]
 > [[A/B 테스트]]에서 무작위 배정을 쓰는 이유는 처치 전부터 존재하던 차이를 줄이기 위해서다.
 
 ## 참고 자료
 
 - [5  Relationships Between Measurement Variables – STAT 100 · online.stat.psu.edu](https://online.stat.psu.edu/stat100/Lesson05)
+- [Analyzing and Interpreting Data · Field Epi Manual · CDC · cdc.gov](https://www.cdc.gov/field-epi-manual/php/chapters/analyze-interpret-data.html)

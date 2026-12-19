@@ -22,9 +22,16 @@ updated: "2026-12-19"
 
 키를 가져온 뒤에는 [[시크릿 관리]]의 문제가 남는다. 키를 읽을 수 있는 주체와 그 키로 요청을 보낼 수 있는 주체를 [[인증과 인가]] 관점에서 나눠 본다.
 
+## 키를 교체하면 예전 요청까지 사라질까?
+
+공급자 쪽에서 키를 폐기하면 그 키를 이용한 새 호출을 막을 수 있다. 이미 처리된 요청의 기록과 중개 서비스가 보관한 응답이 어떻게 되는지는 별개다. 키 삭제와 자료 삭제의 범위를 나눠 확인해야 한다.
+
+또한 호출이 실패했을 때 중개 서비스가 다른 자격이나 결제 경로로 다시 요청하도록 설정돼 있다면 이용 기록이 여러 곳에 남을 수 있다. 어느 경로가 실제로 선택됐는지 값을 노출하지 않는 식별자로 확인한다.
+
 > [!tip]
 > 클라우드 암호화 문서에서 BYOK는 직접 관리하는 암호화 키를 뜻하기도 한다. 어떤 서비스에 무슨 키를 가져오는지 먼저 살펴보자.
 
 ## 참고 자료
 
 - [OpenRouter, Bring Your Own Key](https://openrouter.ai/docs/guides/overview/auth/byok)
+- [docs.aws.amazon.com · Principle of Least Privilege](https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started-reduce-permissions.html)

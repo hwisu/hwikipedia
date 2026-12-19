@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[컴퓨터의 추상화 계층]]을 따라 내려가면 양수와 음수의 덧셈을 같은 회로로 처리할 수 있다는 장점이 보인다.
 
+## 0 하나가 만든 비대칭
+
+네 자리로는 서로 다른 비트열을 16개 만들 수 있다. 가장 왼쪽 자리가 0인 여덟 가지로 0부터 7을 표시하고, 1인 나머지 여덟 가지로 −8부터 −1을 표시한다. 음수가 아닌 쪽에서는 0이 한 자리를 차지한 셈이다.
+
+가장 작은 값인 1000에 부호를 바꿔 보자. 뒤집으면 0111, 여기에 1을 더하니 도로 1000이다. 수학에서의 답인 8을 네 자리 부호 있는 수로 표현할 자리가 없다. 최솟값의 절댓값을 구할 때도 [[오버플로]]를 따져야 하는 이유다.
+
 > [!tip]
 > [[모듈러 산술]]로 보면 16을 한 바퀴로 돈 셈이다. 표현 범위를 넘는 [[오버플로]] 처리는 언어마다 확인한다.
 
 ## 참고 자료
 
 - [The Java® Language Specification · docs.oracle.com](https://docs.oracle.com/en/java/javase/26/docs/specs/jls26.pdf#page=698)
+- [Java Language Specification, Integer Operations](https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html)

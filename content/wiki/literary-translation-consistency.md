@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 장을 여럿이 나눠 번역할 때는 [[세션 인계]]처럼 이미 결정한 표현과 아직 논의할 번역을 구분한다. 미정인 번역이 뒤에서 기준으로 굳을 수 있다.
 
+## 한 단어에 번역을 하나만 배정하면
+
+한 인물이 낡은 지도를 처음에는 ‘보물’이라 부르고 배신을 겪은 뒤에는 ‘종잇조각’이라 부른다고 하자. 같은 물건이라는 이유로 용어를 맞추면 태도가 돌변한 흔적이 사라진다. 반대로 원문에서 같은 비유가 의식적으로 반복된다면 매번 다른 동의어로 옮긴 탓에 [[모티프]]가 끊길 수 있다.
+
+그래서 물건을 가리키는 이름과 그 이름을 쓴 사람, 장면을 한 묶음으로 관리한다. 반복을 살릴 자리와 변화를 보존할 자리를 가르는 데 유용하다.
+
 > [!tip]
 > [[교정과 교열]]에서 확인할 일은 같은 말이 반복됐는지와 달라질 이유가 있었는지 두 가지다.
 
 ## 참고 자료
 
 - [Translation of Literary Style · translationjournal.net](https://www.translationjournal.net/journal/23style.htm)
+- [CIEP, Creating style sheets for fiction](https://www.ciep.uk/resource/fiction-style-sheets.html)
