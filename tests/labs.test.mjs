@@ -8,6 +8,7 @@ import { allocation, loanSchedule } from '../src/client/labs/money.js';
 import { displacement, arm, solveArm } from '../src/client/physics.js';
 import { luminance } from '../src/client/labs/geometry.js';
 import { atLeastOne, drawDice } from '../src/client/labs/experiments.js';
+import { approvals, schedules, throughOctober } from '../src/client/labs/seoul-supply.js';
 import { annual, averages, cohorts, forecast, regions, splitByRiver, startedSites } from '../src/client/labs/seoul.js';
 
 const near = (actual, expected, epsilon = 1e-8) =>
@@ -107,7 +108,7 @@ test('Seoul compares completed and lost homes for matching years and types only'
   const chart = renderLab('seoul-housing');
   assert.match(chart, /−7,133/);
   assert.match(chart, /\+26,233/);
-  assert.equal(chart.match(/<polyline /g).length, 3);
+  assert.equal(chart.match(/<polyline /g).length, 2);
 });
 
 test('Seoul separates sources and excludes transition years from mayoral averages', () => {
@@ -130,29 +131,56 @@ test('Seoul separates sources and excludes transition years from mayoral average
   }
 });
 
-test('Seoul keeps missing 2025 losses out of both lines and shows the project forecast on the same axis', () => {
-  assert.deepEqual(forecast.map((r) => [r.year, r.built, r.lost]), [
-    [2026, 15000, 28776], [2027, 7000, 24142], [2028, 8000, 18413],
-    [2029, 8000, 27535], [2030, 23000, 53505],
+test('Seoul adds only November and December approvals after the October total', () => {
+  assert.equal(throughOctober, 29622);
+  assert.equal(approvals.reduce((n, r) => n + r.count, 0), 104);
+  assert.deepEqual(['11', '12'].map((month) => approvals.filter((r) => r.date.startsWith(month))
+    .reduce((n, r) => n + r.homes, 0)), [7155, 957]);
+  const html = renderLab('seoul-housing');
+  assert.match(html, /2026년 준공 잠정 37,734호/);
+  assert.match(html, /잠실래미안아이파크/);
+  assert.equal(html.match(/data-year="2026"[^]*?<\/button>/)[0].match(/<i /g).length, 2);
+});
+
+test('Seoul sums started projects once by move-in year, falling back to completion or inspection', () => {
+  assert.equal(schedules.length, 90);
+  assert.equal(new Set(schedules.map((s) => s.district)).size, 24);
+  assert.equal(new Set(schedules.map((s) => s.district + s.name)).size, schedules.length);
+  assert.ok(schedules.every((s) => s.start && s.source && s.homes > 0));
+  assert.equal(forecast.reduce((n, r) => n + r.sites.length, 0), schedules.length);
+  assert.deepEqual(forecast.map((r) => [r.year, r.sites.length, r.moveIn, r.other, r.scheduled]), [
+    [2027, 27, 16644, 249, 16893], [2028, 28, 11254, 3221, 14475],
+    [2029, 19, 6187, 8856, 15043], [2030, 16, 7918, 17444, 25362],
   ]);
+  const site = (name) => schedules.find((s) => s.name === name);
+  assert.equal(site('성동자이 리버뷰').year, 2027);
+  assert.equal(site('서울원 아이파크').homes, 1856);
+  assert.equal(site('서울대방 신혼희망타운').homes, 283);
+  assert.equal(site('서울공릉 신혼희망타운').homes, 294);
+  assert.ok(!site('넥시온 서초'));
+  assert.equal(schedules.reduce((n, r) => n + r.homes, 0), 71773);
+});
+
+test('Seoul stops net changes with the last full pair and keeps 253-site plans off the citywide axis', () => {
   assert.equal(cohorts.reduce((n, r) => n + r.existing, 0), 222126);
   assert.equal(cohorts.reduce((n, r) => n + r.planned, 0), 309500);
-  for (const key of ['seoul-housing', 'seoul-loss']) {
-    const html = renderLab(key);
-    const partial = html.match(/data-year="2025"[^]*?<\/button>/)[0];
-    assert.match(partial, /멸실 미공표/);
-    assert.doesNotMatch(partial, /sh-demolished|<em|차이/);
-    assert.equal(html.match(/data-era="forecast"/g).length, 5);
-    assert.match(html, /2030년 [^"]*철거 대상 53,505호/);
-    assert.doesNotMatch(html, /35,546|38,241|−39,712/);
-  }
+  assert.ok(forecast.every((r) => r.lost === null && r.built === undefined));
   const chart = renderLab('seoul-housing');
   assert.match(chart, /2025년 준공 47,105호/);
-  const lines = [...chart.matchAll(/<polyline points="([^"]+)"([^>]*)>/g)];
-  assert.deepEqual(lines.map((m) => m[1].split(' ').length), [4, 15, 5]);
-  assert.match(lines[2][1], /^20\.5,/);
-  assert.match(lines[2][2], /stroke-dasharray/);
-  assert.match(chart, /약 −31,000/);
+  assert.doesNotMatch(chart, /약 −31,000|단순 차이|준공 추정|NaN|undefined/);
+  for (const [, year, button] of chart.matchAll(/data-year="(202[5-9]|2030)"([^]*?)<\/button>/g)) {
+    assert.match(button, /멸실 미공표/);
+    assert.doesNotMatch(button, /철거 대상|sh-demolished|<em|차이/);
+    if (year > 2025) assert.match(button, /sh-hatch/);
+    if (year > 2026) assert.match(button, /sh-other/);
+  }
+  const lines = [...chart.matchAll(/<polyline points="([^"]+)"/g)];
+  assert.deepEqual(lines.map((m) => m[1].split(' ').length), [4, 15]);
+  assert.match(chart, /2030년 입주·준공 예정 25,362호/);
+  assert.match(chart, /신속통합기획 253곳 · 착공 목표별 철거 대상/);
+  const loss = renderLab('seoul-loss');
+  assert.match(loss, /2030년 철거 대상 53,505가구/);
+  assert.doesNotMatch(loss, /입주·준공 예정|성동자이 리버뷰|NaN|undefined/);
 });
 
 test('December starts match 24 unique June district records without adding them to planned losses', () => {

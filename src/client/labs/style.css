@@ -253,6 +253,7 @@
 .sh-report {
   --sh-build: #449678;
   --sh-loss: #d07a48;
+  --sh-other: #536d9d;
   --sh-north: #235f55;
   --sh-south: #435c8b;
   font-size: 0.86rem;
@@ -260,6 +261,7 @@
 [data-theme='dark'] .sh-report {
   --sh-build: #50b499;
   --sh-loss: #ec9766;
+  --sh-other: #90aae2;
 }
 .sh-head, .sh-subhead, .sh-legend, .sh-type {
   display: flex;
@@ -345,13 +347,27 @@
 }
 .sh-zero { border-top: 1px solid var(--text-muted); }
 [data-era=forecast] { --era: #bb8251; }
-.sh-timeline [data-era=forecast] i {
+.sh-forecast-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.8rem;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+.sh-forecast-key span::before {
+  content: '';
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.25em;
+  vertical-align: -0.05em;
+  background-color: var(--sh-build);
+}
+.sh-timeline [data-era=forecast] .sh-other, .sh-forecast-key span:last-child::before { background-color: var(--sh-other); }
+.sh-timeline [data-era=forecast] .sh-hatch, .sh-forecast-key span::before {
   background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--surface) 3px 4.5px);
 }
-.sh-timeline [data-era=forecast] em {
-  background: var(--surface);
-  border: 1.5px solid var(--text);
-}
+.sh-timeline button .sh-base { border-radius: 0; }
 .sh-timeline small {
   position: absolute;
   left: 50%;
@@ -361,9 +377,8 @@
 }
 .sh-key, .sh-plans { padding-bottom: 0.8rem; }
 .sh-plans { border-top: 1px solid var(--border); padding-top: 0.85rem; }
-.sh-plans + .sh-details { margin-bottom: 0.55rem; }
-.sh-plans + .sh-details th small { display: block; font-weight: 450; color: var(--text-muted); }
-.sh-report .sh-plans + .sh-details th:first-child { white-space: normal; text-align: left; }
+.sh-details small { display: block; font-weight: 450; color: var(--text-muted); }
+.sh-report .sh-details th:first-child { white-space: normal; text-align: left; }
 [data-era=first] { --era: #d7a534; }
 [data-era=park] { --era: #7b83d5; }
 [data-era=return] { --era: #3bb997; }
@@ -526,7 +541,7 @@
 .sh-scroll th:first-child { position: sticky; left: 0; background: var(--surface-subtle); }
 .sh-timeline button:is([data-year="2010"], [data-year="2020"], [data-year="2030"]) span { font-weight: 750; }
 @container (max-width: 545px) {
-  .sh-report .sh-plans + .sh-details :is(th, td) { padding: 0.32rem 0.15rem; font-size: 0.73rem; }
+  .sh-report .sh-details :is(th, td) { padding: 0.32rem 0.15rem; font-size: 0.73rem; }
   .sh-columns { grid-template-columns: 1fr; gap: 0; }
   .sh-figures, .sh-timeline button { font-size: 0.78rem; }
   .sh-scope, .sh-timeline { margin-left: 2.1rem; }

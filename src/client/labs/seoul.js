@@ -1,3 +1,4 @@
+import { approvals, schedules, throughOctober } from './seoul-supply.js';
 import { bars, field, fmt, lab, view } from './plots.js';
 
 // 서울 전체, 단위는 호. 아파트 / 다세대·연립 / 단독·다가구 / 기타(서울시 자료에만 있음).
@@ -38,17 +39,15 @@ export const annual = [
 
 // 서울시가 국회에 제출한 253곳. 착공 목표 연도별 기존 가구와 4년 뒤 준공 목표.
 // https://www.arunews.com/news/articleView.html?idxno=67293 (오기형 의원실 첫 표)
-// 마지막 열은 최재란 의원의 3월 분석에 실린 연도별 정비사업 준공 추정(천 호 단위).
-// https://slownews.kr/156125  두 열은 서로 다른 시점의 계획이다.
 export const cohorts = [
-  // 착공 목표, 기존, 계획, 그해 다른 현장 등을 포함한 정비사업 준공 추정
-  [2026, 28776, 30299, 15000],
-  [2027, 24142, 29876, 7000],
-  [2028, 18413, 25640, 8000],
-  [2029, 27535, 46217, 8000],
-  [2030, 53505, 74197, 23000],
-  [2031, 69755, 103271, 34000],
-].map(([year, existing, planned, completions]) => ({ year, existing, planned, completions }));
+  // 착공 목표, 기존, 계획
+  [2026, 28776, 30299],
+  [2027, 24142, 29876],
+  [2028, 18413, 25640],
+  [2029, 27535, 46217],
+  [2030, 53505, 74197],
+  [2031, 69755, 103271],
+].map(([year, existing, planned]) => ({ year, existing, planned }));
 
 // 서울시 도시정비사업 통계 OA-22856 2026년 6월 엑셀의 구역 코드, 구역명, 구, 이주종료월,
 // 기존 가구수에 12월 18일 신속통합기획 2.0 실적표 3쪽의 착공 세대수를 연결했다.
@@ -83,10 +82,18 @@ export const startedSites = [
 // 2025년 준공만 공표됨. 미공표 멸실은 0과 구분하고 시장별 평균에서도 제외한다.
 const builds2025 = [41893, 4461, 751];
 const partial = { year: 2025, built: sum(builds2025), builds: builds2025, lost: null };
-export const forecast = cohorts.filter((r) => r.year <= 2030).map((r) => ({
-  year: r.year, built: r.completions, lost: r.existing, planned: r.planned, projected: true,
-}));
-const series = [...annual, partial, ...forecast];
+const homes = (rows) => sum(rows.map((r) => r.homes));
+const provisional = { year: 2026, throughOctober, approved: homes(approvals), lost: null };
+export const forecast = [2027, 2028, 2029, 2030].map((year) => {
+  const sites = schedules.filter((s) => s.year === year);
+  const moveIn = homes(sites.filter((s) => s.kind === '입주'));
+  const other = homes(sites.filter((s) => s.kind !== '입주'));
+  return { year, sites, moveIn, other, scheduled: moveIn + other, lost: null };
+});
+// 정비사업 기존 가구는 서울 전체 멸실과 범위가 달라 멸실 전용 그래프에서만 표시한다.
+const series = [...annual, partial, provisional, ...forecast];
+const cohortFor = (row) => cohorts.find((c) => c.year === row.year);
+const supply = (row) => row.built ?? row.scheduled ?? (row.throughOctober + row.approved);
 
 // 서울시 역대 시장 https://www.seoul.go.kr/seoul/mayor.do
 // 한 사람이 1~12월을 모두 재임한 해만 사용한다. 2025년은 멸실 미공표.
@@ -145,8 +152,8 @@ function ratio(label, key) {
     <div style="--share:${share}%"><b>${share.toFixed(1)}%</b><b>${(100 - share).toFixed(1)}%</b></div></div>`;
 }
 
-function table(summary, headings, rows) {
-  return `<details class="sh-details"><summary>${summary}</summary>
+function table(summary, headings, rows, open = false) {
+  return `<details class="sh-details"${open ? ' open' : ''}><summary>${summary}</summary>
     <div class="sh-scroll" tabindex="0" role="region" aria-label="${summary}"><table>
     <thead><tr>${headings.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>
     <tbody>${rows.map(([label, ...values]) => `<tr><th scope="row">${label}</th>${values.map((v) =>
@@ -166,12 +173,26 @@ function byRegion() {
 
 // Keep the same zero and scale when switching years. The negative range covers the largest loss.
 function breakdown(row, compare) {
-  if (row.projected) {
-    return `<div class="sh-subhead">${row.year}년 착공 목표 구역</div>
-      <div class="sh-type">기존 가구 <b>${fmt(row.lost)}가구</b></div>
-      <div class="sh-type">${row.year + 4}년 준공 목표 <b>${fmt(row.planned)}호</b></div>
-      <div class="sh-type">완공 뒤 순증 <b>${signed(row.planned - row.lost)}호</b></div>
+  const plan = !compare && cohortFor(row);
+  if (plan) {
+    const { year, existing, planned } = plan;
+    return `<div class="sh-subhead">${year}년 착공 목표 구역</div>
+      <div class="sh-type">기존 가구 <b>${fmt(existing)}가구</b></div>
+      <div class="sh-type">${year + 4}년 준공 목표 <b>${fmt(planned)}호</b></div>
+      <div class="sh-type">완공 뒤 순증 <b>${signed(planned - existing)}호</b></div>
       <div class="sh-caption">이 구역들에 새집이 모두 들어섰을 때의 변화다. 착공하는 해에는 아직 입주할 수 없다.</div>`;
+  }
+  if (row === provisional) {
+    return `<div class="sh-subhead">2026년 서울 준공 잠정치</div>
+      <div class="sh-type">국토부 1~10월 <b>${fmt(row.throughOctober)}호</b></div>
+      <div class="sh-type">서울시 11월~12월 17일 <b>${fmt(row.approved)}호</b></div>
+      <div class="sh-caption">11월부터는 서울시 대장의 사용검사·사용승인일로 집계했다.</div>`;
+  }
+  if (row.sites) {
+    return `<div class="sh-subhead">${row.year}년 서울 착공 현장 ${row.sites.length}곳</div>
+      <div class="sh-type">입주 예정 <b>${fmt(row.moveIn)}호</b></div>
+      <div class="sh-type">준공·검사 등 예정 <b>${fmt(row.other)}호</b></div>
+      <div class="sh-caption">가장 큰 현장 · ${largestSite(row.sites)}</div>`;
   }
   if (row.lost === null) {
     return `<div class="sh-subhead">2025년 서울 전체</div>
@@ -195,21 +216,26 @@ function breakdown(row, compare) {
       : '다가구주택은 한 건물 안에서 독립해 사는 공간마다 한 호로 센다.'}</div>`;
 }
 
-function difference(row) {
-  if (row.lost === null) return '—';
-  const value = row.built - row.lost;
-  // 준공 전망 원표가 천 호 단위이므로 차이도 그 단위까지만 표시한다.
-  return row.projected ? '약 ' + signed(Math.round(value / 1000) * 1000) : signed(value);
+function largestSite(sites) {
+  const { name, homes } = sites.reduce((a, b) => a.homes >= b.homes ? a : b);
+  return `${name} ${fmt(homes)}호`;
+}
+
+function supplyLabel(row) {
+  return row.sites ? '입주·준공 예정' : row === provisional ? '준공 잠정' : '준공';
+}
+
+function lossText(row) {
+  const plan = cohortFor(row);
+  if (plan) return `철거 대상 ${fmt(plan.existing)}가구`;
+  return row.lost === null ? '멸실 미공표' : `멸실 ${fmt(row.lost)}호`;
 }
 
 function figures(row, compare) {
-  const { year, built, lost, projected } = row;
-  const loss = lost === null ? '미공표' : fmt(lost);
-  const label = projected ? '철거 대상' : '멸실';
-  if (!compare) return `<span class="sh-loss">${year}년 ${label} <b>${loss}${lost === null ? '' : '호'}</b></span>`;
-  return `<span class="sh-build">${projected ? '준공 추정' : '준공'} <b>${fmt(built)}</b></span>
-    <span class="sh-loss">${label} <b>${loss}</b></span>
-    <span class="sh-net">${projected ? '단순 차이' : '준공 − 멸실'} <b>${difference(row)}</b></span>`;
+  if (!compare) return `<span class="sh-loss">${row.year}년 <b>${lossText(row)}</b></span>`;
+  return `<span class="sh-build">${supplyLabel(row)} <b>${fmt(supply(row))}</b></span>
+    <span class="sh-loss">멸실 <b>${row.lost === null ? '—' : fmt(row.lost)}</b></span>
+    <span class="sh-net">준공 − 멸실 <b>${row.lost === null ? '—' : signed(row.built - row.lost)}</b></span>`;
 }
 
 function timeline(compare) {
@@ -219,53 +245,79 @@ function timeline(compare) {
   const height = (value) => (value * 100) / (top - bottom);
   const ticks = compare ? [100000, 50000, 0, -50000] : [60000, 30000, 0];
   const initial = annual.at(-1);
-  function line(rows, dashed = false) {
+  function line(rows) {
     const points = rows.map((r) => `${series.indexOf(r) + 0.5},${pos(r.built - r.lost)}`);
-    return `<polyline points="${points.join(' ')}" stroke="currentColor" stroke-width="2" fill="none"
-      ${dashed ? 'stroke-dasharray="4 4"' : ''} vector-effect="non-scaling-stroke"/>`;
+    return `<polyline points="${points.join(' ')}" stroke="currentColor" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/>`;
   }
-  return `<div class="sh-scope" style="--actual:${100 * (series.length - forecast.length) / series.length}%">
-    <span>서울 전체 실적</span><span>정비사업 예상</span>
+  function bar(value, base = 0, style = '') {
+    return `<i class="${style}" style="top:${pos(base + value)}%;height:${height(value)}%"></i>`;
+  }
+  function supplyBars(row) {
+    if (row === provisional) return bar(row.throughOctober, 0, 'sh-base') + bar(row.approved, row.throughOctober, 'sh-hatch');
+    if (row.sites) return bar(row.moveIn, 0, 'sh-hatch sh-base') + bar(row.other, row.moveIn, 'sh-hatch sh-other');
+    return bar(row.built);
+  }
+  function lossBar(row) {
+    if (row.lost !== null) return bar(row.lost, compare ? -row.lost : 0, 'sh-demolished');
+    if (compare) return '';
+    const plan = cohortFor(row);
+    return plan ? bar(plan.existing, 0, 'sh-demolished sh-hatch') : '<small style="top:45%">—</small>';
+  }
+  return `<div class="sh-scope" style="--actual:${100 * series.indexOf(provisional) / series.length}%">
+    <span>서울 전체 실적</span><span>${compare ? '잠정·예정' : '정비사업'}</span>
   </div>
   <div class="sh-timeline" role="group" aria-label="연도별 ${compare ? '준공과 멸실' : '멸실'} 물량">
     ${ticks.map((v) => `<div class="sh-grid${v === 0 ? ' sh-zero' : ''}" style="top:${pos(v)}%" aria-hidden="true"><span>${v ? fmt(v / 10000) + '만' : '0'}</span></div>`).join('')}
     ${series.map((r) => {
-      const { year, built, lost, projected } = r;
+      const { year, built, lost } = r;
       const period = averages.find((p) => p.start <= year && year <= p.end);
-      const era = projected ? 'forecast' : year === 2025 ? 'return' : period?.era ?? 'mixed';
-      const title = projected ? '정비사업 예상' : year === 2025 ? '오세훈 복귀 이후' : period?.name ?? '교체·권한대행';
-      const loss = lost === null ? '멸실 미공표' : `${projected ? '철거 대상' : '멸실'} ${fmt(lost)}호`;
-      const text = compare ? `${projected ? '준공 추정' : '준공'} ${fmt(built)}호, ${loss}${lost === null ? '' : ', 차이 ' + difference(r) + '호'}` : loss;
+      const era = year >= 2026 ? 'forecast' : year === 2025 ? 'return' : period?.era ?? 'mixed';
+      const title = year >= 2026 ? (compare ? '서울 착공 현장 집계' : '신속통합기획 253곳') :
+        year === 2025 ? '오세훈 복귀 이후' : period?.name ?? '교체·권한대행';
+      const text = compare ? `${supplyLabel(r)} ${fmt(supply(r))}호, ${lost === null ? '멸실 미공표' :
+        lossText(r) + ', 차이 ' + signed(built - lost) + '호'}` : lossText(r);
       return `<button type="button" disabled data-year="${year}" data-era="${era}"
         aria-pressed="${r === initial}" aria-label="${year}년 ${text}, ${title}">
-        ${compare ? `<i style="top:${pos(built)}%;height:${height(built)}%"></i>` : ''}
+        ${compare ? supplyBars(r) : ''}
         ${compare && lost !== null ? `<em style="top:${pos(built - lost)}%"></em>` : ''}
-        ${lost === null ? `<small style="top:${compare ? 77 : 45}%">—</small>`
-          : `<i class="sh-demolished" style="top:${pos(compare ? 0 : lost)}%;height:${height(lost)}%"></i>`}
+        ${lossBar(r)}
         <span>${String(year).slice(2)}</span>
       </button>`;
     }).join('')}
     ${compare ? `<svg viewBox="0 0 ${series.length} 100" preserveAspectRatio="none" aria-hidden="true">
-      ${line(annual.filter((r) => r.year < 2010))}${line(annual.filter((r) => r.year >= 2010))}${line(forecast, true)}</svg>` : ''}
+      ${line(annual.filter((r) => r.year < 2010))}${line(annual.filter((r) => r.year >= 2010))}</svg>` : ''}
   </div>
-  <div class="sh-caption sh-key">${compare ? '2025년 서울 전체 준공은 ' + fmt(partial.built) + '호다. ' : '2025년 '}멸실 통계는 아직 나오지 않았다.
-  <b>${compare ? '빗금 막대와 점선은' : '빗금 막대는'} 정비사업 예상치다.</b> 철거 대상은 신속통합기획 253곳의 기존 가구를 착공 목표 연도별로 더했다. 착공 전해에 이미 철거를 마친 집도 이 수에 들어갈 수 있다.</div>`;
+  <div class="sh-caption sh-key">${compare
+    ? `<div class="sh-forecast-key"><b>2027~2030년</b><span>입주 예정</span><span>준공·검사 등 예정</span></div>
+      2025년 서울 준공은 ${fmt(partial.built)}호다. 2026년은 10월까지의 준공에 11월~12월 17일 사용검사·승인분(빗금)을 더했다.
+      서울 전체 멸실 통계가 나온 2024년까지만 순증을 그렸다.`
+    : '2025년 멸실 통계는 아직 나오지 않았다. <b>빗금은 신속통합기획 253곳의 착공 목표 연도별 기존 가구 수다.</b> 착공 전해에 이미 철거를 마친 집도 들어갈 수 있다.'}</div>`;
+}
+
+function supplyTable() {
+  return `<div class="sh-plans">
+    <div class="sh-subhead">서울 전역 착공 현장 ${schedules.length}곳 <small>예정 연도별 · 호</small></div>
+    <table class="sh-compact" aria-label="서울 착공 현장별 입주 및 준공 예정 합계">
+      <thead><tr><th scope="col">연도</th><th scope="col">현장</th><th scope="col">입주</th>
+      <th scope="col">준공·검사 등</th><th scope="col">합계</th></tr></thead>
+      <tbody>${forecast.map((r) => `<tr><th scope="row">${r.year}</th><td>${r.sites.length}곳</td>
+        <td>${fmt(r.moveIn)}</td><td>${fmt(r.other)}</td><td><b>${fmt(r.scheduled)}</b></td></tr>`).join('')}</tbody>
+    </table>
+    <div class="sh-caption">정비사업과 일반 분양·임대, 공공주택을 함께 셌다. 입주 일정이 없는 곳은 준공·사용검사·공사 종료 예정일을 썼다. 착공 전이거나 일정을 알 수 없는 곳은 빠져 있어 서울 전체 준공 실적과 차이가 난다.</div>
+  </div>
+  ${table(`2026년 준공 잠정 ${fmt(supply(provisional))}호 · 12월 17일까지`,
+    ['집계 대상', '기간·날짜', '건수', '호수'],
+    [['국토부 서울 누계', '1~10월', '—', throughOctober], ...approvals.map((a) => [a.name, a.date, a.count, a.homes])])}
+  ${forecast.map((r) => table(`${r.year}년 예정 ${fmt(r.scheduled)}호 · ${r.sites.length}곳`,
+    ['현장', '호수', '일정 출처', '착공 근거'],
+    r.sites.map((s) => [`${s.name}<small>${s.district}</small>`, s.homes, `${s.kind}<small>${s.source}</small>`, s.start]))).join('')}`;
 }
 
 function planTable(compare) {
-  return `<div class="sh-plans">
-    <div class="sh-subhead">정비사업 예상 물량 <small>2026~2030년 · 호</small></div>
-    <table class="sh-compact" aria-label="정비사업 연도별 예상 물량">
-      <thead><tr><th scope="col">연도</th>${compare ? '<th scope="col">준공 추정</th>' : ''}<th scope="col">철거 대상</th>
-      <th scope="col">${compare ? '단순 차이' : '준공 목표'}</th></tr></thead>
-      <tbody>${forecast.map((r) => `<tr><th scope="row">${r.year}</th>
-        ${compare ? `<td>${fmt(r.built)}</td>` : ''}<td>${fmt(r.lost)}</td>
-        <td><b>${compare ? difference(r) : r.year + 4 + '년'}</b></td></tr>`).join('')}</tbody>
-    </table>
-    <div class="sh-caption">${compare
-      ? '최재란 시의원의 준공 추정치(3월)에서 오기형 의원실이 공개한 기존 가구 수(9월)를 뺐다. 준공 추정치에 맞춰 천 호 단위로 반올림했다. 서울 전체 순증·순감과는 다르다.'
-      : '준공 목표는 그해 착공할 구역에 새집이 들어설 시기다. 이사와 철거를 먼저 마친 곳도 있다.'}</div>
-  </div>`;
+  const rows = cohorts.slice(0, 5).map((r) => [r.year, r.existing, r.year + 4, r.planned]);
+  const plans = table('신속통합기획 253곳 · 착공 목표별 철거 대상',
+    ['착공 목표', '기존 가구', '준공 목표', '계획 주택'], rows, !compare);
+  return compare ? supplyTable() + plans : plans;
 }
 
 function siteTable() {
