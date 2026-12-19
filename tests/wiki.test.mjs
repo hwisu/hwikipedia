@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { clientVersion } from '../scripts/build.mjs';
+import { renderLayout } from '../src/templates/layout.mjs';
 import { renderGraphPage } from '../src/templates/pages.mjs';
 import { parseFrontmatter } from '../src/lib/frontmatter.mjs';
 import { renderMarkdown } from '../src/lib/markdown.mjs';
@@ -230,4 +235,23 @@ test('graph explorer exposes category overview, document view and optional seeds
   assert.match(page, /data-graph-bridges/);
   assert.match(page, /data-graph-results/);
   assert.doesNotMatch(page, /data-graph-toggle-missing[^>]*checked/);
+});
+
+test('a changed nested module invalidates asset URLs throughout the layout', (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wiki-client-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(dir, 'motion'));
+  const file = path.join(dir, 'motion', 'scene.js');
+  fs.writeFileSync(file, 'const n = 1;');
+  const before = clientVersion(dir);
+  assert.equal(clientVersion(dir), before);
+  fs.writeFileSync(file, 'const n = 2;');
+  const assetVersion = clientVersion(dir);
+  assert.notEqual(assetVersion, before);
+  const html = renderLayout({ assetVersion, hasMotion: true, hasLab: true, contentHtml: '', allSlugs: [] });
+  const assets = [...html.matchAll(/(?:href|src)="(\/assets\/[^"]+)"/g)].map(m => m[1]);
+  for (const name of ['app.js', 'graph.js', 'style.css', 'labs/start.js', 'motion/player.js']) {
+    assert.ok(assets.includes(`/assets/${assetVersion}/${name}`));
+  }
+  assert.ok(assets.every(url => url.startsWith(`/assets/${assetVersion}/`)));
 });

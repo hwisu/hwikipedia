@@ -3,6 +3,7 @@
  * Compiles content/wiki/*.md + src/client/* + public/* -> dist/
  */
 
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,6 +32,18 @@ function writeOut(relPath, content) {
   const fullPath = path.join(DIST_DIR, relPath);
   ensureDir(path.dirname(fullPath));
   fs.writeFileSync(fullPath, content, 'utf8');
+}
+
+// Version the entire module graph so relative imports use the same release.
+export function clientVersion(dir) {
+  const hash = createHash('sha256');
+  for (const name of fs.readdirSync(dir, { recursive: true }).sort()) {
+    const file = path.join(dir, name);
+    if (!fs.statSync(file).isFile()) continue;
+    const bytes = fs.readFileSync(file);
+    hash.update(name.split(path.sep).join('/')).update('\0').update(String(bytes.length)).update('\0').update(bytes);
+  }
+  return hash.digest('hex').slice(0, 16);
 }
 
 function copyDirRecursive(srcDir, destDir) {
@@ -76,8 +89,10 @@ export function buildSite(options = {}) {
   // Copy public static assets (CNAME, favicon.svg, robots.txt, etc.)
   copyDirRecursive(PUBLIC_DIR, DIST_DIR);
 
-  // Copy client styles & scripts
+  // Keep unversioned URLs working for previously cached HTML.
+  const assetVersion = clientVersion(CLIENT_DIR);
   copyDirRecursive(CLIENT_DIR, path.join(DIST_DIR, 'assets'));
+  copyDirRecursive(CLIENT_DIR, path.join(DIST_DIR, 'assets', assetVersion));
 
   const allSlugs = wiki.docs.map((d) => d.slug);
 
@@ -87,6 +102,7 @@ export function buildSite(options = {}) {
     renderLayout({
       canonicalPath: '/',
       activeNav: 'home',
+      assetVersion,
       allSlugs,
       isDev,
       contentHtml: renderHomePage(wiki),
@@ -101,6 +117,7 @@ export function buildSite(options = {}) {
       description: 'hwikipedia 문서 간 연결 그래프',
       canonicalPath: '/graph/',
       activeNav: 'graph',
+      assetVersion,
       allSlugs,
       isDev,
       contentHtml: renderGraphPage(wiki),
@@ -115,6 +132,7 @@ export function buildSite(options = {}) {
       description: 'hwikipedia 전체 문서 목록',
       canonicalPath: '/docs/',
       activeNav: 'docs',
+      assetVersion,
       allSlugs,
       isDev,
       contentHtml: renderDocsArchivePage(wiki),
@@ -132,6 +150,7 @@ export function buildSite(options = {}) {
         currentSlug: doc.slug,
         hasMotion: doc.features.includes('motion'),
         hasLab: doc.features.includes('lab'),
+        assetVersion,
         allSlugs,
         isDev,
         contentHtml: renderDocPage(doc),
@@ -145,6 +164,7 @@ export function buildSite(options = {}) {
     renderLayout({
       title: '문서를 찾을 수 없습니다',
       canonicalPath: '/404.html',
+      assetVersion,
       allSlugs,
       isDev,
       contentHtml: render404Page(),

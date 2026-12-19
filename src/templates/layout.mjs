@@ -15,6 +15,7 @@ const DEFAULT_DESCRIPTION = '매일 알게 되는 걸 기록하는 노트';
  *   canonicalPath?: string,
  *   activeNav?: 'home' | 'docs' | 'graph' | '',
  *   currentSlug?: string,
+ *   assetVersion?: string,
  *   hasMotion?: boolean,
  *   hasLab?: boolean,
  *   allSlugs: string[],
@@ -24,6 +25,7 @@ const DEFAULT_DESCRIPTION = '매일 알게 되는 걸 기록하는 노트';
  * }} opts
  */
 export function renderLayout(opts) {
+  const assets = opts.assetVersion ? `/assets/${escapeAttr(opts.assetVersion)}` : '/assets';
   const pageTitle = opts.title ? `${opts.title} — ${SITE_NAME}` : `${SITE_NAME} — 매일 알게 되는 걸 기록하는 노트`;
   const description = opts.description || DEFAULT_DESCRIPTION;
   const canonicalPath = opts.canonicalPath || '/';
@@ -74,9 +76,9 @@ export function renderLayout(opts) {
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="/assets/style.css" />
-  ${opts.hasMotion ? '<link rel="stylesheet" href="/assets/motion/style.css" /><script type="module" src="/assets/motion/player.js"></script>' : ''}
-  ${opts.hasLab ? '<link rel="stylesheet" href="/assets/labs/style.css" /><script type="module" src="/assets/labs/start.js"></script>' : ''}
+  <link rel="stylesheet" href="${assets}/style.css" />
+  ${opts.hasMotion ? `<link rel="stylesheet" href="${assets}/motion/style.css" /><script type="module" src="${assets}/motion/player.js"></script>` : ''}
+  ${opts.hasLab ? `<link rel="stylesheet" href="${assets}/labs/style.css" /><script type="module" src="${assets}/labs/start.js"></script>` : ''}
 </head>
 <body${bodyClass}>
   <a href="#main-content" class="skip-link">본문으로 바로가기</a>
@@ -182,8 +184,8 @@ export function renderLayout(opts) {
     window.__WIKI_SLUGS__ = ${slugsJson};
     window.__WIKI_CURRENT_SLUG__ = ${currentSlugJson};
   </script>
-  <script src="/assets/app.js" defer></script>
-  <script src="/assets/graph.js" defer></script>
+  <script src="${assets}/app.js" defer></script>
+  <script src="${assets}/graph.js" defer></script>
   ${devScript}
 </body>
 </html>`;
