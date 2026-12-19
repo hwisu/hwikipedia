@@ -30,6 +30,7 @@ const MIME = {
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
   '.txt': 'text/plain; charset=utf-8',
+  '.mp3': 'audio/mpeg',
   '.ico': 'image/x-icon',
 };
 
@@ -93,6 +94,24 @@ const server = http.createServer((req, res) => {
 
   if (resolved && typeof resolved === 'string') {
     const ext = path.extname(resolved).toLowerCase();
+    // Browsers seek into MP3s with single byte ranges.
+    if (ext === '.mp3') {
+      const size = fs.statSync(resolved).size;
+      res.setHeader('Accept-Ranges', 'bytes');
+      const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
+      if (range) {
+        const start = Number(range[1]);
+        const end = Math.min(Number(range[2] || size - 1), size - 1);
+        if (start > end) {
+          res.writeHead(416, { 'Content-Range': 'bytes */' + size });
+          return res.end();
+        }
+        res.writeHead(206, { 'Content-Type': MIME[ext], 'Content-Length': end - start + 1,
+          'Content-Range': `bytes ${start}-${end}/${size}` });
+        return fs.createReadStream(resolved, { start, end }).pipe(res);
+      }
+      res.setHeader('Content-Length', size);
+    }
     res.writeHead(200, {
       'Content-Type': MIME[ext] || 'application/octet-stream',
       'Cache-Control': 'no-cache',

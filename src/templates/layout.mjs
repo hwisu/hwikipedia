@@ -99,6 +99,30 @@ export function renderLayout(opts) {
       </div>
 
       <div class="header-actions">
+        <button type="button" class="action-btn" id="bgm" aria-label="배경음악 한 장 더" popovertarget="album">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3 15 1v10a2.7 2.1 0 1 1-1.5-1.9V4L6.5 5.4V13A2.7 2.1 0 1 1 5 11.1Z"/></svg>
+          <span class="action-label">BGM</span>
+        </button>
+        <section id="album" popover aria-label="한 장 더 앨범">
+          <div class="record-head">
+            <div class="sleeve" aria-hidden="true"><span>한 장 더</span></div>
+            <div><small>HWIKIPEDIA · VOL. 01</small><strong>한 장 더</strong>
+            <span>12곡 · 19분 · Google Flow Music</span></div>
+            <button popovertarget="album" aria-label="앨범 닫기">×</button>
+          </div>
+          <div class="deck">
+            <div id="now" aria-live="polite"></div>
+            <div class="timeline"><time>0:00</time><input type="range" aria-label="재생 위치" value="0" step="0.1" disabled><time>0:00</time></div>
+            <div class="transport">
+              <button id="prev" aria-label="이전 곡">◀◀</button>
+              <button id="play" aria-label="재생">▶</button>
+              <button id="next" aria-label="다음 곡">▶▶</button>
+              <button id="repeat" aria-label="반복 방식">전체 반복</button>
+              <input type="range" aria-label="음량" min="0" max="1" step="0.01" value="0.35">
+            </div>
+          </div>
+          <div class="tracks"></div>
+        </section>
         <button type="button" class="action-btn search-trigger" data-open-search aria-label="문서 검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <span class="action-label">검색</span>
@@ -184,6 +208,7 @@ export function renderLayout(opts) {
     window.__WIKI_SLUGS__ = ${slugsJson};
     window.__WIKI_CURRENT_SLUG__ = ${currentSlugJson};
   </script>
+  <script src="${assets}/album.js" defer></script>
   <script src="${assets}/app.js" defer></script>
   <script src="${assets}/graph.js" defer></script>
   ${devScript}
