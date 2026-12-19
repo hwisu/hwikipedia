@@ -1,0 +1,26 @@
+---
+title: "이벤트 소싱"
+summary: "지금의 값에 이른 사건들을 원본으로 보관하고 상태를 다시 계산하는 방식이다."
+aliases: ["Event Sourcing"]
+category: "소프트웨어·컴퓨터과학"
+tags: ["이벤트 로그", "상태 재구성", "CQRS"]
+created: "2026-12-19"
+updated: "2026-12-19"
+---
+
+## 개요
+
+장부 맨 아래 합계가 바뀌어도 입출금 내역은 남는다. 이런 내역을 차례로 적용해 현재 상태를 구한다.
+
+## 과거의 잔액을 어떻게 알아낼까?
+
+잔액 7천 원만 남기면 만 원 입금 뒤 3천 원을 썼는지 알 수 없다. 입출금을 순서대로 남기면 과거 시점의 잔액도 구할 수 있다.
+
+모든 [[도메인 이벤트]]를 영구히 보관해야 하는 것은 아니다. 원본을 사건으로 둘지, 상태를 저장하고 필요한 알림만 따로 보낼지를 구별한다.
+
+> [!memory]
+> [[스냅샷]] 이후만 읽으면 복원이 빨라진다. [[리플레이 검증]] 때 실제 출금까지 반복하지 않도록 분리한다.
+
+## 참고 자료
+
+- [Azure Cosmos DB design pattern: Event sourcing - Code Samples · learn.microsoft.com](https://learn.microsoft.com/en-us/samples/azure-samples/cosmos-db-design-patterns/event-sourcing/)
