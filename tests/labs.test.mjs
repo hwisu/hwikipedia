@@ -8,7 +8,7 @@ import { allocation, loanSchedule } from '../src/client/labs/money.js';
 import { displacement, arm, solveArm } from '../src/client/physics.js';
 import { luminance } from '../src/client/labs/geometry.js';
 import { atLeastOne, drawDice } from '../src/client/labs/experiments.js';
-import { annual, averages, regions, splitByRiver } from '../src/client/labs/seoul.js';
+import { annual, averages, cohorts, forecast, regions, splitByRiver, startedSites } from '../src/client/labs/seoul.js';
 
 const near = (actual, expected, epsilon = 1e-8) =>
   assert.ok(Math.abs(actual - expected) < epsilon, `${actual} != ${expected}`);
@@ -99,14 +99,15 @@ test('Seoul compares completed and lost homes for matching years and types only'
   assert.deepEqual(annual.at(-1).changes, [30688, 2678, -7133]);
   for (const key of ['seoul-housing', 'seoul-loss']) {
     const html = renderLab(key);
-    assert.equal(html.match(/data-year=/g).length, annual.length);
+    assert.deepEqual([...html.matchAll(/data-year="(\d+)"/g)].map((m) => Number(m[1])),
+      Array.from({ length: 25 }, (_, i) => 2006 + i));
     assert.match(html, /13,322/);
-    assert.doesNotMatch(html, /2025|66,900/);
+    assert.doesNotMatch(html, /66,900/);
   }
   const chart = renderLab('seoul-housing');
   assert.match(chart, /−7,133/);
   assert.match(chart, /\+26,233/);
-  assert.equal(chart.match(/<polyline /g).length, 2);
+  assert.equal(chart.match(/<polyline /g).length, 3);
 });
 
 test('Seoul separates sources and excludes transition years from mayoral averages', () => {
@@ -129,21 +130,38 @@ test('Seoul separates sources and excludes transition years from mayoral average
   }
 });
 
-test('Seoul outlook keeps unreported losses blank and separates completions from assumptions', () => {
-  const spec = labs['seoul-outlook'];
-  assert.deepEqual(defaults(spec), [5924, 35546]);
-  const html = renderLab('seoul-outlook');
-  assert.match(html, /2025 <small>실적<\/small><\/th><td>47,105<\/td><td>미공표<\/td><td>—/);
-  for (const loss of ['38,241', '40,623', '43,233', '46,098', '49,247']) assert.ok(html.includes(loss));
-  assert.match(html, /−2,695/);
-  assert.match(html, /누계 −39,712호/);
-  for (const [late, net] of [[8618, '−1'], [8619, '0'], [8620, '+1'], [12125, '+3,506']]) {
-    const { plot } = spec.draw([late, 47105]);
-    assert.ok(plot.includes(`<td>38,241</td>\n          <td><b>${net}</b>`));
-    assert.match(plot, /\+1,007/);
-    assert.match(plot, /−2,142/);
+test('Seoul keeps missing 2025 losses out of both lines and shows the project forecast on the same axis', () => {
+  assert.deepEqual(forecast.map((r) => [r.year, r.built, r.lost]), [
+    [2026, 15000, 28776], [2027, 7000, 24142], [2028, 8000, 18413],
+    [2029, 8000, 27535], [2030, 23000, 53505],
+  ]);
+  assert.equal(cohorts.reduce((n, r) => n + r.existing, 0), 222126);
+  assert.equal(cohorts.reduce((n, r) => n + r.planned, 0), 309500);
+  for (const key of ['seoul-housing', 'seoul-loss']) {
+    const html = renderLab(key);
+    const partial = html.match(/data-year="2025"[^]*?<\/button>/)[0];
+    assert.match(partial, /멸실 미공표/);
+    assert.doesNotMatch(partial, /sh-demolished|<em|차이/);
+    assert.equal(html.match(/data-era="forecast"/g).length, 5);
+    assert.match(html, /2030년 [^"]*철거 대상 53,505호/);
+    assert.doesNotMatch(html, /35,546|38,241|−39,712/);
   }
-  assert.match(display('seoul-outlook', spec.examples['매년 2025년만큼 준공']), /누계 \+18,083호/);
+  const chart = renderLab('seoul-housing');
+  assert.match(chart, /2025년 준공 47,105호/);
+  const lines = [...chart.matchAll(/<polyline points="([^"]+)"([^>]*)>/g)];
+  assert.deepEqual(lines.map((m) => m[1].split(' ').length), [4, 15, 5]);
+  assert.match(lines[2][1], /^20\.5,/);
+  assert.match(lines[2][2], /stroke-dasharray/);
+  assert.match(chart, /약 −31,000/);
+});
+
+test('December starts match 24 unique June district records without adding them to planned losses', () => {
+  assert.equal(startedSites.length, 24);
+  assert.equal(new Set(startedSites.map((s) => s.code)).size, 24);
+  assert.equal(startedSites.reduce((n, s) => n + s.existing, 0), 25827);
+  assert.equal(startedSites.reduce((n, s) => n + s.started, 0), 30461);
+  assert.equal(startedSites.find((s) => s.code === 2477).end, '2025-07');
+  assert.match(renderLab('seoul-housing'), /기존 25,827가구/);
 });
 
 test('Seoul uses separate denominators for project counts, plans and starts', () => {

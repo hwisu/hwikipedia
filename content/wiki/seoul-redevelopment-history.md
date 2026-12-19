@@ -38,6 +38,9 @@ updated: "2026-12-20"
 
 ## 참고 자료
 
+- [오기형 의원실, 서울시 신통기획 253곳의 착공·준공 목표 연도별 기존 세대와 계획 세대, 2026년 9월 16일 첫 표](https://www.arunews.com/news/articleView.html?idxno=67293)
+- [서울시 도시정비사업 통계 2026년 6월 말 기준 엑셀, 구역별 기존 가구 수와 이주 종료일](https://data.seoul.go.kr/dataList/OA-22856/F/1/datasetView.do)
+- [서울시 2026년 12월 18일 재개발·재건축 추진 현황 1쪽, 착공한 24곳과 세대수 3쪽](https://cleanup.seoul.go.kr/cleanup/261218.pdf)
 - [서울시 역대 시장과 재임 기간](https://www.seoul.go.kr/seoul/mayor.do)
 - [서울시정개발연구원, 서울형 주택통계 기반구축 및 활용방안 57~59쪽, 표 3-17](https://opengov.seoul.go.kr/og/com/download.php?dname=2009-PR-63_0.pdf&dtype=basic&fid=&nid=6414632&rid=F0000044084241&uri=%2Ffiles%2Fdcdata%2F100313%2F20151020%2FF0000044084241.pdf#page=79)
 - [국토교통부 주택건설실적통계(준공), 통계정보의 2005~2025년 준공 연도별·유형별 엑셀](https://stat.molit.go.kr/portal/cate/statMetaView.do?hRsId=468)

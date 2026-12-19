@@ -311,9 +311,21 @@
 }
 .sh-figures .sh-loss::before { background: var(--sh-loss); }
 .sh-figures .sh-net::before { background: var(--text); border-radius: 50%; }
+.sh-scope {
+  display: grid;
+  grid-template-columns: var(--actual) 1fr;
+  margin: 1.05rem 0 0 2.5rem;
+  font-size: 0.77rem;
+  font-weight: 650;
+  color: var(--text-muted);
+  text-align: center;
+  align-items: end;
+}
+.sh-scope span { border-bottom: 2px solid var(--border-strong); padding-bottom: 0.24rem; }
+.sh-scope span:last-child { border-bottom: 2px dashed var(--lab-gold); color: var(--lab-gold); }
 .sh-timeline {
-  height: clamp(144px, 29cqi, 200px);
-  margin: 1.3rem 0 2.6rem 2.5rem;
+  height: clamp(156px, 31cqi, 220px);
+  margin: 0 0 2.1rem 2.5rem;
   display: flex;
   position: relative;
 }
@@ -332,12 +344,32 @@
   font-size: 0.74rem;
 }
 .sh-zero { border-top: 1px solid var(--text-muted); }
+[data-era=forecast] { --era: #bb8251; }
+.sh-timeline [data-era=forecast] i {
+  background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--surface) 3px 4.5px);
+}
+.sh-timeline [data-era=forecast] em {
+  background: var(--surface);
+  border: 1.5px solid var(--text);
+}
+.sh-timeline small {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.82rem;
+  color: var(--text);
+}
+.sh-key, .sh-plans { padding-bottom: 0.8rem; }
+.sh-plans { border-top: 1px solid var(--border); padding-top: 0.85rem; }
+.sh-plans + .sh-details { margin-bottom: 0.55rem; }
+.sh-plans + .sh-details th small { display: block; font-weight: 450; color: var(--text-muted); }
+.sh-report .sh-plans + .sh-details th:first-child { white-space: normal; text-align: left; }
 [data-era=first] { --era: #d7a534; }
 [data-era=park] { --era: #7b83d5; }
 [data-era=return] { --era: #3bb997; }
 [data-era=mixed] {
   --era: var(--text-muted);
-  --stripe: repeating-linear-gradient(125deg, transparent 0 4px, color-mix(in srgb, var(--era) 20%, transparent) 4px 6px);
+  --stripe: radial-gradient(color-mix(in srgb, var(--era) 32%, transparent) 1px, transparent 1.2px) 0 0 / 5px 5px;
 }
 .sh-timeline button[data-era] {
   flex: 1;
@@ -357,7 +389,7 @@
   color: var(--text);
   box-shadow: inset 0 0 0 1.5px var(--text-muted);
 }
-.sh-timeline button[data-year="2010"]::before {
+.sh-timeline button:is([data-year="2010"], [data-year="2026"])::before {
   content: '';
   position: absolute;
   inset: 0 auto 0 0;
@@ -482,21 +514,6 @@
   margin-left: 0.4rem;
 }
 .sh-compact tr:last-child th { border-bottom: none; }
-.sh-outlook td:last-child { width: 36%; }
-.sh-balance {
-  position: relative;
-  height: 7px;
-  margin: 4px 0;
-  border-radius: 2px;
-  background: var(--surface-subtle);
-}
-.sh-balance::after {
-  content: '';
-  position: absolute;
-  inset: -3px 50% -3px auto;
-  border-right: 1px solid var(--text-muted);
-}
-.sh-balance i { position: absolute; height: 100%; border-radius: 2px; }
 .sh-details { border-top: 1px solid var(--border-soft); }
 .sh-details summary { color: var(--accent); cursor: pointer; font-weight: 600; padding: 0.7rem 0; }
 .sh-scroll { overflow-x: auto; }
@@ -507,20 +524,20 @@
   text-align: right;
 }
 .sh-scroll th:first-child { position: sticky; left: 0; background: var(--surface-subtle); }
-@container (min-width: 630px) {
-  .sh-timeline button:is(:first-of-type, :last-of-type, [data-year="2010"], [data-year="2020"]) span::before { content: '20'; }
-}
+.sh-timeline button:is([data-year="2010"], [data-year="2020"], [data-year="2030"]) span { font-weight: 750; }
 @container (max-width: 545px) {
+  .sh-report .sh-plans + .sh-details :is(th, td) { padding: 0.32rem 0.15rem; font-size: 0.73rem; }
   .sh-columns { grid-template-columns: 1fr; gap: 0; }
   .sh-figures, .sh-timeline button { font-size: 0.78rem; }
-  .sh-timeline { margin-left: 2.1rem; }
+  .sh-scope, .sh-timeline { margin-left: 2.1rem; }
+  .sh-timeline em { width: 6px; height: 6px; }
+  .sh-scope { font-size: 0.7rem; }
   .sh-report .sh-compact :is(th, td) { padding: 0.35rem 0.2rem; font-size: 0.8rem; }
   .sh-compact th small { display: block; margin: 0; font-size: 0.72rem; }
-  .sh-outlook td:last-child { width: 30%; }
 }
-@container (max-width: 425px) {
+@container (max-width: 530px) {
   .sh-timeline button:nth-of-type(even) span { display: none; }
-  .sh-timeline button span { padding-inline: 3px; }
+  .sh-timeline button span { padding-inline: 1px; font-size: 0.69rem; }
   .sh-head { font-size: 0.75rem; }
   .sh-type { column-gap: 0.32rem; font-size: 0.8rem; }
   .sh-type small { font-size: 0.74rem; }
