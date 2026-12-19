@@ -116,6 +116,10 @@ function setupCalculator(root, spec, reset) {
 for (const root of document.querySelectorAll('[data-lab]')) {
   const spec = labs[root.dataset.lab];
   if (!spec) continue;
+  if (spec.activate) {
+    spec.activate(root);
+    continue;
+  }
   const reset = root.querySelector('[data-reset]');
   if (spec.sample) setupMemory(root, spec, reset);
   else setupCalculator(root, spec, reset);

@@ -8,6 +8,7 @@ import { allocation, loanSchedule } from '../src/client/labs/money.js';
 import { displacement, arm, solveArm } from '../src/client/physics.js';
 import { luminance } from '../src/client/labs/geometry.js';
 import { atLeastOne, drawDice } from '../src/client/labs/experiments.js';
+import { annual, regions, splitByRiver } from '../src/client/labs/seoul.js';
 
 const near = (actual, expected, epsilon = 1e-8) =>
   assert.ok(Math.abs(actual - expected) < epsilon, `${actual} != ${expected}`);
@@ -55,7 +56,7 @@ test('examples, initial values and every corner of each control range have finit
   for (const [key, spec] of Object.entries(labs)) {
     const html = renderLab(key);
     assert.doesNotMatch(html, /NaN|Infinity|undefined|<script/, key);
-    if (spec.sample) continue;
+    if (spec.sample || spec.render) continue;
     const ends = spec.fields.reduce(
       (sets, field) =>
         sets.flatMap((set) =>
@@ -80,6 +81,43 @@ test('examples, initial values and every corner of each control range have finit
       );
     }
   }
+});
+
+test('Seoul compares completed and lost homes for matching years and types only', () => {
+  assert.deepEqual(annual.map((r) => r.year), Array.from({ length: 15 }, (_, i) => 2010 + i));
+  assert.deepEqual(annual.map((r) => r.lost), [
+    12571, 22626, 19527, 20721, 21955, 25271, 42579, 47534, 33459, 32370, 30012, 33489, 17168, 16337, 13322,
+  ]);
+  assert.deepEqual(annual.map((r) => r.built), [
+    44567, 68248, 68302, 70495, 82774, 68158, 92812, 73883, 76043, 78592, 80879, 70243, 54660, 53056, 39555,
+  ]);
+  for (const row of annual) {
+    assert.equal(row.changes.reduce((a, b) => a + b), row.built - row.lost);
+  }
+  assert.deepEqual(annual.at(-1).changes, [30688, 2678, -7133]);
+  for (const key of ['seoul-housing', 'seoul-loss']) {
+    const html = renderLab(key);
+    assert.equal(html.match(/data-year=/g).length, annual.length);
+    assert.match(html, /13,322/);
+    assert.doesNotMatch(html, /2025|66,900/);
+  }
+  const chart = renderLab('seoul-housing');
+  assert.match(chart, /−7,133/);
+  assert.match(chart, /\+26,233/);
+});
+
+test('Seoul uses separate denominators for project counts, plans and starts', () => {
+  assert.equal(regions.length, 5);
+  for (const [key, north, south] of [
+    ['sites', 262, 239], ['before', 185, 222], ['plan', 248, 309], ['gain', 63, 87], ['starts', 20152, 10309],
+  ]) {
+    const split = splitByRiver(key);
+    assert.equal(split.north, north);
+    assert.equal(split.south, south);
+    near(split.share, 100 * north / (north + south));
+  }
+  assert.match(display('seoul-starts'), /2034~2035년.*178,000호/);
+  assert.match(display('seoul-starts', [6]), /2036~2037년.*178,000호/);
 });
 
 test('identical rates can imply different estimated contributions', () => {

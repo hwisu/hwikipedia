@@ -2,6 +2,7 @@ import { money } from './money.js';
 import { systems } from './systems.js';
 import { geometry } from './geometry.js';
 import { experiments } from './experiments.js';
+import { seoul } from './seoul.js';
 
 const memory = {
   chunks: {
@@ -15,7 +16,7 @@ const memory = {
     sample: '73842',
   },
 };
-export const labs = Object.freeze({ ...money, ...systems, ...geometry, ...experiments, ...memory });
+export const labs = Object.freeze({ ...money, ...systems, ...geometry, ...experiments, ...memory, ...seoul });
 export const defaults = (spec) => spec.fields.map((field) => field.value);
 export const resultHtml = ({ plot, result, note }) => `<div class="lab-plot">${plot}</div>
   <div class="lab-result" role="status" aria-atomic="true"><strong>${result}</strong><div>${note}</div></div>`;
@@ -47,6 +48,10 @@ function memoryHTML(key, spec) {
 export function renderLab(key) {
   if (!Object.hasOwn(labs, key)) return null;
   const spec = labs[key];
+  if (spec.render) {
+    return `<section class="wiki-lab" data-lab="${key}" aria-label="${spec.title}">
+      <div class="lab-title">${spec.title}</div>${spec.render()}</section>`;
+  }
   const body = spec.sample
     ? memoryHTML(key, spec)
     : `
