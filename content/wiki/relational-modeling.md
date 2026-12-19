@@ -1,6 +1,6 @@
 ---
 title: "관계형 데이터 모델링"
-summary: "사실을 표로 나누고 키로 관계를 표현하는 설계다."
+summary: "어떤 정보를 어느 표에 담고 표끼리는 어떤 키로 연결할지 정하는 일이다."
 aliases: ["Relational Modeling"]
 category: "소프트웨어·컴퓨터과학"
 tags: ["정규화", "JSONB", "외래 키"]

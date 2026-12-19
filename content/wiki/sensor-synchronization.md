@@ -1,6 +1,6 @@
 ---
 title: "센서 동기화"
-summary: "서로 다른 센서가 실제로 어느 시점을 측정했는지 맞춰 한 장면의 기록으로 묶는 과정이다."
+summary: "여러 센서가 보낸 값 가운데 같은 순간을 측정한 것끼리 짝짓는 과정이다."
 aliases: ["Sensor Synchronization", "센서 시간 정렬"]
 category: "AI·로보틱스"
 tags: ["시각", "관측", "데이터 수집"]

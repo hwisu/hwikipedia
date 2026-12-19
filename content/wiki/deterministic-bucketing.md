@@ -1,11 +1,11 @@
 ---
 title: "결정적 버킷 배정"
-summary: "같은 입력이 같은 실험 구간에 들어가도록 배정하는 방법이다."
+summary: "같은 사용자 ID를 넣으면 매번 같은 실험 집단에 배정되도록 하는 방법이다."
 aliases: ["Deterministic Bucketing"]
 category: "소프트웨어·컴퓨터과학"
 tags: ["해시 기반 배정", "구간 분할", "그룹 비율"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요

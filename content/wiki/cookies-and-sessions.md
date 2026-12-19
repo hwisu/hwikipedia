@@ -1,11 +1,11 @@
 ---
 title: "쿠키와 세션"
-summary: "쿠키는 브라우저가 보관해 조건에 맞는 요청에 싣는 값이고 세션은 여러 요청을 잇는 상태다."
+summary: "쿠키는 브라우저가 저장해 뒀다가 조건에 맞는 요청과 함께 보내는 값이다. 세션은 로그인 정보처럼 여러 요청에 걸쳐 유지되는 상태다."
 aliases: ["Cookies and Sessions"]
 category: "소프트웨어·컴퓨터과학"
 tags: ["HttpOnly", "SameSite", "Secure"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요

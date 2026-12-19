@@ -1,6 +1,6 @@
 ---
 title: "강조색"
-summary: "주변의 색과 차이를 만들어 특정 요소에 시선을 끌어 주는 색이다."
+summary: "주위의 색과 대비를 이뤄 시선을 끄는 색이다."
 aliases: ["Accent Color", "액센트 컬러"]
 category: "문화·출판"
 tags: ["강조", "색채", "시선"]

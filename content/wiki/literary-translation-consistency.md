@@ -1,11 +1,11 @@
 ---
 title: "문학 번역의 일관성"
-summary: "번역한 작품 전체에서 인물의 말투와 지칭, 반복되는 표현이 맥락에 맞게 이어지는 성질이다."
+summary: "한 작품을 번역할 때 인물마다 말투와 호칭을 어떻게 정하고, 반복해서 나오는 표현을 어떻게 옮길지에 관한 원칙이다."
 aliases: ["Literary Translation Consistency"]
 category: "문화·출판"
 tags: ["인명 표기", "문체", "용어집"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요

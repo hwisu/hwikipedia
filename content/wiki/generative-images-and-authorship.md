@@ -1,6 +1,6 @@
 ---
 title: "생성형 이미지와 창작"
-summary: "이미지를 생성하는 도구를 쓸 때 사람의 선택과 표현이 작품 어디에 남는지 다루는 문제다."
+summary: "이미지를 생성하는 도구로 만든 작품에서 작가가 직접 고르고 표현한 부분은 어디까지일까?"
 aliases: ["Generative Images And Authorship"]
 category: "AI·로보틱스"
 tags: ["이미지 생성", "게임 원화", "콘셉트 시안"]
