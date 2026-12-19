@@ -1,0 +1,32 @@
+---
+title: "구텐베르크"
+summary: "15세기 유럽에서 금속활자와 인쇄기, 잉크를 결합한 인쇄 체계를 발전시킨 인물이다. 인쇄의 대량화는 출판과 지식 유통의 역사를 바꾸었다."
+aliases: ["요하네스 구텐베르크", "Johannes Gutenberg"]
+category: "인물·창작자"
+tags: ["인쇄", "출판사", "지식의 역사"]
+created: "2026-12-19"
+updated: "2026-12-19"
+---
+
+## 개요
+
+요하네스 구텐베르크(Johannes Gutenberg)는 15세기 독일 마인츠에서 책을 다량으로 찍어 낼 수 있는 인쇄 체계를 발전시킨 인물이다. 글자 하나하나를 금속활자로 만들어 조합하고, 잉크를 묻혀 종이에 찍은 뒤 활자를 다시 사용할 수 있게 했다.
+
+## 발명 하나보다 중요한 생산 체계
+
+금속활자 자체를 세계 최초로 발명한 사람으로 흔히 알려져 있지만, 그보다 앞서 동아시아에서 금속활자 인쇄가 이루어졌다. 1377년 고려에서 찍힌 [[직지]]는 현존하는 금속활자 인쇄본 가운데 가장 오래된 것으로 알려져 있다. 구텐베르크가 역사적으로 중요한 이유는 유럽에서 활자·잉크·인쇄기를 결합해 반복 생산하는 체계를 발전시켰다는 데 있다.
+
+대표적인 결과가 1450년대 중반에 인쇄한 구텐베르크 성서다. 42행 성서라고도 불리며, 손으로 필사하는 방식에서 인쇄 방식으로 넘어가던 시기의 특징을 보여 준다.
+
+## 책이 장터로, 지식이 사회로
+
+책을 더 많이 복제할 수 있게 되면서 인쇄업자와 서적상이 성장했고, 유럽의 책 거래 역사에서 [[프랑크푸르트 도서전]]의 전신과 같은 장터가 중요한 역할을 했다. 오랜 시간에 걸쳐 신문, 잡지, 소설 등 인쇄물도 지식을 유통하고 토론하는 [[공론장]]의 기반 가운데 하나가 됐다. 인쇄술 하나만으로 문해율이나 민주주의가 곧바로 높아진 것은 아니다.
+
+> [!memory]
+> 구텐베르크를 기억할 때는 최초의 금속활자보다, 책을 반복해 생산하고 유통하는 체계가 발전했다는 점이 중요하다.
+
+## 참고 자료
+
+- [Library of Congress — The Gutenberg Bible](https://www.loc.gov/exhibits/bibles/the-gutenberg-bible.html)
+- [Library of Congress — Gutenberg Bible Interactive](https://www.loc.gov/exhibits/bibles/interactives/gutenberg/index.html)
+- [UNESCO — Jikji, Memory of the World](https://www.unesco.org/en/memory-world/baegun-hwasang-chorok-buljo-jikji-simche-yojeol-volii-second-volume-anthology-great-buddhist-priests)
