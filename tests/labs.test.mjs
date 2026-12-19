@@ -8,7 +8,7 @@ import { allocation, loanSchedule } from '../src/client/labs/money.js';
 import { displacement, arm, solveArm } from '../src/client/physics.js';
 import { luminance } from '../src/client/labs/geometry.js';
 import { atLeastOne, drawDice } from '../src/client/labs/experiments.js';
-import { annual, regions, splitByRiver } from '../src/client/labs/seoul.js';
+import { annual, averages, regions, splitByRiver } from '../src/client/labs/seoul.js';
 
 const near = (actual, expected, epsilon = 1e-8) =>
   assert.ok(Math.abs(actual - expected) < epsilon, `${actual} != ${expected}`);
@@ -84,11 +84,13 @@ test('examples, initial values and every corner of each control range have finit
 });
 
 test('Seoul compares completed and lost homes for matching years and types only', () => {
-  assert.deepEqual(annual.map((r) => r.year), Array.from({ length: 15 }, (_, i) => 2010 + i));
+  assert.deepEqual(annual.map((r) => r.year), Array.from({ length: 19 }, (_, i) => 2006 + i));
   assert.deepEqual(annual.map((r) => r.lost), [
+    27295, 33483, 35043, 23647,
     12571, 22626, 19527, 20721, 21955, 25271, 42579, 47534, 33459, 32370, 30012, 33489, 17168, 16337, 13322,
   ]);
   assert.deepEqual(annual.map((r) => r.built), [
+    58367, 51802, 78391, 39974,
     44567, 68248, 68302, 70495, 82774, 68158, 92812, 73883, 76043, 78592, 80879, 70243, 54660, 53056, 39555,
   ]);
   for (const row of annual) {
@@ -104,6 +106,44 @@ test('Seoul compares completed and lost homes for matching years and types only'
   const chart = renderLab('seoul-housing');
   assert.match(chart, /−7,133/);
   assert.match(chart, /\+26,233/);
+  assert.equal(chart.match(/<polyline /g).length, 2);
+});
+
+test('Seoul separates sources and excludes transition years from mayoral averages', () => {
+  assert.deepEqual(averages.map((p) => [p.era, p.start, p.end, p.built, p.lost, p.net]), [
+    ['first', 2007, 2009, 56722, 30724, 25998],
+    ['first', 2010, 2010, 44567, 12571, 31996],
+    ['park', 2012, 2019, 76382, 30427, 45955],
+    ['return', 2022, 2024, 49090, 15609, 33481],
+  ]);
+  for (const key of ['seoul-housing', 'seoul-loss']) {
+    const html = renderLab(key);
+    assert.deepEqual([...html.matchAll(/data-year="(\d+)" data-era="mixed"/g)].map((m) => Number(m[1])),
+      [2006, 2011, 2020, 2021]);
+    for (const p of averages) {
+      for (let year = p.start; year <= p.end; year++) {
+        assert.ok(html.includes(`data-year="${year}" data-era="${p.era}"`));
+      }
+      assert.ok(html.includes(p.name));
+    }
+  }
+});
+
+test('Seoul outlook keeps unreported losses blank and separates completions from assumptions', () => {
+  const spec = labs['seoul-outlook'];
+  assert.deepEqual(defaults(spec), [5924, 35546]);
+  const html = renderLab('seoul-outlook');
+  assert.match(html, /2025 <small>실적<\/small><\/th><td>47,105<\/td><td>미공표<\/td><td>—/);
+  for (const loss of ['38,241', '40,623', '43,233', '46,098', '49,247']) assert.ok(html.includes(loss));
+  assert.match(html, /−2,695/);
+  assert.match(html, /누계 −39,712호/);
+  for (const [late, net] of [[8618, '−1'], [8619, '0'], [8620, '+1'], [12125, '+3,506']]) {
+    const { plot } = spec.draw([late, 47105]);
+    assert.ok(plot.includes(`<td>38,241</td>\n          <td><b>${net}</b>`));
+    assert.match(plot, /\+1,007/);
+    assert.match(plot, /−2,142/);
+  }
+  assert.match(display('seoul-outlook', spec.examples['매년 2025년만큼 준공']), /누계 \+18,083호/);
 });
 
 test('Seoul uses separate denominators for project counts, plans and starts', () => {

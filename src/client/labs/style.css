@@ -332,12 +332,19 @@
   font-size: 0.74rem;
 }
 .sh-zero { border-top: 1px solid var(--text-muted); }
-.sh-timeline button {
+[data-era=first] { --era: #d7a534; }
+[data-era=park] { --era: #7b83d5; }
+[data-era=return] { --era: #3bb997; }
+[data-era=mixed] {
+  --era: var(--text-muted);
+  --stripe: repeating-linear-gradient(125deg, transparent 0 4px, color-mix(in srgb, var(--era) 20%, transparent) 4px 6px);
+}
+.sh-timeline button[data-era] {
   flex: 1;
   position: relative;
   border: none;
-  background: none;
-  border-radius: 5px;
+  background: var(--stripe, color-mix(in srgb, var(--era) 21%, transparent));
+  border-radius: 0;
   padding: 0;
   color: var(--text-muted);
   font-size: 0.78rem;
@@ -345,8 +352,17 @@
   touch-action: manipulation;
 }
 .sh-timeline button:disabled { cursor: default; opacity: 1; }
-.sh-timeline button:hover { background: var(--accent-soft); }
-.sh-timeline button[aria-pressed=true] { font-weight: 800; color: var(--text); }
+.sh-timeline button:hover, .sh-timeline button[aria-pressed=true] {
+  font-weight: 800;
+  color: var(--text);
+  box-shadow: inset 0 0 0 1.5px var(--text-muted);
+}
+.sh-timeline button[data-year="2010"]::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-left: 1px dashed var(--text-muted);
+}
 .sh-timeline button[aria-pressed=true] span { background: var(--surface-selected); }
 .sh-timeline button span {
   position: absolute;
@@ -390,7 +406,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 1.4rem;
 }
-.sh-breakdown, .sh-regions {
+.sh-breakdown, .sh-regions, .sh-mayors {
   border-top: 1px solid var(--border);
   padding: 0.85rem 0;
 }
@@ -441,6 +457,46 @@
 .sh-ratio b:first-child { background: var(--sh-north); border-right: 1px solid var(--surface); }
 .sh-starts { border-top: 1px dashed var(--border-strong); margin: 0.55rem 0; padding-top: 0.2rem; }
 .sh-caption { margin-top: 0.7rem; }
+.sh-mayors [data-era]::before {
+  content: '';
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.36em;
+  vertical-align: -0.05em;
+  background: var(--stripe, color-mix(in srgb, var(--era) 32%, transparent));
+  border: 1px solid var(--era);
+  border-radius: 3px;
+}
+.sh-report .sh-compact :is(th, td) {
+  text-align: right;
+  white-space: nowrap;
+  font-size: 0.87rem;
+  padding: 0.42rem 0.6rem;
+}
+.sh-report .sh-compact th:first-child { text-align: left; }
+.sh-compact th small {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 450;
+  margin-left: 0.4rem;
+}
+.sh-compact tr:last-child th { border-bottom: none; }
+.sh-outlook td:last-child { width: 36%; }
+.sh-balance {
+  position: relative;
+  height: 7px;
+  margin: 4px 0;
+  border-radius: 2px;
+  background: var(--surface-subtle);
+}
+.sh-balance::after {
+  content: '';
+  position: absolute;
+  inset: -3px 50% -3px auto;
+  border-right: 1px solid var(--text-muted);
+}
+.sh-balance i { position: absolute; height: 100%; border-radius: 2px; }
 .sh-details { border-top: 1px solid var(--border-soft); }
 .sh-details summary { color: var(--accent); cursor: pointer; font-weight: 600; padding: 0.7rem 0; }
 .sh-scroll { overflow-x: auto; }
@@ -451,18 +507,25 @@
   text-align: right;
 }
 .sh-scroll th:first-child { position: sticky; left: 0; background: var(--surface-subtle); }
-@container (min-width: 605px) {
-  .sh-timeline button span::before { content: '20'; }
+@container (min-width: 630px) {
+  .sh-timeline button:is(:first-of-type, :last-of-type, [data-year="2010"], [data-year="2020"]) span::before { content: '20'; }
 }
 @container (max-width: 545px) {
   .sh-columns { grid-template-columns: 1fr; gap: 0; }
   .sh-figures, .sh-timeline button { font-size: 0.78rem; }
   .sh-timeline { margin-left: 2.1rem; }
+  .sh-report .sh-compact :is(th, td) { padding: 0.35rem 0.2rem; font-size: 0.8rem; }
+  .sh-compact th small { display: block; margin: 0; font-size: 0.72rem; }
+  .sh-outlook td:last-child { width: 30%; }
 }
-@container (max-width: 360px) {
+@container (max-width: 425px) {
   .sh-timeline button:nth-of-type(even) span { display: none; }
   .sh-timeline button span { padding-inline: 3px; }
   .sh-head { font-size: 0.75rem; }
   .sh-type { column-gap: 0.32rem; font-size: 0.8rem; }
   .sh-type small { font-size: 0.74rem; }
+}
+@container (max-width: 310px) {
+  .sh-report .sh-compact :is(th, td) { padding-inline: 0.12rem; font-size: 0.73rem; }
+  .sh-report .sh-compact th:first-child { white-space: normal; }
 }

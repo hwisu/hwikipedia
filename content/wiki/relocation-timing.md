@@ -42,6 +42,9 @@ updated: "2026-12-20"
 
 ## 참고 자료
 
+- [서울시 역대 시장과 재임 기간](https://www.seoul.go.kr/seoul/mayor.do)
+- [서울시정개발연구원, 서울형 주택통계 기반구축 및 활용방안 57~59쪽, 표 3-17](https://opengov.seoul.go.kr/og/com/download.php?dname=2009-PR-63_0.pdf&dtype=basic&fid=&nid=6414632&rid=F0000044084241&uri=%2Ffiles%2Fdcdata%2F100313%2F20151020%2FF0000044084241.pdf#page=79)
+- [국토교통부 주택건설실적통계(준공), 통계정보의 2005~2025년 준공 연도별·유형별 엑셀](https://stat.molit.go.kr/portal/cate/statMetaView.do?hRsId=468)
 - [국토교통부 주택멸실현황, 정책정보에 실린 2010~2024년 멸실주택수 파일의 서울 행](https://www.index.go.kr/unity/potal/main/EachDtlPageDetail.do?idx_cd=2839)
 - [연합뉴스 2009년 서울시가 예상한 2011년 수급](https://www.yna.co.kr/view/AKR20090914138500004)
 - [서울시 2009년 전세가격 안정화 대책](https://mediahub.seoul.go.kr/archives/152364)

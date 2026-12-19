@@ -34,10 +34,13 @@ updated: "2026-12-20"
 
 :::lab seoul-loss
 
-그해 서울에서 준공한 아파트는 29,201호로 멸실의 두 배 가까이 된다. 대부분 몇 년 전에 공사를 시작한 다른 현장에서 나온 물량이다. [[서울시의 재개발]]에서는 같은 기간의 준공과 멸실을, [[정비사업 시기조정]]에서는 이사가 한꺼번에 몰린 동네의 사례를 볼 수 있다.
+2017년에 준공한 서울 아파트는 29,201호로 그해 멸실된 아파트의 두 배 가까이 된다. 이 아파트들은 대부분 몇 년 전에 공사를 시작했다. [[서울시의 재개발]]에는 2030년까지의 입주·이주 일정이, [[정비사업 시기조정]]에는 이사가 한꺼번에 몰린 동네의 사례가 나온다.
 
 ## 참고 자료
 
+- [서울시 역대 시장과 재임 기간](https://www.seoul.go.kr/seoul/mayor.do)
+- [서울시정개발연구원, 서울형 주택통계 기반구축 및 활용방안 57~59쪽, 표 3-17](https://opengov.seoul.go.kr/og/com/download.php?dname=2009-PR-63_0.pdf&dtype=basic&fid=&nid=6414632&rid=F0000044084241&uri=%2Ffiles%2Fdcdata%2F100313%2F20151020%2FF0000044084241.pdf#page=79)
+- [국토교통부 주택건설실적통계(준공), 통계정보의 2005~2025년 준공 연도별·유형별 엑셀](https://stat.molit.go.kr/portal/cate/statMetaView.do?hRsId=468)
 - [국토교통부 주택멸실현황, 정책정보에 실린 2010~2024년 멸실주택수 파일의 서울 행](https://www.index.go.kr/unity/potal/main/EachDtlPageDetail.do?idx_cd=2839)
 - [서울연구원 서울 도시기본계획 모니터링 리포트, 주택 유형별 준공](https://data.si.re.kr/smr/smr2025/trends/TIS2025_03_HOUSING.html)
 - [서울기록원 서울의 주택정책과 재개발 기록](https://archives.seoul.go.kr/contents/house-02)
