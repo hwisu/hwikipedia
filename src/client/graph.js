@@ -1,713 +1,535 @@
-/**
- * Zero-dependency High-DPI Canvas Force-Directed Knowledge Graph Engine
- * Supports both 'local' (article 1-2 hop neighborhood) and 'global' (full wiki graph) views.
- */
-
+/** Knowledge map. Group counts and lines are derived from the same undirected
+ * document pairs as the article view. Nothing is fetched per interaction. */
 (function () {
-  const LIGHT_PALETTE = ['#266B40', '#58A850', '#163F30', '#2D8677', '#7CB342', '#3F8745'];
-  const DARK_PALETTE = ['#74C97A', '#98DF8A', '#52B788', '#68D3B8', '#A3D977', '#66BB6A'];
+  const LIGHT = ['#176356','#9b465e','#2862a1','#936321','#6853a1','#177780',
+    '#66752a','#9f5124','#4b579e','#187966','#89468c','#ab4050'];
+  const DARK = ['#75d4ab','#ff9caf','#86c1fa','#e7bc72','#c9afff','#63d1da',
+    '#c3db7f','#ffad7e','#a0afff','#70d6c6','#dda0e6','#ff889a'];
+  const TAU = 2 * Math.PI;
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  const limit = (v, min, max) => Math.max(min, Math.min(max, v));
+  const escape = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const normalize = value => (value || '').normalize('NFC').toLowerCase().trim();
 
-  function getThemeColors() {
-    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    return {
-      dark,
-      palette: dark ? DARK_PALETTE : LIGHT_PALETTE,
-      missingColor: dark ? '#E8B84B' : '#9A640C',
-      edgeColor: dark ? 'rgba(151, 198, 162, 0.28)' : 'rgba(42, 92, 62, 0.22)',
-      edgeActive: dark ? 'rgba(116, 201, 122, 0.88)' : 'rgba(38, 107, 64, 0.84)',
-      edgeMissing: dark ? 'rgba(232, 184, 75, 0.48)' : 'rgba(154, 100, 12, 0.42)',
-      labelColor: dark ? '#E5F2E7' : '#163F30',
-      labelMuted: dark ? 'rgba(151, 198, 162, 0.36)' : 'rgba(77, 98, 84, 0.35)',
-      ringColor: dark ? '#E5F2E7' : '#163F30',
-      nodeBg: dark ? '#14241C' : '#FFFFFF',
-    };
-  }
+  // Use stable category positions across visits, with a grid fallback for new taxonomies.
+  const places = {
+    '소프트웨어·컴퓨터과학': [.29, .44, 1, 1],
+    'AI·로보틱스': [.12, .19, 0, 0],
+    '문화·출판': [.72, .33, 2, 1],
+    '학습·인지': [.51, .48, 1, 2],
+    '도시·주거': [.89, .81, 2, 3],
+    '경제·금융': [.13, .73, 0, 2],
+    '생활·기술': [.33, .86, 0, 3],
+    '게임·디자인': [.45, .13, 1, 0],
+    '정치·사회': [.69, .72, 2, 2],
+    '생명과학·건강': [.52, .83, 1, 3],
+    '일·조직': [.90, .51, 0, 1],
+    '인물·창작자': [.875, .13, 2, 0],
+  };
 
-  function categoryColorMap(categories, palette) {
-    const map = new Map();
-    categories.forEach((cat, idx) => {
-      map.set(cat, palette[idx % palette.length]);
-    });
-    return map;
-  }
-
-  function getGraphData() {
-    if (!window.__WIKI_GRAPH_CACHE__) {
-      window.__WIKI_GRAPH_CACHE__ = fetch('/api/graph.json').then((r) => r.json());
+  function indexGraph(data) {
+    const docs = new Map(data.nodes.map(n => [n.id, { ...n, near: new Set() }]));
+    const order = Object.keys(places);
+    const groups = new Map(data.categories.map((name, i) => [name, {
+      id: name, title: name, category: name, index: order.includes(name) ? order.indexOf(name) : i, group: true,
+      count: 0, near: new Set(), seeds: new Set(), connections: 0,
+    }]));
+    for (const n of docs.values()) if (!n.isMissing) groups.get(n.category).count++;
+    const pairs = new Map();
+    for (const e of data.edges) {
+      const a = docs.get(e.source), b = docs.get(e.target);
+      a.near.add(b.id);
+      b.near.add(a.id);
+      if (a.isMissing || b.isMissing) {
+        groups.get((a.isMissing ? b : a).category).seeds.add((a.isMissing ? a : b).id);
+        continue;
+      }
+      if (a.category === b.category) continue;
+      const [source, target] = [a.category, b.category].sort();
+      const key = JSON.stringify([source, target]);
+      if (!pairs.has(key)) pairs.set(key, { source, target, count: 0 });
+      pairs.get(key).count++;
+      groups.get(source).near.add(target);
+      groups.get(target).near.add(source);
+      groups.get(source).connections++;
+      groups.get(target).connections++;
     }
-    return window.__WIKI_GRAPH_CACHE__;
+    return { docs, groups, links: data.edges, pairs: [...pairs.values()] };
   }
 
-  function esc(str) {
-    return String(str ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  function mountGraph(rootEl, fullData) {
-    const canvas = rootEl.querySelector('canvas[data-wiki-graph]');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const mode = rootEl.getAttribute('data-graph-mode') || 'global';
-    const focusSlug =
-      rootEl.getAttribute('data-focus-slug') ||
-      new URLSearchParams(window.location.search).get('focus') ||
-      '';
-    const isFullscreen = rootEl.getAttribute('data-graph-fullscreen') === 'true';
-
-    const tooltipEl = rootEl.querySelector('[data-graph-tooltip]');
-    const inspectorEl = rootEl.querySelector('[data-graph-inspector]');
-    const missingCheckbox = rootEl.querySelector('[data-graph-toggle-missing]');
-    const searchInput = rootEl.querySelector('[data-graph-search]');
-    const categoryChips = Array.from(rootEl.querySelectorAll('[data-graph-category]'));
-
-    const activeCategories = new Set(fullData.categories || []);
-    let showMissing = missingCheckbox ? missingCheckbox.checked : true;
-    let searchHighlightId = focusSlug || null;
-
-    // Filter dataset for local mode (focus + 1-hop + faint 2-hop)
-    let rawNodes = fullData.nodes;
-    let rawEdges = fullData.edges;
-    const hopDistance = new Map();
-
-    if (mode === 'local' && focusSlug) {
-      hopDistance.set(focusSlug, 0);
-      const adj = new Map();
-      for (const e of fullData.edges) {
-        if (!adj.has(e.source)) adj.set(e.source, []);
-        if (!adj.has(e.target)) adj.set(e.target, []);
-        adj.get(e.source).push(e.target);
-        adj.get(e.target).push(e.source);
-      }
-
-      const hop1 = adj.get(focusSlug) || [];
-      for (const n1 of hop1) {
-        if (!hopDistance.has(n1)) hopDistance.set(n1, 1);
-      }
-      for (const n1 of hop1) {
-        for (const n2 of adj.get(n1) || []) {
-          if (!hopDistance.has(n2) && !n2.startsWith('missing:')) {
-            hopDistance.set(n2, 2);
+  // Keep the simulation off the animation loop. A spatial grid limits repulsion
+  // to nearby cells even when the complete graph includes thousands of seeds.
+  function settle(nodes, edges, w, h, clustered) {
+    const density = Math.sqrt(w * h / nodes.length);
+    const step = limit(density * (clustered ? .69 : .84), 12, 116);
+    nodes.forEach((n, i) => {
+      const angle = i * golden, r = Math.sqrt((i + .5) / nodes.length) * .42;
+      const anchor = clustered && places[n.category];
+      n.cx = w * (!anchor ? .5 : w < 600 ? (anchor[2]+.5)/3 : anchor[0]);
+      n.cy = h * (!anchor ? .5 : w < 600 ? (anchor[3]+.5)/4 : anchor[1]);
+      n.x = n.cx + w * r * Math.cos(angle) * (anchor ? .32 : 1);
+      n.y = n.cy + h * r * Math.sin(angle) * (anchor ? .32 : 1);
+      n.vx = n.vy = 0;
+    });
+    for (let pass = 0; pass < 68; pass++) {
+      const grid = new Map(), cool = 1 - pass / 70;
+      for (const n of nodes) {
+        const x = Math.floor(n.x / step), y = Math.floor(n.y / step);
+        const gravity = clustered && !n.isMissing ? .044 : .006;
+        n.vx += (n.cx - n.x) * gravity;
+        n.vy += (n.cy - n.y) * gravity;
+        for (let i = x - 1; i <= x + 1; i++) {
+          for (let j = y - 1; j <= y + 1; j++) {
+            const bucket = grid.get(i + 65536 * j);
+            if (!bucket) continue;
+            for (const b of bucket) {
+              const dx = n.x - b.x, dy = n.y - b.y;
+              const d = Math.sqrt(dx * dx + dy * dy) || .01;
+              if (d >= step) continue;
+              const force = (step - d) * .33 / d;
+              n.vx += dx * force; n.vy += dy * force;
+              b.vx -= dx * force; b.vy -= dy * force;
+            }
           }
         }
+        const key = x + y * 65536;
+        if (!grid.has(key)) grid.set(key, []);
+        grid.get(key).push(n);
       }
-
-      rawNodes = fullData.nodes.filter((n) => hopDistance.has(n.id));
-      rawEdges = fullData.edges.filter((e) => hopDistance.has(e.source) && hopDistance.has(e.target));
+      for (const { a, b } of edges) {
+        const dx = a.x - b.x, dy = a.y - b.y;
+        const d = Math.sqrt(dx * dx + dy * dy) || .01;
+        const cross = clustered && !a.isMissing && !b.isMissing && a.category !== b.category;
+        const force = (d - step * 1.22) * (cross ? .003 : .032) / d;
+        a.vx -= dx * force; a.vy -= dy * force;
+        b.vx += dx * force; b.vy += dy * force;
+      }
+      for (const n of nodes) {
+        n.x += limit(n.vx *= .56, -step, step) * cool;
+        n.y += limit(n.vy *= .56, -step, step) * cool;
+      }
     }
-
-    // Clone nodes with deterministic golden-angle spiral initial positions
-    const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
-    const nodes = rawNodes.map((n, idx) => {
-      const isCenter = mode === 'local' && n.id === focusSlug;
-      const r = isCenter ? 0 : (mode === 'local' ? 42 : 34) * Math.sqrt(idx + 1);
-      const theta = idx * GOLDEN_ANGLE;
-      return {
-        ...n,
-        hop: hopDistance.has(n.id) ? hopDistance.get(n.id) : 0,
-        x: Math.cos(theta) * r,
-        y: Math.sin(theta) * r,
-        vx: 0,
-        vy: 0,
-        radius: isCenter
-          ? 10.5
-          : n.isMissing
-          ? 5.5
-          : Math.min(11, 5.5 + Math.sqrt(Math.max(1, n.degree)) * 1.65),
-      };
-    });
-
-    const nodeById = new Map(nodes.map((n) => [n.id, n]));
-    const edges = rawEdges
-      .map((e) => ({
-        ...e,
-        sourceNode: nodeById.get(e.source),
-        targetNode: nodeById.get(e.target),
-      }))
-      .filter((e) => e.sourceNode && e.targetNode);
-
-    const neighborMap = new Map(nodes.map((n) => [n.id, new Set()]));
-    for (const e of edges) {
-      neighborMap.get(e.source).add(e.target);
-      neighborMap.get(e.target).add(e.source);
+    for (const [key, size] of [['x', w], ['y', h]]) {
+      const values = nodes.map(n => n[key]);
+      const low = Math.min(...values), span = Math.max(...values) - low;
+      const pad = Math.min(42, size * .12);
+      for (const n of nodes) n[key] = span ? pad + (n[key] - low) * (size - 2 * pad) / span : size / 2;
     }
+  }
 
-    // Viewport & Camera state
-    let width = 300;
-    let height = 260;
-    let camX = 0;
-    let camY = 0;
-    let zoom = mode === 'local' ? 1.05 : 1.0;
-    let targetCam = null;
-
-    // Interaction state
-    let alpha = 1.0;
-    let rafId = null;
-    let hoveredNode = null;
-    let draggingNode = null;
-    let isPanning = false;
-    let pointerDownPos = { x: 0, y: 0 };
-    let lastPanPos = { x: 0, y: 0 };
-    let movedDist = 0;
-
-    function isNodeVisible(node) {
-      if (mode === 'local') return true;
-      if (node.isMissing) return showMissing;
-      return activeCategories.has(node.category);
+  function mount(root, graph) {
+    const get = selector => root.querySelector(selector);
+    const canvas = get('[data-wiki-graph]'), ctx = canvas.getContext('2d');
+    const local = root.dataset.graphMode === 'local';
+    const full = !!root.dataset.graphFullscreen;
+    const tooltip = get('[data-graph-tooltip]'), inspector = get('[data-graph-inspector]');
+    const hint = get('.graph-help-hint'), missing = get('[data-graph-toggle-missing]');
+    const search = get('[data-graph-search]'), results = get('[data-graph-results]');
+    const { docs, groups, links, pairs } = graph;
+    const initial = root.dataset.focusSlug || (full && new URLSearchParams(location.search).get('focus'));
+    const buttons = [...root.querySelectorAll('[data-graph-category],[data-graph-all],[data-graph-overview]')];
+    let focus = docs.has(initial) ? docs.get(initial) : null;
+    let other = null;
+    const bridges = get('[data-graph-bridges]');
+    let view = 'overview', nodes = [], edges = [], labels = [];
+    let w = 0, h = 0, zoom = 1, ox = 0, oy = 0;
+    let hover = null, drag = null, pinch = null;
+    const pointers = new Map();
+    const dark = () => document.documentElement.dataset.theme === 'dark';
+    const color = n => n.isMissing ? (dark() ? '#efbd5a' : '#a96a08')
+      : (dark() ? DARK : LIGHT)[groups.get(n.category).index % LIGHT.length];
+    const overview = () => !focus && view === 'overview';
+    const visibleNeighbors = n => [...n.near].map(id => docs.get(id))
+      .filter(d => !d.isMissing || missing?.checked || (focus && focus.isMissing))
+      .sort((a,b) => Number(a.isMissing) - Number(b.isMissing) || b.degree - a.degree);
+    const dot = n => '<span class="chip-dot" style="background:' + color(n) + '"></span>';
+    const link = n => '/w/' + encodeURIComponent(n.slug) + '/';
+    function showDetails() {
+      if (!inspector) return;
+      inspector.hidden = !focus;
+      if (!focus) { inspector.replaceChildren(); return; }
+      const near = visibleNeighbors(focus);
+      const action = focus.isMissing
+        ? '<button class="primary-btn-sm" data-missing-keyword="' + escape(focus.title) + '">작성 문구 보기</button>'
+        : '<a class="primary-btn-sm" href="' + link(focus) + '">문서 열기 →</a>';
+      inspector.innerHTML = `
+        <button type="button" class="graph-close" data-close aria-label="선택 해제">×</button>
+        <div class="graph-tooltip-cat">${escape(focus.category || '미작성')} · 연결 ${near.length}개</div>
+        <div class="graph-tooltip-title">${escape(focus.title)}</div>
+        <div class="graph-tooltip-desc">${escape(focus.summary)}</div>${action}
+        <div class="graph-neighbors">${near.map(n => `<button type="button" data-id="${escape(n.id)}">${dot(n)}${escape(n.title)}</button>`).join('')}</div>`;
+      inspector.scrollTop = 0;
     }
-
-    function paintCategoryDots() {
-      const { palette } = getThemeColors();
-      const colors = categoryColorMap(fullData.categories || [], palette);
-      rootEl.querySelectorAll('[data-dot-cat]').forEach((dot) => {
-        const cat = dot.getAttribute('data-dot-cat');
-        dot.style.background = colors.get(cat) || palette[0];
-      });
-    }
-
-    function stepPhysics() {
-      const visible = nodes.filter(isNodeVisible);
-      const repulsion = mode === 'local' ? 1400 : 2200;
-      const springLen = mode === 'local' ? 78 : 108;
-      const springK = 0.042;
-      const gravity = 0.022;
-
-      for (let i = 0; i < visible.length; i += 1) {
-        const a = visible[i];
-        for (let j = i + 1; j < visible.length; j += 1) {
-          const b = visible[j];
-          let dx = b.x - a.x;
-          let dy = b.y - a.y;
-          let distSq = dx * dx + dy * dy;
-          if (distSq < 1) {
-            dx = 0.5;
-            dy = 0.5;
-            distSq = 1;
-          }
-          const dist = Math.sqrt(distSq);
-          const force = (repulsion / distSq) * alpha;
-          const fx = (dx / dist) * force;
-          const fy = (dy / dist) * force;
-          a.vx -= fx;
-          a.vy -= fy;
-          b.vx += fx;
-          b.vy += fy;
+    function sync() {
+      for (const b of buttons) {
+        const active = !focus && view === (b.dataset.graphCategory || ('graphAll' in b.dataset ? 'all' : 'overview'));
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+        const d = b.querySelector('[data-dot-cat]');
+        if (d) d.style.background = color(groups.get(b.dataset.graphCategory));
+      }
+      if (bridges) {
+        bridges.hidden = !!focus || !groups.has(view);
+        if (!bridges.hidden) {
+          const options = pairs.filter(e => e.source === view || e.target === view)
+            .sort((a,b) => b.count-a.count)
+            .map(e => [e.source === view ? e.target : e.source, e.count]);
+          bridges.innerHTML = `<span>${escape(view)}</span>
+            <button type="button" aria-pressed="${!other}" data-pair="">분야 안에서</button>` +
+            options.map(([name,total]) => `<button type="button" data-pair="${escape(name)}" aria-pressed="${other === name}">${dot(groups.get(name))}${escape(name)} ${total}</button>`).join('');
+          const chosen = bridges.querySelector('[aria-pressed=true]');
+          if (chosen) bridges.scrollLeft = Math.max(0,chosen.offsetLeft + chosen.offsetWidth - bridges.clientWidth + 14);
         }
       }
-
-      for (const e of edges) {
-        const a = e.sourceNode;
-        const b = e.targetNode;
-        if (!isNodeVisible(a) || !isNodeVisible(b)) continue;
-        const dx = b.x - a.x;
-        const dy = b.y - a.y;
-        const dist = Math.sqrt(dx * dx + dy * dy) || 1;
-        const targetLen = e.isMissingTarget ? springLen * 0.82 : springLen;
-        const delta = (dist - targetLen) * springK * alpha;
-        const fx = (dx / dist) * delta;
-        const fy = (dy / dist) * delta;
-        a.vx += fx;
-        a.vy += fy;
-        b.vx -= fx;
-        b.vy -= fy;
+      if (hint) {
+        hint.hidden = !!focus;
+        hint.textContent = other ? `${view} ↔ ${other} · ${pairs.find(e => [e.source,e.target].includes(view) && [e.source,e.target].includes(other))?.count}개 연결`
+          : overview()
+          ? missing.checked ? '분야 옆의 + 숫자는 미작성 키워드 수입니다.' : (w < 600 ? '분야를 눌러 문서 보기 · 굵은 선일수록 연결이 많아요' : '원 안의 숫자는 문서 수입니다. 선이 굵을수록 두 분야를 잇는 문서가 많습니다.')
+          : (w < 600 ? '문서를 눌러 연결 보기 · 두 손가락으로 확대' : '문서를 누르면 직접 연결된 글만 펼쳐집니다. 드래그로 이동하고 휠로 확대할 수 있습니다.');
       }
-
-      for (const n of visible) {
-        if (n === draggingNode) {
-          n.vx = 0;
-          n.vy = 0;
-          continue;
-        }
-        if (mode === 'local' && n.id === focusSlug) {
-          n.vx += (0 - n.x) * 0.18;
-          n.vy += (0 - n.y) * 0.18;
-        } else {
-          n.vx += (0 - n.x) * gravity * alpha;
-          n.vy += (0 - n.y) * gravity * alpha;
-        }
-        n.vx *= 0.82;
-        n.vy *= 0.82;
-        n.x += n.vx;
-        n.y += n.vy;
-      }
-
-      alpha *= 0.972;
+      showDetails();
     }
 
-    // Warm-up 120 ticks before first paint so layout starts settled & calm
-    for (let t = 0; t < 120; t += 1) {
-      stepPhysics();
-    }
-    alpha = 0.08;
-
-    function fitCamera(immediate = true) {
-      const visible = nodes.filter(isNodeVisible);
-      if (visible.length === 0) return;
-
-      if (mode === 'global' && focusSlug && nodeById.has(focusSlug)) {
-        const fn = nodeById.get(focusSlug);
-        if (immediate) {
-          camX = fn.x;
-          camY = fn.y;
-          zoom = 1.25;
-        } else {
-          targetCam = { x: fn.x, y: fn.y, zoom: 1.25 };
+    function layout() {
+      if (!w || !h) return;
+      zoom = 1; ox = oy = 0; hover = null; tooltip.hidden = true;
+      sync();
+      const areaH = h - (hint && !hint.hidden ? 44 : 0);
+      let selected;
+      if (overview()) selected = [...groups.values()];
+      else if (focus) selected = [focus, ...visibleNeighbors(focus)];
+      else {
+        selected = [...docs.values()].filter(n => {
+          if (n.isMissing) return false;
+          if (!other) return view === 'all' || n.category === view;
+          if (n.category !== view && n.category !== other) return false;
+          const across = n.category === view ? other : view;
+          return [...n.near].some(id => docs.get(id).category === across);
+        });
+        if (missing?.checked) {
+          const seeds = new Set(selected.flatMap(n => [...n.near].filter(id => docs.get(id).isMissing)));
+          selected.push(...[...seeds].map(id => docs.get(id)));
         }
-        return;
       }
-
-      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-      for (const n of visible) {
-        if (n.x < minX) minX = n.x;
-        if (n.x > maxX) maxX = n.x;
-        if (n.y < minY) minY = n.y;
-        if (n.y > maxY) maxY = n.y;
+      nodes = selected.map(n => ({...n}));
+      const found = new Map(nodes.map(n => [n.id, n]));
+      edges = [];
+      for (const e of overview() ? pairs : links) {
+        const a = found.get(e.source), b = found.get(e.target);
+        if (a && b && (!other || focus || a.category !== b.category)) edges.push({a, b, count: e.count || 1});
       }
-      const spanX = Math.max(120, maxX - minX + 120);
-      const spanY = Math.max(100, maxY - minY + 100);
-      const fitZoom = Math.min(1.35, Math.max(0.55, Math.min(width / spanX, height / spanY) * 0.88));
-      const cx = (minX + maxX) / 2;
-      const cy = (minY + maxY) / 2;
-
-      if (immediate) {
-        camX = cx;
-        camY = cy;
-        zoom = fitZoom;
+      if (overview()) {
+        const custom = nodes.every(n => Object.hasOwn(places, n.id));
+        const cols = w < 600 ? 3 : 4, rows = Math.ceil(nodes.length / cols);
+        const max = Math.max(...nodes.map(n => n.count));
+        nodes.forEach((n,i) => {
+          const xy = places[n.id];
+          const column = custom && cols === 3 ? xy[2] : i % cols;
+          const row = custom && cols === 3 ? xy[3] : Math.floor(i / cols);
+          n.x = w * (custom && cols === 4 ? xy[0] : (column + .5) / cols);
+          n.y = areaH * (custom && cols === 4 ? xy[1] : (row + .47) / rows) - 5;
+          n.radius = (w < 600 ? 13 : 18) + Math.sqrt(n.count / max) * (w < 600 ? 14 : Math.min(28, areaH * .054));
+        });
+      } else if (focus) {
+        const narrow = matchMedia('(max-width: 760px)').matches;
+        const width = w - (full && !narrow ? 280 : 0);
+        const height = h - (full && narrow ? Math.min(h * .38, inspector.offsetHeight) + 14 : 0);
+        const total = nodes.length - 1;
+        nodes.forEach((n,i) => {
+          const angle = (i-1) * TAU / Math.max(1, total) - Math.PI / 2;
+          const r = i === 0 ? 0 : total > 13 && i % 2 === 0 ? .67 : 1;
+          n.x = width / 2 + (width / 2 - Math.min(72, width * .15)) * r * Math.cos(angle);
+          n.y = height / 2 + (height / 2 - 34) * r * Math.sin(angle);
+          n.radius = i === 0 ? 11 : local ? 5.5 : 7.5;
+        });
       } else {
-        targetCam = { x: cx, y: cy, zoom: fitZoom };
+        settle(nodes, edges, w, areaH, view === 'all');
+        for (const n of nodes) n.radius = n.isMissing ? 3 : limit(Math.sqrt(w * areaH / nodes.length) * .064 + Math.sqrt(n.degree), 3, 10);
       }
+      paint();
     }
-
-    function screenToWorld(sx, sy) {
-      return {
-        x: (sx - width / 2) / zoom + camX,
-        y: (sy - height / 2) / zoom + camY,
-      };
-    }
-
-    function worldToScreen(wx, wy) {
-      return {
-        x: (wx - camX) * zoom + width / 2,
-        y: (wy - camY) * zoom + height / 2,
-      };
-    }
-
-    function hitTest(sx, sy) {
-      const w = screenToWorld(sx, sy);
-      const visible = nodes.filter(isNodeVisible);
-      for (let i = visible.length - 1; i >= 0; i -= 1) {
-        const n = visible[i];
-        const hitR = (n.radius + 7) / Math.max(0.6, zoom);
-        const dx = w.x - n.x;
-        const dy = w.y - n.y;
-        if (dx * dx + dy * dy <= hitR * hitR) {
-          return n;
-        }
+    function paint() {
+      const night = dark(), bg = night ? '#14241c' : '#ffffff', ink = night ? '#e8f6eb' : '#17372d';
+      const map = overview(), small = w < 600;
+      const font = "'Pretendard Variable', -apple-system, sans-serif";
+      ctx.clearRect(0,0,w,h);
+      labels = [];
+      for (const n of nodes) {
+        n.sx = n.x * zoom + ox;
+        n.sy = n.y * zoom + oy;
+        n.r = n.radius * limit(zoom ** .46,.68,1.85);
       }
-      return null;
-    }
-
-    function render() {
-      const theme = getThemeColors();
-      const catColors = categoryColorMap(fullData.categories || [], theme.palette);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, width, height);
-
-      ctx.save();
-      ctx.translate(width / 2, height / 2);
-      ctx.scale(zoom, zoom);
-      ctx.translate(-camX, -camY);
-
-      const activeId = hoveredNode?.id || searchHighlightId || null;
-      const activeNeighbors = activeId ? neighborMap.get(activeId) : null;
-
-      // Draw Edges
-      for (const e of edges) {
-        const a = e.sourceNode;
-        const b = e.targetNode;
-        if (!isNodeVisible(a) || !isNodeVisible(b)) continue;
-
-        const isIncident = activeId && (a.id === activeId || b.id === activeId);
-        const isFaded = activeId && !isIncident;
-
-        ctx.beginPath();
-        if (e.isMissingTarget) {
-          ctx.setLineDash([4 / zoom, 4 / zoom]);
-        } else {
-          ctx.setLineDash([]);
+      // Draw the selected paths on top, without disturbing the layout.
+      for (const active of [false, true]) {
+        for (const {a,b,count} of edges) {
+          const hit = hover ? a === hover || b === hover : !!focus && (a.id === focus.id || b.id === focus.id);
+          if (active !== hit) continue;
+          const dashed = a.isMissing || b.isMissing;
+          ctx.globalAlpha = hit ? .9 : hover ? .08 : map ? .24 + Math.min(.34, count * .025) : nodes.length > 250 ? .19 : .34;
+          ctx.strokeStyle = dashed ? (night ? '#efbd5a' : '#9f6d16') : hit ? color(hover || focus) : (night ? '#a4caba' : '#507964');
+          ctx.lineWidth = map ? .6 + Math.sqrt(count) * (small ? .5 : .85) : hit ? 2 : 1;
+          ctx.setLineDash(dashed ? [4,4] : []);
+          ctx.beginPath();
+          ctx.moveTo(a.sx, a.sy);
+          if (map) {
+            const bend = ((a.index + b.index) % 2 === 0 ? 1 : -1) * .08;
+            ctx.quadraticCurveTo((a.sx+b.sx)/2 + (b.sy-a.sy)*bend, (a.sy+b.sy)/2 - (b.sx-a.sx)*bend, b.sx, b.sy);
+          } else ctx.lineTo(b.sx,b.sy);
+          ctx.stroke();
         }
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.lineWidth = (isIncident ? 1.85 : 1.05) / zoom;
-        ctx.strokeStyle = isIncident
-          ? e.isMissingTarget
-            ? theme.missingColor
-            : theme.edgeActive
-          : isFaded
-          ? theme.dark
-            ? 'rgba(154,160,170,0.08)'
-            : 'rgba(90,94,102,0.08)'
-          : e.isMissingTarget
-          ? theme.edgeMissing
-          : theme.edgeColor;
-        ctx.stroke();
       }
       ctx.setLineDash([]);
-
-      // Draw Nodes
-      for (const n of nodes) {
-        if (!isNodeVisible(n)) continue;
-        const isSelf = n.id === activeId;
-        const isNeighbor = activeNeighbors && activeNeighbors.has(n.id);
-        const isCurrentDoc = focusSlug && n.id === focusSlug;
-        const isDimmed = activeId && !isSelf && !isNeighbor;
-        const isHop2 = mode === 'local' && n.hop === 2;
-
-        const color = n.isMissing ? theme.missingColor : catColors.get(n.category) || theme.palette[0];
-        const alphaMult = isDimmed ? 0.22 : isHop2 ? 0.55 : 1;
-
-        ctx.save();
-        ctx.globalAlpha = alphaMult;
-
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+      const onScreen = nodes.filter(n => n.sx >= -n.r && n.sx <= w + n.r && n.sy >= -n.r && n.sy <= h + n.r);
+      for (const n of onScreen) {
+        const emphasized = n === hover || n.id === focus?.id;
+        const c = color(n);
+        ctx.globalAlpha = hover && n !== hover && !hover.near.has(n.id) ? (map ? .55 : .18) : 1;
+        if (map || emphasized) {
+          ctx.beginPath();
+          ctx.arc(n.sx, n.sy, n.r + (emphasized ? 7 : 5), 0, TAU);
+          ctx.fillStyle = c + (emphasized ? '44' : '21');
+          ctx.fill();
+        }
         ctx.beginPath();
-        ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
-
-        if (n.isMissing) {
-          ctx.fillStyle = theme.nodeBg;
+        ctx.arc(n.sx,n.sy,n.r,0,TAU);
+        ctx.fillStyle = n.isMissing ? bg : c;
+        ctx.fill();
+        ctx.strokeStyle = n.isMissing ? c : bg;
+        ctx.lineWidth = n.isMissing || emphasized || map ? 2 : 1;
+        ctx.stroke();
+        if (map) {
+          ctx.fillStyle = night ? '#11291e' : '#fff';
+          ctx.font = `750 ${limit(n.r * .75, 12, 24)}px ${font}`;
+          ctx.fillText(n.count,n.sx,n.sy, n.r*1.75);
+        }
+      }
+      ctx.globalAlpha = 1;
+      const rank = n => n === hover ? 1e6 : n.id === focus?.id ? 1e5 : hover?.near.has(n.id) ? 1e4 : n.isMissing ? 0 : n.degree;
+      onScreen.sort((a,b) => rank(b)-rank(a));
+      const boxes = onScreen.map(n => [n.sx-n.r-1,n.sy-n.r-1,n.sx+n.r+1,n.sy+n.r+1]);
+      const clashes = (x,y,r,b) => boxes.some(box => x < box[2] && y < box[3] && r > box[0] && b > box[1]);
+      const cap = map || focus ? Infinity : Math.max(10, w*h*zoom/13500);
+      for (const n of onScreen) {
+        if (labels.length >= cap || (!map && hover && n !== hover && !hover.near.has(n.id) && n.id !== focus?.id)) continue;
+        const primary = n === hover || n.id === focus?.id;
+        const fs = map ? (small ? 12 : 15) : primary ? 14 : local ? 11 : 12.5;
+        ctx.font = `${primary || map ? 700 : 550} ${fs}px ${font}`;
+        let title = n.title;
+        if (map && small && title === '소프트웨어·컴퓨터과학') title = '소프트웨어·CS';
+        if (map && missing.checked) title += ' +' + n.seeds.size;
+        const maxWidth = map ? (small ? w / 3 - 8 : w / 4 - 12) : w - 16;
+        const tw = Math.min(ctx.measureText(title).width, maxWidth);
+        const dx = tw/2+4, dy = fs/2+3, offset = n.r+5;
+        const points = [[n.sx,n.sy+offset+dy],[n.sx,n.sy-offset-dy],[n.sx+offset+dx,n.sy],[n.sx-offset-dx,n.sy]];
+        for (let [x,y] of points) {
+          x = limit(x,dx+2,w-dx-2);
+          const rect = [x-dx,y-dy,x+dx,y+dy];
+          if (y-dy<0 || y+dy>h || clashes(...rect)) continue;
+          boxes.push(rect);
+          labels.push({ n, rect });
+          ctx.beginPath();
+          ctx.roundRect(x-dx, y-dy, dx*2, dy*2, 6);
+          ctx.fillStyle = bg + (map || primary ? 'fa' : 'e6');
           ctx.fill();
-          ctx.setLineDash([3, 2.5]);
-          ctx.lineWidth = 1.8;
-          ctx.strokeStyle = color;
-          ctx.stroke();
-          ctx.setLineDash([]);
-        } else {
-          ctx.fillStyle = color;
-          ctx.fill();
-          if (isSelf || isCurrentDoc) {
-            ctx.lineWidth = 2.4;
-            ctx.strokeStyle = theme.ringColor;
-            ctx.stroke();
-          }
-        }
-
-        // Draw Label
-        const showLabel =
-          isSelf || isNeighbor || isCurrentDoc || zoom >= 0.72 || mode === 'local';
-        if (showLabel) {
-          const fontSize = Math.max(9.5, (isSelf || isCurrentDoc ? 12.5 : 11) / Math.pow(zoom, 0.35));
-          ctx.font = `${isSelf || isCurrentDoc ? '700' : '500'} ${fontSize}px 'Pretendard Variable', -apple-system, sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'top';
-          ctx.fillStyle = isDimmed ? theme.labelMuted : theme.labelColor;
-          ctx.fillText(n.title, n.x, n.y + n.radius + 4);
-        }
-
-        ctx.restore();
-      }
-
-      ctx.restore();
-    }
-
-    function tick() {
-      let keepRunning = false;
-
-      if (alpha >= 0.005 || draggingNode) {
-        stepPhysics();
-        keepRunning = true;
-      }
-
-      if (targetCam) {
-        camX += (targetCam.x - camX) * 0.16;
-        camY += (targetCam.y - camY) * 0.16;
-        zoom += (targetCam.zoom - zoom) * 0.16;
-        if (
-          Math.abs(targetCam.x - camX) < 0.4 &&
-          Math.abs(targetCam.y - camY) < 0.4 &&
-          Math.abs(targetCam.zoom - zoom) < 0.005
-        ) {
-          camX = targetCam.x;
-          camY = targetCam.y;
-          zoom = targetCam.zoom;
-          targetCam = null;
-        } else {
-          keepRunning = true;
+          ctx.fillStyle = primary || n.isMissing ? color(n) : ink;
+          ctx.fillText(title,x,y,maxWidth);
+          break;
         }
       }
+    }
 
-      render();
-
-      if (keepRunning) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        rafId = null;
+    function hit(x,y,touch = false) {
+      for (const {n,rect:[l,t,r,b]} of labels) if (x>=l && x<=r && y>=t && y<=b) return n;
+      let best = Infinity, node = null;
+      for (const n of nodes) {
+        const d = Math.hypot(n.sx-x,n.sy-y);
+        if (d < best && d <= n.r + (touch ? 10 : 4)) { best = d; node = n; }
+      }
+      return node;
+    }
+    function navigate(nextView, node = null) {
+      focus = node;
+      if (view !== nextView) other = null;
+      view = nextView;
+      if (search) {
+        search.value = '';
+        search.blur();
+        results.hidden = true;
+        const url = new URL(location.href);
+        if (focus && !focus.isMissing) url.searchParams.set('focus', focus.slug);
+        else url.searchParams.delete('focus');
+        history.replaceState(null,'',url);
+      }
+      layout();
+      const current = buttons.find(b => b.getAttribute('aria-pressed') === 'true');
+      if (current) {
+        const bar = current.parentElement;
+        bar.scrollLeft = Math.max(0, current.offsetLeft - bar.offsetLeft - 12);
       }
     }
-
-    function wake(boostAlpha = 0) {
-      if (boostAlpha > alpha) alpha = boostAlpha;
-      if (!rafId) {
-        rafId = requestAnimationFrame(tick);
-      }
+    function select(n) {
+      if (n.group) navigate(n.id);
+      else if (full && focus?.id !== n.id) navigate(view, docs.get(n.id));
+      else if (n.isMissing) window.openMissingKeywordModal?.(n.title);
+      else location.href = link(n);
     }
-
-    function resize() {
-      const stage = canvas.parentElement;
-      if (!stage) return;
-      const rect = stage.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      fitCamera(true);
-      render();
-    }
-
-    function updateTooltip(node, sx, sy) {
-      if (!tooltipEl) return;
-      if (!node) {
-        tooltipEl.hidden = true;
-        return;
-      }
-      tooltipEl.innerHTML = `
-        <div class="graph-tooltip-cat">${node.isMissing ? '미작성 키워드' : esc(node.category)}</div>
-        <div class="graph-tooltip-title">${esc(node.title)}</div>
-        <div class="graph-tooltip-desc">${esc(node.summary || '')}</div>
-      `;
-      tooltipEl.hidden = false;
-      const tx = Math.min(width - 240, Math.max(10, sx + 14));
-      const ty = Math.min(height - 96, Math.max(10, sy - 10));
-      tooltipEl.style.left = `${tx}px`;
-      tooltipEl.style.top = `${ty}px`;
-    }
-
-    function updateInspector(node) {
-      if (!inspectorEl || !isFullscreen) return;
-      if (!node) {
-        inspectorEl.hidden = true;
-        return;
-      }
-      const actionHtml = node.isMissing
-        ? `<button type="button" class="primary-btn-sm" data-missing-keyword="${esc(node.title)}" style="margin-top:0.65rem;">추가 문구 보기</button>`
-        : `<a href="/w/${encodeURIComponent(node.slug)}/" class="primary-btn-sm" style="margin-top:0.65rem;">문서 열기 →</a>`;
-
-      inspectorEl.innerHTML = `
-        <div class="graph-tooltip-cat">${node.isMissing ? '미작성 키워드' : esc(node.category)}</div>
-        <div class="graph-tooltip-title" style="font-size:1rem;">${esc(node.title)}</div>
-        <div class="graph-tooltip-desc" style="font-size:0.84rem; margin-top:0.25rem;">${esc(node.summary || '')}</div>
-        <div style="margin-top:0.45rem; font-size:0.78rem; color:var(--text-faint);">연결 ${node.degree}개</div>
-        ${actionHtml}
-      `;
-      inspectorEl.hidden = false;
-    }
-
-    // Mouse / Pointer events
-    canvas.addEventListener('pointerdown', (e) => {
+    function point(e) {
       const rect = canvas.getBoundingClientRect();
-      const sx = e.clientX - rect.left;
-      const sy = e.clientY - rect.top;
-      pointerDownPos = { x: sx, y: sy };
-      lastPanPos = { x: sx, y: sy };
-      movedDist = 0;
-      targetCam = null;
-
-      const hit = hitTest(sx, sy);
-      if (hit) {
-        draggingNode = hit;
-        canvas.setPointerCapture(e.pointerId);
-        wake(0.35);
-      } else {
-        isPanning = true;
-        canvas.setPointerCapture(e.pointerId);
+      return { x: e.clientX-rect.left, y: e.clientY-rect.top };
+    }
+    function inspect(node,x,y) {
+      if (node !== hover) {
+        hover = node;
+        canvas.style.cursor = hover ? 'pointer' : 'grab';
+        paint();
       }
+      tooltip.hidden = !node;
+      if (!node) return;
+      const more = node.group ? `${node.count}편 · 다른 분야와 연결 ${node.connections}개 · 미작성 ${node.seeds.size}개` : node.summary;
+      tooltip.innerHTML = `<div class="graph-tooltip-cat">${escape(node.group ? '분야 열기' : node.category)}</div>
+        <div class="graph-tooltip-title">${escape(node.title)}</div><div class="graph-tooltip-desc">${escape(more)}</div>`;
+      const tw = tooltip.offsetWidth, th = tooltip.offsetHeight;
+      tooltip.style.left = Math.max(5, x+tw+20 < w ? x+16 : x-tw-14) + 'px';
+      tooltip.style.top = limit(y+12,5,h-th-5) + 'px';
+    }
+    function zoomAt(x,y,factor) {
+      const prev = zoom;
+      zoom = limit(zoom*factor,.45,10);
+      ox = x - (x-ox)*zoom/prev;
+      oy = y - (y-oy)*zoom/prev;
+      paint();
+    }
+    const gesture = () => {
+      const [a,b] = [...pointers.values()];
+      return { x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)) };
+    };
+    canvas.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      canvas.setPointerCapture(e.pointerId);
+      const p = point(e);
+      pointers.set(e.pointerId,p);
+      tooltip.hidden = true;
+      if (pointers.size > 1) { pinch = gesture(); drag = null; return; }
+      drag = {...p, ox, oy, moved:false, node:hit(p.x,p.y,e.pointerType==='touch')};
     });
-
-    canvas.addEventListener('pointermove', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const sx = e.clientX - rect.left;
-      const sy = e.clientY - rect.top;
-
-      if (draggingNode) {
-        movedDist += Math.hypot(sx - lastPanPos.x, sy - lastPanPos.y);
-        lastPanPos = { x: sx, y: sy };
-        const w = screenToWorld(sx, sy);
-        draggingNode.x = w.x;
-        draggingNode.y = w.y;
-        updateTooltip(draggingNode, sx, sy);
-        wake(0.25);
+    canvas.addEventListener('pointermove', e => {
+      const p = point(e);
+      if (!pointers.has(e.pointerId)) {
+        if (e.pointerType === 'mouse') inspect(hit(p.x,p.y),p.x,p.y);
         return;
       }
-
-      if (isPanning) {
-        const dx = sx - lastPanPos.x;
-        const dy = sy - lastPanPos.y;
-        movedDist += Math.hypot(dx, dy);
-        lastPanPos = { x: sx, y: sy };
-        camX -= dx / zoom;
-        camY -= dy / zoom;
-        render();
-        return;
-      }
-
-      const hit = hitTest(sx, sy);
-      if (hit !== hoveredNode) {
-        hoveredNode = hit;
-        canvas.style.cursor = hit ? 'pointer' : 'grab';
-        updateInspector(hit);
-        render();
-      }
-      updateTooltip(hit, sx, sy);
-    });
-
-    canvas.addEventListener('pointerup', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const sx = e.clientX - rect.left;
-      const sy = e.clientY - rect.top;
-      const wasClick = movedDist <= 5;
-      const clickedNode = draggingNode;
-
-      draggingNode = null;
-      isPanning = false;
-      try {
-        canvas.releasePointerCapture(e.pointerId);
-      } catch (_) {}
-
-      if (wasClick && clickedNode) {
-        if (clickedNode.isMissing) {
-          if (typeof window.openMissingKeywordModal === 'function') {
-            window.openMissingKeywordModal(clickedNode.title);
-          }
-        } else if (clickedNode.slug) {
-          window.location.href = `/w/${encodeURIComponent(clickedNode.slug)}/`;
-        }
-      } else if (wasClick && !hitTest(sx, sy)) {
-        searchHighlightId = null;
-        render();
-      }
-    });
-
-    canvas.addEventListener('pointerleave', () => {
-      if (!draggingNode && !isPanning) {
-        hoveredNode = null;
-        updateTooltip(null, 0, 0);
-        render();
-      }
-    });
-
-    canvas.addEventListener(
-      'wheel',
-      (e) => {
-        e.preventDefault();
-        const rect = canvas.getBoundingClientRect();
-        const sx = e.clientX - rect.left;
-        const sy = e.clientY - rect.top;
-        const before = screenToWorld(sx, sy);
-        const factor = e.deltaY < 0 ? 1.12 : 0.89;
-        zoom = Math.min(3.0, Math.max(0.35, zoom * factor));
-        const after = screenToWorld(sx, sy);
-        camX += before.x - after.x;
-        camY += before.y - after.y;
-        targetCam = null;
-        render();
-      },
-      { passive: false }
-    );
-
-    // Toolbar controls
-    categoryChips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        const cat = chip.getAttribute('data-graph-category');
-        if (!cat) return;
-        if (activeCategories.has(cat)) {
-          if (activeCategories.size > 1) {
-            activeCategories.delete(cat);
-            chip.classList.remove('is-active');
-          }
+      pointers.set(e.pointerId,p);
+      if (pointers.size > 1 && pinch) {
+        const next = gesture();
+        ox += next.x-pinch.x; oy += next.y-pinch.y;
+        zoomAt(next.x,next.y,next.d/pinch.d);
+        pinch = next;
+      } else if (drag && (drag.moved || Math.hypot(p.x-drag.x,p.y-drag.y)>5)) {
+        drag.moved = true;
+        hover = null;
+        if (drag.node && !drag.node.group) {
+          drag.node.x = (p.x-ox)/zoom;
+          drag.node.y = (p.y-oy)/zoom;
         } else {
-          activeCategories.add(cat);
-          chip.classList.add('is-active');
+          ox = drag.ox+p.x-drag.x; oy = drag.oy+p.y-drag.y;
         }
-        wake(0.35);
-      });
+        paint();
+      }
     });
+    function finish(e) {
+      const wasClick = e.type === 'pointerup' && drag && !drag.moved && !pinch;
+      const n = drag?.node;
+      pointers.delete(e.pointerId);
+      drag = null;
+      if (pointers.size < 2) pinch = null;
+      if (wasClick && n) select(n);
+      else if (wasClick && full && focus) navigate(view);
+    }
+    canvas.addEventListener('pointerup',finish);
+    canvas.addEventListener('pointercancel',finish);
+    canvas.addEventListener('pointerleave',() => inspect(null,0,0));
+    canvas.addEventListener('wheel',e => {
+      if (!full && !e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const {x,y} = point(e);
+      inspect(null,0,0);
+      zoomAt(x,y,e.deltaY < 0 ? 1.15 : 1/1.15);
+    },{passive:false});
 
-    if (missingCheckbox) {
-      missingCheckbox.addEventListener('change', () => {
-        showMissing = missingCheckbox.checked;
-        wake(0.35);
+    root.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const d = b.dataset;
+      if ('close' in d) navigate(view);
+      if (d.id && docs.has(d.id)) navigate(view,docs.get(d.id));
+      if ('graphOverview' in d) navigate('overview');
+      if ('graphAll' in d) navigate('all');
+      if (d.graphCategory) { other = null; navigate(d.graphCategory); }
+      if ('pair' in d) { other = d.pair || null; navigate(view); }
+      if (d.graphZoom === 'reset') layout();
+      else if (d.graphZoom) zoomAt(w/2,h/2,d.graphZoom === 'in' ? 1.4 : 1/1.4);
+    });
+    missing?.addEventListener('change', () => {
+      if (focus?.isMissing && !missing.checked) navigate(view);
+      else layout();
+    });
+    if (search) {
+      const find = () => {
+        const query = normalize(search.value);
+        results.hidden = !query;
+        if (!query) return;
+        const matches = [...docs.values()].filter(n => (!n.isMissing || missing.checked) &&
+          [n.title,n.slug,...(n.aliases || []),...(n.tags || [])].some(s => normalize(s).includes(query)));
+        const score = n => normalize(n.title) === query ? 2 : normalize(n.title).startsWith(query) ? 1 : 0;
+        matches.sort((a,b) => score(b)-score(a) || b.degree-a.degree);
+        results.innerHTML = matches.slice(0,10).map(n =>
+          `<button type="button" data-id="${escape(n.id)}">${dot(n)}${escape(n.title)}<small>${escape(n.category)}</small></button>`
+        ).join('') || '<p>일치하는 문서가 없습니다.</p>';
+      };
+      search.addEventListener('input', find);
+      search.addEventListener('focus', find);
+      search.addEventListener('keydown', e => {
+        if (e.isComposing || results.hidden) return;
+        if (e.key === 'Enter') results.querySelector('button')?.click();
+        if (e.key === 'ArrowDown') { e.preventDefault(); results.querySelector('button')?.focus(); }
+      });
+      root.addEventListener('keydown',e => {
+        if (e.key !== 'Escape') return;
+        if (!results.hidden) { results.hidden = true; search.value = ''; }
+        else if (focus) navigate(view);
+        else navigate('overview');
+      });
+      document.addEventListener('pointerdown', e => {
+        if (!e.target.closest('.graph-search-wrap')) results.hidden = true;
       });
     }
-
-    if (searchInput) {
-      searchInput.addEventListener('input', (e) => {
-        const q = e.target.value.normalize('NFC').trim().toLowerCase();
-        if (!q) {
-          searchHighlightId = null;
-          render();
-          return;
-        }
-        const found = nodes.find(
-          (n) => isNodeVisible(n) && (n.title.toLowerCase().includes(q) || (n.slug || '').toLowerCase().includes(q))
-        );
-        if (found) {
-          searchHighlightId = found.id;
-          targetCam = { x: found.x, y: found.y, zoom: Math.max(zoom, 1.35) };
-          updateInspector(found);
-          wake(0);
-        }
-      });
-    }
-
-    rootEl.querySelectorAll('[data-graph-zoom]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const action = btn.getAttribute('data-graph-zoom');
-        if (action === 'in') {
-          targetCam = { x: camX, y: camY, zoom: Math.min(3.0, zoom * 1.25) };
-          wake(0);
-        } else if (action === 'out') {
-          targetCam = { x: camX, y: camY, zoom: Math.max(0.35, zoom * 0.8) };
-          wake(0);
-        } else if (action === 'reset') {
-          searchHighlightId = null;
-          fitCamera(false);
-          wake(0);
-        }
-      });
-    });
-
-    // ResizeObserver & Theme MutationObserver
-    const ro = new ResizeObserver(() => resize());
-    ro.observe(canvas.parentElement);
-
-    const mo = new MutationObserver(() => {
-      paintCategoryDots();
-      render();
-    });
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-
-    paintCategoryDots();
-    resize();
-    if (focusSlug && nodeById.has(focusSlug)) {
-      updateInspector(nodeById.get(focusSlug));
-    }
-    wake(0.08);
+    const resize = () => {
+      if (!canvas.clientWidth || !canvas.clientHeight) return;
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      const scale = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w*scale);
+      canvas.height = Math.round(h*scale);
+      ctx.setTransform(scale,0,0,scale,0,0);
+      layout();
+    };
+    new ResizeObserver(resize).observe(canvas.parentElement);
+    new MutationObserver(() => { sync(); paint(); }).observe(document.documentElement,
+      {attributes:true,attributeFilter:['data-theme']});
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
-    const roots = Array.from(document.querySelectorAll('[data-wiki-graph-root]'));
-    if (roots.length === 0) return;
+    const roots = document.querySelectorAll('[data-wiki-graph-root]');
+    if (!roots.length) return;
     try {
-      const fullData = await getGraphData();
-      roots.forEach((rootEl) => mountGraph(rootEl, fullData));
-    } catch (err) {
-      console.error('Failed to load wiki graph data:', err);
+      window.__WIKI_GRAPH_CACHE__ ||= fetch('/api/graph.json').then(r => r.json());
+      const index = indexGraph(await window.__WIKI_GRAPH_CACHE__);
+      for (const root of roots) mount(root,index);
+    } catch (error) {
+      console.error('Failed to load wiki graph data:',error);
     }
   });
 })();

@@ -294,6 +294,7 @@ export function compileWiki(rawEntries) {
       id: doc.slug,
       slug: doc.slug,
       title: doc.title,
+      aliases: doc.aliases,
       category: doc.category,
       summary: doc.summary,
       tags: doc.tags,

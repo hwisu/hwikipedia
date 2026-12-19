@@ -96,7 +96,7 @@ export function renderHomePage(wiki) {
   const categoryFilterButtons = wiki.categories
     .map(
       (cat) =>
-        `<button type="button" class="graph-filter-chip is-active" data-graph-category="${escapeAttr(cat.name)}"><span class="chip-dot" data-dot-cat="${escapeAttr(cat.name)}"></span>${escapeHtml(cat.name)}</button>`
+        `<button type="button" class="graph-filter-chip" data-graph-category="${escapeAttr(cat.name)}"><span class="chip-dot" data-dot-cat="${escapeAttr(cat.name)}"></span>${escapeHtml(cat.name)}</button>`
     )
     .join('');
 
@@ -184,7 +184,7 @@ export function renderHomePage(wiki) {
       <div class="section-header">
         <div>
           <h2 class="section-title">연결 그래프</h2>
-          <p class="section-sub">문서 간 연결 관계입니다. 노드를 누르면 해당 문서로 이동합니다.</p>
+          <p class="section-sub">분야를 누르면 그 안의 문서들이 펼쳐집니다.</p>
         </div>
         <a href="/graph/" class="section-link">전체 화면으로 보기 ↗</a>
       </div>
@@ -192,12 +192,14 @@ export function renderHomePage(wiki) {
       <div class="graph-card" data-wiki-graph-root data-graph-mode="global">
         <div class="graph-toolbar">
           <div class="graph-filter-row" role="group" aria-label="분류 필터">
+            <button type="button" class="graph-filter-chip is-active" data-graph-overview>분야 지도</button>
+            <button type="button" class="graph-filter-chip" data-graph-all>전체 문서</button>
             ${categoryFilterButtons}
           </div>
           <div class="graph-toolbar-right">
             <label class="toggle-check">
-              <input type="checkbox" data-graph-toggle-missing checked />
-              <span>미작성 키워드 표시</span>
+              <input type="checkbox" data-graph-toggle-missing />
+              <span>미작성 포함</span>
             </label>
             <div class="zoom-group">
               <button type="button" class="zoom-btn" data-graph-zoom="in" aria-label="확대">+</button>
@@ -436,7 +438,7 @@ export function renderGraphPage(wiki) {
   const categoryButtons = wiki.categories
     .map(
       (cat) =>
-        `<button type="button" class="graph-filter-chip is-active" data-graph-category="${escapeAttr(cat.name)}"><span class="chip-dot" data-dot-cat="${escapeAttr(cat.name)}"></span>${escapeHtml(cat.name)} <small>${cat.count}</small></button>`
+        `<button type="button" class="graph-filter-chip" data-graph-category="${escapeAttr(cat.name)}"><span class="chip-dot" data-dot-cat="${escapeAttr(cat.name)}"></span>${escapeHtml(cat.name)} <small>${cat.count}</small></button>`
     )
     .join('');
 
@@ -449,11 +451,12 @@ export function renderGraphPage(wiki) {
 
       <div class="graph-explorer-controls">
         <div class="graph-search-wrap">
-          <input type="search" class="graph-node-search" data-graph-search placeholder="문서 이름으로 찾기…" aria-label="그래프에서 문서 검색" />
+          <input type="search" class="graph-node-search" data-graph-search placeholder="문서 찾기" aria-label="그래프에서 문서 검색" autocomplete="off" />
+          <div data-graph-results class="graph-results" hidden></div>
         </div>
         <label class="toggle-check">
-          <input type="checkbox" data-graph-toggle-missing checked />
-          <span>미작성 키워드 표시</span>
+          <input type="checkbox" data-graph-toggle-missing />
+          <span>미작성 포함</span>
         </label>
         <div class="zoom-group">
           <button type="button" class="zoom-btn" data-graph-zoom="in" aria-label="확대">+</button>
@@ -464,14 +467,17 @@ export function renderGraphPage(wiki) {
     </div>
 
     <div class="graph-filter-bar" role="group" aria-label="분류 필터">
+      <button type="button" class="graph-filter-chip is-active" data-graph-overview>분야 지도</button>
+      <button type="button" class="graph-filter-chip" data-graph-all>전체 문서</button>
       ${categoryButtons}
     </div>
 
+    <div class="graph-bridges" data-graph-bridges role="group" aria-label="다른 분야와의 연결" hidden></div>
     <div class="graph-stage graph-stage-full">
       <canvas data-wiki-graph aria-label="전체 연결 그래프"></canvas>
       <div class="graph-tooltip" data-graph-tooltip hidden></div>
       <div class="graph-inspector" data-graph-inspector hidden></div>
-      <div class="graph-help-hint">드래그: 이동 · 휠: 확대/축소 · 노드 클릭: 문서 열기</div>
+      <div class="graph-help-hint">원이 클수록 문서가 많고, 선이 굵을수록 분야 간 연결이 많습니다.</div>
     </div>
   </div>`;
 }

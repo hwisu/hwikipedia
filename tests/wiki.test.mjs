@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { renderGraphPage } from '../src/templates/pages.mjs';
 import { parseFrontmatter } from '../src/lib/frontmatter.mjs';
 import { renderMarkdown } from '../src/lib/markdown.mjs';
 import { compileWiki, normalizeKey } from '../src/lib/wiki-core.mjs';
@@ -122,6 +123,13 @@ updated: "2026-12-16"
   assert.equal(wiki.stats.missingCount, 1);
   assert.equal(wiki.missingKeywords[0].keyword, '역 콘웨이 전략');
 
+  // Category pairs must ignore seeds and count reciprocal links just once.
+  const { nodes, edges } = wiki.graphData;
+  assert.deepEqual(nodes.find(n => n.id === 'conways-law').aliases, ["Conway's Law"]);
+  assert.equal(edges.filter(e => !e.isMissingTarget).length, 1);
+  assert.equal(edges.filter(e => e.isMissingTarget).length, 1);
+  assert.equal(nodes.filter(n => !n.isMissing).length, 2);
+
   const cog = wiki.docBySlug.get('cognitive-load');
   assert.equal(cog.backlinks.length, 1);
   assert.equal(cog.backlinks[0].fromSlug, 'conways-law');
@@ -159,4 +167,17 @@ updated: "2026-12-16"
   assert.equal(wiki.diagnostics.orphanSlugs.length, 0);
   assert.equal(wiki.stats.docCount, 1);
   assert.equal(wiki.stats.missingCount, 1);
+});
+
+test('graph explorer exposes category overview, document view and optional seeds', () => {
+  const page = renderGraphPage({
+    stats: { docCount: 11, edgeCount: 10, missingCount: 3 },
+    categories: [{ name: 'A & B', count: 11 }],
+  });
+  assert.match(page, /data-graph-overview/);
+  assert.match(page, /data-graph-all/);
+  assert.match(page, /data-graph-category="A &amp; B"/);
+  assert.match(page, /data-graph-bridges/);
+  assert.match(page, /data-graph-results/);
+  assert.doesNotMatch(page, /data-graph-toggle-missing[^>]*checked/);
 });
