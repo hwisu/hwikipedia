@@ -12,6 +12,8 @@ updated: "2026-12-20"
 
 두 잔을 비교하는데 한쪽은 갓 내렸고 다른 쪽은 식었다면 원두 차이와 온도 차이가 섞인다. 커핑에서는 분쇄한 커피 양과 물, 시간 같은 조건을 맞춰 잔마다 다른 이유를 줄인다.
 
+![긴 탁자 양쪽에서 평가자들이 여러 잔의 커피를 차례로 살펴보는 모습](/images/wiki/coffee-cupping.jpg "르완다의 커핑 현장. 탁자 양쪽에 같은 모양의 잔을 줄지어 놓아 앞서 맛본 커피로 돌아가 비교할 수 있다. · HERVE MWIZERWA · CC BY-SA 4.0")
+
 ## 무엇이 느껴지는지와 얼마나 좋은지
 
 분쇄한 상태의 향을 맡고 물을 부은 뒤 표면에 떠오른 층을 걷어 가며 향과 맛을 살핀다. 온도가 내려갈 때의 인상도 기록할 수 있다. 같은 시료를 여러 잔 준비하면 한 잔에만 나타난 특징을 알아차리기 쉽다.
@@ -32,3 +34,4 @@ updated: "2026-12-20"
 - [Coffee Value Assessment — Specialty Coffee Association · sca.coffee](https://sca.coffee/value-assessment/)
 - [World Coffee Championships, 월드 컵 테이스터스 챔피언십 경기 방식](https://wcc.coffee/world-cup-tasters-championship)
 - [2025년 월드 컵 테이스터스 챔피언십 공식 규정 3조](https://wcc.coffee/s/2025-WCTC-Rules-and-Regulations.pdf#page=7)
+- [도판 원본 · HERVE MWIZERWA · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Coffee_cuppers.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

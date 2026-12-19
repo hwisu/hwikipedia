@@ -22,6 +22,8 @@ updated: "2026-12-20"
 
 미국 의회도서관이 소장한 구텐베르크 성서에는 빨강과 파랑이 눈에 띈다. 그 색은 어디서 입혔을까? 의회도서관의 설명을 보면 인쇄를 마친 뒤 책을 산 쪽에서 색을 더했다. 구절이 시작되는 곳에는 붉은 획을 그어 표시했다.
 
+![두 단씩 나뉜 본문과 오른쪽 면에 크게 장식한 머리글자가 보이는 구텐베르크 성서](/images/wiki/gutenberg.jpg "오른쪽 면의 큰 머리글자에서 시작한 장식은 본문 아래 여백까지 뻗는다. 활자가 줄을 맞춘 곳과 장식이 들어간 자리를 비교해 보자. · Lunkwill · 퍼블릭 도메인")
+
 아래쪽 여백에서도 작은 수수께끼를 만날 수 있다. 오른쪽 구석에 다음 종이 묶음의 첫 구절을 미리 적어 둔 것이다. 책을 엮는 사람은 이 말을 다음 묶음 첫머리와 맞춰 보고 순서가 맞는지 확인할 수 있었다.
 
 ## 책이 장터로, 지식이 사회로
@@ -48,3 +50,4 @@ updated: "2026-12-20"
 - [프랑스국립도서관, 인쇄사의 보물 직지](https://www.bnf.fr/en/jikji-treasure-world-printing)
 - [미국 의회도서관, 구텐베르크 성서의 잉크와 활자](https://www.loc.gov/exhibits/bibles/interactives/gutenberg/text.html)
 - [미국 의회도서관, 지면 구성과 제본용 표지어](https://loc.gov/exhibits/bibles/interactives/gutenberg/page.html)
+- [도판 원본 · Lunkwill · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gutenberg_open.jpg) · 퍼블릭 도메인

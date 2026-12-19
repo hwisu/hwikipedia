@@ -130,6 +130,8 @@ export function buildSite(options = {}) {
         description: doc.summary,
         canonicalPath: `/w/${encodeURIComponent(doc.slug)}/`,
         currentSlug: doc.slug,
+        hasMotion: doc.features.includes('motion'),
+        hasLab: doc.features.includes('lab'),
         allSlugs,
         isDev,
         contentHtml: renderDocPage(doc),

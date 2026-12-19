@@ -13,6 +13,6 @@
     "preview": "node scripts/dev.mjs --preview",
     "wiki:list": "node scripts/wiki-cli.mjs list",
     "wiki:check": "node scripts/wiki-cli.mjs check",
-    "test": "node --test tests/wiki.test.mjs"
+    "test": "node --test tests/wiki.test.mjs tests/labs.test.mjs tests/motion.test.mjs"
   }
 }

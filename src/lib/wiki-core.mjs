@@ -9,6 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseFrontmatter } from './frontmatter.mjs';
 import { escapeAttr, escapeHtml, renderMarkdown } from './markdown.mjs';
+import { motions, renderMotion } from '../client/motion/index.js';
+import { labs, renderLab } from '../client/labs/index.js';
 
 /**
  * macOS APFS stores Korean filenames in NFD; always normalize to NFC before matching keys.
@@ -150,8 +152,28 @@ export function compileWiki(rawEntries, { publicDir } = {}) {
   const missingMap = new Map();
 
   for (const doc of docs) {
+    const features = new Set();
     const rendered = renderMarkdown(doc.rawBody, {
-      onImage: ({ src, alt, valid }) => {
+      resolveMotion: (key) => {
+        const html = renderMotion(key);
+        if (!html) {
+          errors.push(`${doc.filename}: 등록되지 않은 모션 그래픽입니다. ${key}`);
+          return null;
+        }
+        features.add('motion');
+        return { html, title: motions[key].title };
+      },
+      resolveLab: (key) => {
+        const html = renderLab(key);
+        if (!html) {
+          errors.push(`${doc.filename}: 등록되지 않은 실험입니다. ${key}`);
+          return null;
+        }
+        features.add('lab');
+        return { html, title: labs[key].title };
+      },
+      onImage: ({ src, alt, caption, valid }) => {
+        features.add(caption?.includes('Google Flow') ? 'illustration' : 'photo');
         if (!alt.trim()) errors.push(`${doc.filename}: 그림 대체 텍스트가 비어 있습니다.`);
         if (!valid) {
           errors.push(`${doc.filename}: 지원하지 않는 그림 경로입니다. ${src}`);
@@ -228,6 +250,7 @@ export function compileWiki(rawEntries, { publicDir } = {}) {
       },
     });
 
+    doc.features = [...features];
     doc.html = rendered.html;
     doc.toc = rendered.toc;
     doc.plainText = rendered.plainText;

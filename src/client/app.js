@@ -482,18 +482,36 @@
     const clearBtn = archiveRoot.querySelector('[data-archive-clear]');
     const catTabs = Array.from(archiveRoot.querySelectorAll('[data-archive-category]'));
     const tagBtns = Array.from(archiveRoot.querySelectorAll('[data-archive-tag]'));
+    const tagSearch = archiveRoot.querySelector('[data-tag-search]');
+    const tagList = archiveRoot.querySelector('.archive-tag-list');
+    const chosenTag = archiveRoot.querySelector('[data-chosen-tag]');
     const sortBtns = Array.from(archiveRoot.querySelectorAll('[data-archive-sort]'));
     const items = Array.from(archiveRoot.querySelectorAll('.archive-item'));
+    const features = Array.from(archiveRoot.querySelectorAll('[data-feature]'));
 
     const params = new URLSearchParams(window.location.search);
     const state = {
       category: params.get('category') || '',
+      feature: features.find(btn => btn.dataset.feature === params.get('feature'))?.dataset.feature || '',
       tag: params.get('tag') || '',
-      query: '',
-      sort: 'updated',
+      query: params.get('q') || '',
+      sort: sortBtns.find(btn => btn.dataset.archiveSort === params.get('sort'))?.dataset.archiveSort || 'updated',
     };
+    queryInput.value = state.query;
 
     function applyArchive() {
+      const url = new URL(window.location.href);
+      for (const [key, value] of Object.entries({
+        category: state.category, tag: state.tag, feature: state.feature, q: state.query,
+        sort: state.sort === 'updated' ? '' : state.sort,
+      })) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
+      if (url.href !== window.location.href && /^https?:$/.test(url.protocol)) {
+        window.history.replaceState(null, '', url);
+      }
+      chosenTag.textContent = state.tag;
       const q = state.query.normalize('NFC').trim().toLowerCase();
       const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
 
@@ -507,7 +525,8 @@
         const matchTag = !state.tag || tags.includes(state.tag);
         const matchQuery = tokens.length === 0 || tokens.every((t) => searchStr.includes(t));
 
-        const show = matchCat && matchTag && matchQuery;
+        const show = matchCat && matchTag && matchQuery &&
+          (!state.feature || item.dataset.features.split(' ').includes(state.feature));
         item.hidden = !show;
         if (show) visibleCount += 1;
       }
@@ -533,10 +552,18 @@
         btn.classList.toggle('is-active', (btn.getAttribute('data-archive-sort') || '') === state.sort)
       );
 
-      const hasFilter = Boolean(state.category || state.tag || q);
+      features.forEach((btn) => {
+        const active = btn.dataset.feature === state.feature;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.classList.toggle('is-active', active);
+      });
+      const hasFilter = Boolean(state.category || state.tag || state.feature || q);
+      const seeds = archiveRoot.querySelector('.archive-seeds');
+      if (seeds) seeds.hidden = Boolean(state.feature);
       if (clearBtn) clearBtn.hidden = !hasFilter;
       if (statusEl) {
         const parts = [];
+        if (state.feature) parts.push(features.find(btn => btn.dataset.feature === state.feature).dataset.label);
         if (state.category) parts.push(state.category);
         if (state.tag) parts.push(state.tag);
         statusEl.textContent = parts.length
@@ -545,6 +572,13 @@
       }
     }
 
+    features.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.feature = state.feature === btn.dataset.feature ? '' : btn.dataset.feature;
+        applyArchive();
+      });
+    });
+
     catTabs.forEach((btn) => {
       btn.addEventListener('click', () => {
         state.category = btn.getAttribute('data-archive-category') || '';
@@ -552,10 +586,17 @@
       });
     });
 
+    function filterTags() {
+      const text = tagSearch.value.trim().normalize('NFC').toLowerCase();
+      for (const btn of tagBtns) btn.hidden = !btn.dataset.archiveTag.toLowerCase().includes(text);
+    }
+    tagSearch.addEventListener('input', filterTags);
     tagBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const clicked = btn.getAttribute('data-archive-tag') || '';
         state.tag = state.tag === clicked ? '' : clicked;
+        tagList.open = false;
+        tagList.querySelector('summary').focus();
         applyArchive();
       });
     });
@@ -577,8 +618,12 @@
     if (clearBtn) {
       clearBtn.addEventListener('click', () => {
         state.category = '';
+        state.feature = '';
         state.tag = '';
         state.query = '';
+        tagSearch.value = '';
+        filterTags();
+        tagList.open = false;
         if (queryInput) queryInput.value = '';
         applyArchive();
       });

@@ -5,12 +5,14 @@ aliases: ["표면 결로"]
 category: "도시·주거"
 tags: ["신축 주택 하자", "이슬점", "방수와 투습"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
 
 얼음물을 담은 컵 바깥에 물이 맺힌다. 컵을 통과한 물이 아니라 주변 공기 속 수증기에서 온 물이다. 겨울철 창문과 외벽 모서리에서도 같은 일이 일어난다.
+
+![건물 지붕이 흐릿하게 비칠 정도로 바깥쪽에 물기가 낀 창유리](/images/wiki/surface-condensation.jpg "이 창은 바깥쪽에 물이 맺혔다. 실내에서 유리를 닦아도 뿌연 자리가 그대로라면 물이 어느 면에 맺혔는지부터 살펴볼 만하다. · JayKayWags · CC BY-SA 4.0")
 
 ## 방 안은 따뜻한데 모서리만 젖는 이유
 
@@ -24,3 +26,4 @@ updated: "2026-12-19"
 ## 참고 자료
 
 - [미국 환경보호청, 실내 습기 관리와 결로](https://www.epa.gov/mold/what-are-main-ways-control-moisture-your-home)
+- [도판 원본 · JayKayWags · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dew_on_window.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

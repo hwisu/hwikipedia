@@ -12,6 +12,8 @@ updated: "2026-12-20"
 
 미국 대통령이 어떤 법안에 반대했다고 하자. 그 한마디로 법안이 사라지는지 알아보려면 대통령을 다룬 조문에만 머물 수 없다. 법안이 대통령에게 가는 길과 돌아오는 길이 입법부를 다룬 제1조에 들어 있기 때문이다.
 
+![양피지에 큰 글씨로 쓴 미국 헌법 전문 첫 세 단어 We the People](/images/wiki/us-constitution.jpg "전문 첫머리에 유독 크게 쓴 ‘We the People’. 헌법을 세우는 주체를 앞세우고, 이어지는 조문에서 각 기관의 권한을 나눈다. · 미국 헌법 제정회의 문서 · 퍼블릭 도메인")
+
 ## 대통령이 서명을 거부하면
 
 제1조 제7절에 따르면 대통령은 법안에 이의를 적어 발의한 쪽 의회로 돌려보낼 수 있다. 의회는 이의를 기록하고 다시 표결한다. 양원이 각각 3분의 2의 찬성으로 다시 통과시키면 대통령의 반대에도 법률이 된다. [[거부권]]을 둘러싼 절차다.
@@ -34,3 +36,4 @@ updated: "2026-12-20"
 - [미국 국립문서기록관리청, 수정헌법 11~27조](https://www.archives.gov/founding-docs/amendments-11-27)
 - [미국 국립문서기록관리청, 1789년의 열두 개 수정안 원문과 비준 순서](https://www.archives.gov/founding-docs/bill-of-rights-transcript)
 - [미국 국립문서기록관리청, 그레고리 왓슨의 비준 운동과 수정헌법 제27조](https://www.archives.gov/publications/prologue/2017/spring/historian-27-amendment)
+- [도판 원본 · 미국 헌법 제정회의 문서 · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Constitution_We_the_People.jpg) · 퍼블릭 도메인

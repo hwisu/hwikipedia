@@ -5,12 +5,14 @@ aliases: ["Jikji", "백운화상초록불조직지심체요절", "직지심체�
 category: "문화·출판"
 tags: ["금속활자", "고려", "인쇄사"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
 
 ‘직지’라는 짧은 이름으로 부르는 이 책에는 선불교의 가르침을 전하는 여러 글이 모여 있다. 책의 내용에 붙인 이름과 특정 시기에 찍어 낸 한 벌의 책을 가리키는 말이 흔히 겹쳐 쓰인다.
+
+![거뭇한 동그라미가 위쪽 여백에 있고 한자가 세로줄로 인쇄된 직지 하권의 두 면](/images/wiki/jikji.jpg "위쪽 여백의 동그라미를 손가락으로 가려 보자. 줄을 맞춰 찍은 본문과 책 한 권에 남은 흔적을 따로 볼 수 있다. · 프랑스국립도서관 갈리카 · 퍼블릭 도메인")
 
 ## 무엇이 가장 오래됐다는 뜻일까?
 
@@ -25,3 +27,4 @@ updated: "2026-12-19"
 
 - [유네스코 세계기록유산, 직지 하권](https://www.unesco.org/en/memory-world/baegun-hwasang-chorok-buljo-jikji-simche-yojeol-volii-second-volume-anthology-great-buddhist-priests?auto_play_bgm=0&disable_auto_expose=1&enable_webview_select_search=1&font_scale=1.0&hub=915&need_out_animation=right&show_loading=1&show_more_button=1&title=)
 - [프랑스국립도서관, 인쇄사의 보물 직지](https://www.bnf.fr/en/jikji-treasure-world-printing)
+- [도판 원본 · 프랑스국립도서관 갈리카 · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jikji_pages.jpg) · 퍼블릭 도메인

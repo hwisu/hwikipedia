@@ -1,0 +1,154 @@
+.wiki-motion {
+  margin: 1.9rem 0;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font-size: 0.96rem;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+.wiki-motion figcaption,
+.motion-caption,
+.wiki-motion details {
+  padding: 1.05rem clamp(14px, 4%, 26px);
+}
+.wiki-motion figcaption {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  text-align: left;
+}
+.wiki-motion figcaption span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 750;
+}
+.wiki-motion figcaption strong {
+  display: block;
+  color: var(--text);
+  font-size: 1.2rem;
+  line-height: 1.4;
+  margin: 0.28rem 0 0.45rem;
+}
+.motion-frame {
+  background: #122c2b;
+}
+.motion-frame svg {
+  display: block;
+  width: 100%;
+  max-width: 630px;
+  margin: auto;
+  height: auto;
+  letter-spacing: normal;
+}
+.motion-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem clamp(12px, 4%, 26px) 0;
+}
+.wiki-motion [hidden] {
+  display: none !important;
+}
+.motion-controls button {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  background: var(--surface-subtle);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  padding: 0;
+  font: 600 1.55rem/1 var(--font-sans);
+  cursor: pointer;
+}
+.motion-controls [data-play] {
+  width: 90px;
+  background: #24683e;
+  color: white;
+  font-size: 0.95rem;
+  border-color: transparent;
+}
+.motion-controls button:hover:enabled {
+  filter: brightness(0.91);
+}
+.motion-controls button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.motion-controls input {
+  flex: auto;
+  min-width: 0;
+  height: 40px;
+  accent-color: var(--accent);
+  margin: 0;
+  cursor: pointer;
+}
+.wiki-motion :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.motion-caption {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  min-height: 5.3em;
+}
+.motion-caption b {
+  white-space: nowrap;
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+.wiki-motion details {
+  border-top: 1px solid var(--border-soft);
+  padding-block: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.wiki-motion summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 650;
+}
+.wiki-motion details ol {
+  margin: 0.7rem 0;
+  padding-left: 1.55rem;
+}
+.wiki-motion details li {
+  margin: 0.4rem 0;
+}
+@container (max-width:380px) {
+  .motion-controls {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding-top: 0;
+  }
+  .motion-controls input {
+    order: -1;
+    flex: 0 0 100%;
+  }
+  .motion-controls [data-play] {
+    margin-right: auto;
+  }
+  .motion-caption {
+    min-height: 7em;
+  }
+}
+@media print {
+  .wiki-motion {
+    break-inside: avoid;
+  }
+  .motion-controls,
+  .wiki-motion summary {
+    display: none;
+  }
+  .wiki-motion details > ol {
+    display: block;
+  }
+}

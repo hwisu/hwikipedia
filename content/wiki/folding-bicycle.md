@@ -16,6 +16,8 @@ updated: "2026-12-20"
 
 같은 지름의 바퀴 두 개도 옆으로 겹치면 짧아지고 서로 어긋나면 폭이 줄 수 있다. [[접이 경첩]]의 위치와 바깥으로 남는 페달이 최종 외곽 크기를 바꾼다.
 
+![바퀴 두 개와 프레임이 겹치도록 접은 브롬톤 자전거의 옆모습](/images/wiki/folding-bicycle.jpg "접힌 브롬톤을 옆에서 보면 바퀴 두 개가 거의 포개진다. 이 방향에서 보이지 않는 치수가 바로 폭이다. · Guy Chapman · 퍼블릭 도메인")
+
 [[자전거 구동계]]가 접히는 쪽을 보면 체인과 옷이 닿을지, 바퀴를 굴려 이동할 수 있을지도 짐작할 수 있다.
 
 ## 둘 다 108L인데 하나만 들어간다
@@ -31,3 +33,4 @@ updated: "2026-12-20"
 
 - [Brompton C Line · global.brompton.com](https://global.brompton.com/c-line)
 - [The Brompton folding bike maintenance guide · Brompton UK · brompton.com](https://www.brompton.com/stories/guides/folding-bike-maintenance-guide)
+- [도판 원본 · Guy Chapman · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brompton_bicycle_folded.jpg) · 퍼블릭 도메인

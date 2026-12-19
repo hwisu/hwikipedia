@@ -15,6 +15,8 @@ const DEFAULT_DESCRIPTION = '매일 알게 되는 걸 기록하는 노트';
  *   canonicalPath?: string,
  *   activeNav?: 'home' | 'docs' | 'graph' | '',
  *   currentSlug?: string,
+ *   hasMotion?: boolean,
+ *   hasLab?: boolean,
  *   allSlugs: string[],
  *   isDev?: boolean,
  *   bodyClass?: string,
@@ -73,6 +75,8 @@ export function renderLayout(opts) {
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="/assets/style.css" />
+  ${opts.hasMotion ? '<link rel="stylesheet" href="/assets/motion/style.css" /><script type="module" src="/assets/motion/player.js"></script>' : ''}
+  ${opts.hasLab ? '<link rel="stylesheet" href="/assets/labs/style.css" /><script type="module" src="/assets/labs/start.js"></script>' : ''}
 </head>
 <body${bodyClass}>
   <a href="#main-content" class="skip-link">본문으로 바로가기</a>

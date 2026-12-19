@@ -2436,3 +2436,21 @@ button.conn-chip-missing:hover {
   .graph-bridges:not([hidden]) + .graph-stage-full { height: max(420px, calc(100svh - 265px)); }
   .graph-bridges:not([hidden]) + .graph-stage-full .graph-help-hint { max-width: 98%; white-space: normal; width: max-content; }
 }
+
+/* Preserve the full frame of portrait photos and scans. */
+.prose figure img[src$=".jpg"] {
+  object-fit:contain;
+  aspect-ratio:auto;
+  max-height:min(68svh,580px);
+  width:auto;
+  margin-inline:auto;
+}
+.archive-features { padding-bottom:.8rem; border-bottom:1px solid var(--border-soft); }
+.archive-features .filter-tab { border-radius:9px; }
+.archive-features .clear-filter-btn { margin-inline-start:auto; }
+.archive-features .clear-filter-btn[hidden] { display:none; }
+.archive-tag-list summary { cursor:pointer; color:var(--text-muted); font-size:.9rem; }
+.archive-tag-list summary span { margin-left:.45rem; font-weight:650; color:var(--accent); }
+.archive-tag-list input { margin:.65rem 0; width:min(100%,22rem); }
+.archive-tag-list .archive-tags-row { max-height:14rem; overflow-y:auto; padding:.2rem; }
+.archive-item-tags .feature-label { color:var(--accent); background:var(--surface-selected); font-weight:650; }

@@ -5,12 +5,14 @@ aliases: ["Lens Distortion", "광학 왜곡"]
 category: "문화·출판"
 tags: ["카메라", "광학", "왜곡 보정"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
 
 모눈종이를 정면에서 찍어 보자. 가운데 칸은 반듯한데 가장자리의 선이 활처럼 휘어 있다. 종이가 평평하다면 사진의 네 모서리만 반듯하게 당겨서 해결하기 어려운 종류의 변형이다.
+
+![어안렌즈로 찍은 집에서 처마가 화면 위쪽으로 둥글게 휘어 보인다](/images/wiki/lens-distortion.jpg "처마선을 왼쪽부터 따라가 보자. 어안렌즈는 넓은 장면을 담기 위해 이런 휘어짐을 의도적으로 허용한다. · Themeparkphoto · 퍼블릭 도메인")
 
 ## 렌즈와 카메라의 기울기를 가르는 단서
 
@@ -24,3 +26,4 @@ updated: "2026-12-19"
 ## 참고 자료
 
 - [OpenCV, Camera Calibration](https://docs.opencv.org/3.4.20/d4/d94/tutorial_camera_calibration.html)
+- [도판 원본 · Themeparkphoto · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:FisheyeDistortion.jpg) · 퍼블릭 도메인

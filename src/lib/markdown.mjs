@@ -29,12 +29,13 @@ const CALLOUT_META = {
 // copied by the site builder can be embedded, including in inline Markdown.
 const IMAGE = /!\[([^\]\n]*)\]\(([^)\n]*?)(?:[ \t]+"([^"\n]*)")?\)/g;
 const FIGURE = new RegExp(`^${IMAGE.source}$`);
+const INTERACTIVE = /^:::(lab|motion)\b(.*)$/;
 const INLINE_IMAGE = new RegExp(`^${IMAGE.source}`);
 const LOCAL_IMAGE = /^\/images\/wiki\/[a-z0-9]+(?:-[a-z0-9]+)*\.(?:webp|png|jpe?g)$/;
 
 function renderImage([, alt, src, caption], ctx, standalone = false) {
   const valid = LOCAL_IMAGE.test(src);
-  ctx.onImage?.({ src, alt, valid });
+  ctx.onImage?.({ src, alt, caption, valid });
   if (!valid) return escapeHtml(alt);
 
   const img = `<img src="${escapeAttr(src)}" alt="${escapeAttr(alt)}" loading="lazy" decoding="async" />`;
@@ -170,7 +171,7 @@ function isBlockStart(lines, i) {
   if (/^(`{3,}|~{3,})/.test(trimmed)) return true;
   if (/^#{1,6}\s+/.test(trimmed)) return true;
   if (/^>\s?/.test(trimmed)) return true;
-  if (FIGURE.test(trimmed)) return true;
+  if (FIGURE.test(trimmed) || INTERACTIVE.test(trimmed)) return true;
   if (isHr(trimmed)) return true;
   if (/^\s*([-*+])\s+/.test(line)) return true;
   if (/^\s*\d+\.\s+/.test(line)) return true;
@@ -404,7 +405,7 @@ function parseListBlock(lines, startIndex, ctx) {
 /**
  * Render Markdown text into HTML, hierarchical TOC, and plain text.
  * @param {string} rawMarkdown
- * @param {{ resolveWikiLink?: Function, onImage?: Function }} options
+ * @param {{ resolveWikiLink?: Function, onImage?: Function, resolveLab?: Function, resolveMotion?: Function }} options
  * @returns {{ html: string, toc: Array<{ id: string, number: string, text: string, depth: number }>, plainText: string }}
  */
 export function renderMarkdown(rawMarkdown, options = {}) {
@@ -594,6 +595,20 @@ export function renderMarkdown(rawMarkdown, options = {}) {
         const listResult = parseListBlock(blockLines, i, sharedCtx);
         htmlParts.push(listResult.html);
         i = listResult.nextIndex;
+        continue;
+      }
+
+      const interactive = trimmed.match(INTERACTIVE);
+      if (interactive) {
+        const resolve = interactive[1] === 'lab' ? options.resolveLab : options.resolveMotion;
+        const block = resolve?.(interactive[2].trim());
+        if (block) {
+          htmlParts.push(block.html);
+          plainChunks.push(block.title);
+        } else {
+          htmlParts.push(`<p>${escapeHtml(trimmed)}</p>`);
+        }
+        i += 1;
         continue;
       }
 

@@ -12,6 +12,8 @@ updated: "2026-12-20"
 
 체인으로 구동하는 자전거에서 페달을 한 바퀴 돌릴 때 뒷바퀴가 얼마나 도는지는 앞뒤 톱니의 조합에 달려 있다. 언덕에 들어서면 기어를 바꾸는 이유다.
 
+![크기가 다른 여러 장의 뒤 톱니바퀴 가운데 한 장에만 걸린 체인의 근접 사진](/images/wiki/bicycle-drivetrain.jpg "체인의 둥근 롤러가 톱니 사이에 들어간다. 옆에 놓인 다른 크기의 톱니바퀴로 체인이 옮겨 가면 기어비가 바뀐다. · NonNerd · CC0")
+
 ## 체인에서 나는 소리를 비교하려면
 
 앞 톱니가 40개, 뒤가 20개이면 일반적인 체인 구동에서 페달 한 바퀴에 뒤 톱니가 두 바퀴 돈다. 같은 조합이어도 체인이 비스듬하면 마찰음이 커질 수 있다.
@@ -38,3 +40,4 @@ updated: "2026-12-20"
 
 - [How to operate · si.shimano.com](https://si.shimano.com/en/pdfs/dm/RARD010/DM-RARD010-04-ENG.pdf#page=17)
 - [Gain Ratios--A New Way to Designate Bicycle Gears · sheldonbrown.com](https://sheldonbrown.com/gain.html)
+- [도판 원본 · NonNerd · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Close_up_seven_speed_gear.jpg) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)

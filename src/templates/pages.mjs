@@ -121,6 +121,8 @@ export function renderHomePage(wiki) {
                 <span>임의 문서 열기</span>
               </button>
               <a href="/graph/" class="secondary-btn">연결 그래프</a>
+              <a href="/docs/?feature=motion" class="ghost-btn">모션 그래픽</a>
+              <a href="/docs/?feature=lab" class="ghost-btn">실험·계산</a>
               <a href="/docs/" class="ghost-btn">전체 문서</a>
             </div>
           </div>
@@ -486,6 +488,11 @@ export function renderGraphPage(wiki) {
  * All Documents Archive & Tags (/docs/)
  */
 export function renderDocsArchivePage(wiki) {
+  const kinds = { motion: '모션 그래픽', lab: '실험·계산', photo: '사진·도판', illustration: '삽화' };
+  const extras = Object.entries(kinds).map(([key, name]) => {
+    const count = wiki.docs.filter(doc => doc.features.includes(key)).length;
+    return count ? `<button type="button" class="filter-tab" data-feature="${key}" data-label="${name}" aria-pressed="false">${name} (${count})</button>` : '';
+  }).join('');
   const categoryTabs = [
     `<button type="button" class="filter-tab is-active" data-archive-category="">전체 (${wiki.docs.length})</button>`,
     ...wiki.categories.map(
@@ -504,6 +511,7 @@ export function renderDocsArchivePage(wiki) {
   const rowsHtml = wiki.docs
     .map(
       (doc) => `<article class="archive-item"
+        data-features="${doc.features.join(' ')}"
         data-category="${escapeAttr(doc.category)}"
         data-tags="${escapeAttr(doc.tags.join('|'))}"
         data-title="${escapeAttr(doc.title)}"
@@ -519,6 +527,7 @@ export function renderDocsArchivePage(wiki) {
           <h2 class="archive-item-title"><a href="/w/${encodeURIComponent(doc.slug)}/">${escapeHtml(doc.title)}</a></h2>
           <p class="archive-item-summary">${escapeHtml(doc.summary)}</p>
           <div class="archive-item-tags">
+            ${doc.features.map(key => `<span class="card-tag feature-label">${kinds[key]}</span>`).join('')}
             ${doc.tags.map((t) => `<span class="card-tag">${escapeHtml(t)}</span>`).join('')}
           </div>
         </div>
@@ -554,6 +563,10 @@ export function renderDocsArchivePage(wiki) {
     </header>
 
     <div class="archive-controls">
+      <div class="filter-tabs archive-features" role="group" aria-label="본문 자료">
+        ${extras}
+        <button type="button" class="clear-filter-btn" data-archive-clear hidden>필터 초기화</button>
+      </div>
       <div class="filter-tabs" role="tablist" aria-label="분류 필터">
         ${categoryTabs}
       </div>
@@ -567,13 +580,14 @@ export function renderDocsArchivePage(wiki) {
         </div>
       </div>
 
-      <div class="archive-tags-row" aria-label="태그 필터">
-        ${tagPills}
-        <button type="button" class="clear-filter-btn" data-archive-clear hidden>필터 초기화</button>
-      </div>
+      <details class="archive-tag-list">
+        <summary>태그로 좁히기 <span data-chosen-tag></span></summary>
+        <input type="search" class="archive-filter-input" data-tag-search placeholder="태그 검색…" aria-label="태그 검색" />
+        <div class="archive-tags-row" aria-label="태그 필터">${tagPills}</div>
+      </details>
     </div>
 
-    <div class="archive-status" data-archive-status>총 ${wiki.docs.length}편</div>
+    <div class="archive-status" data-archive-status role="status">총 ${wiki.docs.length}편</div>
 
     <div class="archive-list" data-archive-list>
       ${rowsHtml}

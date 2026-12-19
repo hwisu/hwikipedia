@@ -12,6 +12,8 @@ updated: "2026-12-20"
 
 잎과 견과류 등을 으깨 기름과 섞어 만드는 소스다. 대표적인 제노바식 페스토의 푸른빛은 바질에서 온다.
 
+![바질 다발을 세워 놓고 잎을 떼어 용기에 담는 과정](/images/wiki/pesto.jpg "잎을 떼어 놓은 줄기와 아직 손질하지 않은 바질이 나란히 있다. 두 가지 조리법을 비교할 때는 잎만 따로 달아 나누면 양을 맞추기 쉽다. · Lisa.segnana · CC BY-SA 4.0")
+
 ## 기름을 같은 양 넣어도 질감이 다르다
 
 절구로 잎을 찧고 견과류를 으깨면 기름 안에 크기가 제각각인 작은 조각들이 퍼진다. 같은 양의 기름을 써도 견과가 큼직하게 남은 소스와 곱게 간 소스는 숟가락에서 흘러내리는 모양이나 입안에서 느껴지는 거칠기가 다르다.
@@ -37,3 +39,4 @@ updated: "2026-12-20"
 - [Enzymatic Browning and Its Inhibition · talcottlab.tamu.edu](https://talcottlab.tamu.edu/wp-content/uploads/sites/108/2019/01/Browning-Enzyme-Inhibition.pdf#page=2)
 - [IUPAC - oxidation (O04362) · goldbook.iupac.org](https://goldbook.iupac.org/terms/view/O04362)
 - [세계 페스토 선수권대회, 2026년 제11회 대회 요강](https://www.pestochampionship.it/en/championship-2026/)
+- [도판 원본 · Lisa.segnana · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pesto_genovese_in_progress.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

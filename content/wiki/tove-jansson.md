@@ -12,6 +12,8 @@ updated: "2026-12-20"
 
 토베 얀손(Tove Jansson, 1914~2001)은 핀란드 헬싱키에서 태어난 스웨덴어권 작가이자 예술가다. 하얗고 둥근 몸의 무민으로 가장 잘 알려졌지만, 그림뿐 아니라 어린이 소설, 만화와 성인 문학도 남겼다.
 
+![벽화와 액자, 조각상이 놓인 작업실 한가운데 선 토베 얀손](/images/wiki/tove-jansson.jpg "1956년 작업실의 토베 얀손. 책장을 펼치기 전에 뒤쪽 벽을 먼저 보자. 작은 종이부터 벽 한 면까지, 얀손이 그림을 그린 공간의 크기가 제각각이다. · Reino Loppinen · 퍼블릭 도메인")
+
 ## 무민이 처음 등장한 벽
 
 핀란드 탐페레의 무민박물관이 전하는 첫 무민의 탄생 장소는 가족이 여름을 보내던 펠링키의 야외 화장실이다. 남동생들과 말다툼을 한 얀손이 화가 나서 그 벽에 무민을 그렸다.
@@ -45,3 +47,4 @@ updated: "2026-12-20"
 - [This is Finland — Tove Jansson and the Moomin Story](https://finland.fi/arts-culture/tove-jansson-and-the-moomin-story/)
 - [Moomin, The Summer Book](https://shop.moomin.com/products/the-summer-book)
 - [핀란드 외교부 ThisisFINLAND, 그림으로 만나는 토베 얀손과 1947년 벽화](https://finland.fi/arts-culture/celebrating-moomin-maker-tove-jansson/)
+- [도판 원본 · Reino Loppinen · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tove-Jansson-1956.jpg) · 퍼블릭 도메인

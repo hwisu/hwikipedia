@@ -5,12 +5,14 @@ aliases: ["Color Target", "컬러 타깃"]
 category: "문화·출판"
 tags: ["색 관리", "촬영", "기준색"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
 
 한밤에 찍은 종이가 누렇게 보인다. 종이가 처음부터 누랬는지 조명이 노랬는지 사진 한 장으로 판단하기 어렵다. 같은 빛 아래서 기준색을 함께 찍어 두면 비교할 대상이 생긴다.
+
+![여러 색 견본과 흰색부터 검은색까지 여섯 무채색 칸에 기준색과 측정색을 겹친 비교표](/images/wiki/color-target.jpg "아래 줄의 회색부터 보고 위쪽의 유채색을 살펴보자. 칸마다 기준색과 측정색의 차이가 다르다. 화면에 보이는 이 그림 자체를 촬영용 기준표로 쓰면 안 된다. · LED-Profi · CC BY-SA 4.0")
 
 ## 회색 한 칸으로 어디까지 알 수 있을까?
 
@@ -24,3 +26,4 @@ updated: "2026-12-19"
 ## 참고 자료
 
 - [FADGI, 문화유산 디지털화 기술 지침 3판](https://www.digitizationguidelines.gov/guidelines/digitize-technical.html)
+- [도판 원본 · LED-Profi · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ColorChecker.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
