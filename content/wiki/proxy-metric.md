@@ -5,7 +5,7 @@ aliases: ["Proxy Metric", "대리지표"]
 category: "학습·인지"
 tags: ["측정", "목표", "평가"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
