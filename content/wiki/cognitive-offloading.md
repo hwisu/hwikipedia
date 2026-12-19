@@ -5,7 +5,7 @@ aliases: ["Cognitive Offloading", "인지적 오프로딩"]
 category: "학습·인지"
 tags: ["인지과학", "기억", "도구"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
@@ -24,6 +24,12 @@ updated: "2026-12-19"
 
 [[코드 자동완성]]을 받아들일 때 직접 떠올리지 않아도 되는 문법과 여전히 검토해야 할 동작을 나눠 보면 맡긴 일의 범위가 보인다.
 
+## 내용은 잊었는데 어느 폴더인지는 안다
+
+‘그 수치가 몇이었더라? 지난주 회의 자료 두 번째 표에 있었는데.’ 정작 숫자는 생각나지 않는데 찾을 곳은 선명할 때가 있다.
+
+2011년 스패로 연구진이 보고한 실험에서도 나중에 정보를 다시 볼 수 있으리라고 기대한 참가자들은 정보 자체를 덜 기억한 반면, 어디서 찾을 수 있는지는 더 잘 기억했다. 휴대전화를 쓰면 기억력이 전반적으로 나빠진다고 결론 내리기 전에 무엇을 기억하라고 물었는지 살필 만하다.
+
 ## 기록을 남기는 비용과 찾는 비용
 
 회의 내용을 전부 녹음하면 발언을 기억하는 부담은 줄지만 다음에 결정 하나를 찾으려고 두 시간을 다시 들을 수 있다. 결정이 나온 시각과 안건을 적어 두면 나중에 찾을 때 필요한 일이 달라진다.
@@ -37,3 +43,4 @@ updated: "2026-12-19"
 
 - [Risko와 Gilbert, Cognitive Offloading](https://pubmed.ncbi.nlm.nih.gov/27542527/)
 - [Test-enhanced learning: taking memory tests improves long-term retention. · pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/16507066/)
+- [Sparrow 외, Google Effects on Memory (2011)](https://pubmed.ncbi.nlm.nih.gov/21764755/)

@@ -5,7 +5,7 @@ aliases: ["Git Merge and Rebase", "Git Merge", "Git Rebase"]
 category: "소프트웨어·컴퓨터과학"
 tags: ["merge", "rebase", "원격 추적 브랜치"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
@@ -24,6 +24,12 @@ updated: "2026-12-19"
 
 반대로 중간 변경의 이유를 한 단계씩 볼 수 있다는 장점도 있다. 어떤 과정을 고르든 최종 파일의 차이와 새로 생긴 이력, 동료가 이미 의존하는 커밋이 있는지를 함께 살핀다.
 
+## Git이 지난번에 푼 충돌을 기억한다
+
+몇 주째 따로 개발 중인 브랜치를 시험 삼아 합쳤다가, 정식 병합 때 똑같은 충돌을 다시 푼 적이 있을까? Git에는 이 일을 줄여 주는 `rerere`가 있다. ‘기록해 둔 해결 방법을 다시 쓴다’는 영어 표현인 *reuse recorded resolution*을 줄인 이름이다.
+
+이 기능을 켜 두면 Git은 충돌이 난 부분과 사람이 고친 결과를 기억해 뒀다가 같은 충돌을 다시 만났을 때 예전 해결 방법을 적용해 본다. 그동안 주변 코드의 뜻이 달라졌을 수도 있으니 결과가 지금도 맞는지는 검토해야 한다.
+
 > [!tip]
 > 동료가 이미 옛 이력에 작업을 쌓았다면 [[Git 참조]]가 어디를 가리키는지 함께 확인한다.
 
@@ -31,3 +37,4 @@ updated: "2026-12-19"
 
 - [Git - Rebasing · git-scm.com](https://git-scm.com/book/en/v2/Git-Branching-Rebasing)
 - [Git, Git Objects](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects)
+- [Git 공식 문서, git-rerere](https://git-scm.com/docs/git-rerere)

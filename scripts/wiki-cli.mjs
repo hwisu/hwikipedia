@@ -14,7 +14,7 @@ const CONTENT_DIR = path.resolve(__dirname, '..', 'content', 'wiki');
 
 const cmd = process.argv[2] || 'list';
 const rawEntries = loadRawWikiFiles(CONTENT_DIR);
-const wiki = compileWiki(rawEntries);
+const wiki = compileWiki(rawEntries, { publicDir: path.resolve(__dirname, '..', 'public') });
 
 if (cmd === 'list') {
   console.log(`\n📚 hwikipedia 문서 목록 (총 ${wiki.stats.docCount}편 · 양방향 연결 ${wiki.stats.edgeCount}개)\n`);

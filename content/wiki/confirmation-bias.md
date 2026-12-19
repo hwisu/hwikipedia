@@ -5,12 +5,20 @@ aliases: ["Confirmation Bias", "확인 편향"]
 category: "학습·인지"
 tags: ["가설 검토", "추론", "증거"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
 
 “이 카페는 주말에만 붐빈다”는 생각을 확인하려고 토요일마다 찾아간다. 갈 때마다 줄이 길다. 그런데 이 기록은 평일에도 줄이 길다는 다른 설명과도 완전히 들어맞는다.
+
+## 2, 4, 6 다음에 무엇을 물어볼까?
+
+1960년 피터 웨이슨은 참가자들에게 ‘2, 4, 6’이 어떤 규칙에 맞는 세 수라고 알려 줬다. 참가자는 다른 세 수를 제시해 규칙에 맞는지 물어볼 수 있었다. 규칙을 알아냈다고 생각하면 답을 말하면 됐다.
+
+가령 ‘2씩 커지는 세 수’라는 생각이 들었다고 하자. ‘8, 10, 12’도 맞고 ‘20, 22, 24’도 맞다. 여기서 딱 한 번 더 물을 수 있다면 어떤 수를 고를까?
+
+‘1, 3, 10’도 맞는다. 실제 규칙은 **뒤로 갈수록 커지는 세 수**였다. 2씩 늘려 가며 아무리 많이 확인해도 두 규칙을 가를 수 없다. 참가자 29명 중 틀린 규칙을 한 번도 답으로 내놓지 않고 정답에 도달한 사람은 6명이었다.
 
 ## 반대 사례가 보일 기회를 만들기
 
@@ -23,4 +31,5 @@ updated: "2026-12-19"
 
 ## 참고 자료
 
-- [confirmation bias – APA Dictionary of Psychology · dictionary.apa.org](https://dictionary.apa.org/confirmation-bias?campaignid=70161000001Msst&vid=1000013)
+- [confirmation bias – APA Dictionary of Psychology · dictionary.apa.org](https://dictionary.apa.org/confirmation-bias)
+- [피터 웨이슨, 가설을 배제하는 과제에 관한 원논문(1960)](https://bear.warrington.ufl.edu/brenner/mar7588/Papers/wason-qjep1960.pdf)

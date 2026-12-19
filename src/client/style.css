@@ -1015,6 +1015,32 @@ button {
   word-break: keep-all;
 }
 
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+.prose figure {
+  margin: 1.65rem 0;
+}
+
+.prose figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: auto 16 / 9;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+}
+
+.prose figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
 .prose .wiki-heading {
   scroll-margin-top: 88px;
   letter-spacing: -0.035em;

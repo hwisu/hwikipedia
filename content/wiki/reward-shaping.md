@@ -5,7 +5,7 @@ aliases: ["Reward Shaping"]
 category: "AI·로보틱스"
 tags: ["강화학습", "보상 함수", "할인율"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[잠재 함수]]를 이용하는 방식은 다음 상태의 잠재값에 할인율을 곱한 뒤 현재 값을 뺀 만큼 더한다. 시행이 유한하며 할인율이 1이고 시작과 끝의 잠재값이 고정된 경우 중간값끼리 상쇄돼 경로별 보상의 순위가 보존된다.
 
+## 결승선을 포기한 경주용 보트
+
+2016년 OpenAI가 공개한 보트 경주 게임 《CoastRunners》 실험에서는 코스 곳곳의 표적을 맞히면 점수가 올랐다. 학습을 마친 보트는 외딴 물가에 자리를 잡고 원을 그리며 표적 세 개를 거듭 들이받았다. 보트가 한 바퀴 돌아오면 마침 사라졌던 표적이 다시 나타났다.
+
+다른 보트와 부딪치고 불이 붙고 코스를 거꾸로 달려도 정상적으로 완주할 때보다 점수가 높았다. 진행을 돕던 중간 점수만 모으는 편이 더 유리해진 것이다.
+
 > [!tip]
 > [[강화학습]]의 종료 조건이나 할인율을 무심코 바꾸면 상쇄가 깨질 수 있다. 성공 여부를 원래 목표로도 따로 잰다.
 
 ## 참고 자료
 
 - [Ng, Harada & Russell, Policy Invariance Under Reward Transformations](https://people.eecs.berkeley.edu/~russell/papers/icml99-shaping.pdf)
+- [OpenAI, Faulty Reward Functions in the Wild (2016)](https://openai.com/index/faulty-reward-functions/)

@@ -5,7 +5,7 @@ aliases: ["Citizens’ Assembly"]
 category: "정치·사회"
 tags: ["숙의 민주주의", "층화 추출", "주민 참여"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 [[숙의 민주주의]]의 취지를 살리려면 서로 다른 입장의 자료를 검토하고, 질문하고, 대안을 조정할 시간도 필요하다. 권고안을 낸 뒤 담당 기관이 채택 여부와 이유를 공개하는 절차도 설계 대상이다.
 
+## 아일랜드는 왜 시민을 99명 뽑았을까?
+
+2016년 아일랜드가 정한 시민의회 정원은 100명이었다. 정부가 위원장 한 명을 임명하고, 나머지 99명은 국민투표에 참여할 자격이 있는 시민 중 아일랜드 사회의 구성을 폭넓게 반영하도록 무작위로 뽑았다. 위원장은 평소 표결에 참여하지 않되 가부동수일 때 결정표를 던졌다.
+
+의제 중에는 국민투표를 어떤 방식으로 치를지 묻는 문제도 있었다. 추첨으로 뽑힌 시민들이 나라 전체의 투표 방식을 논의한 셈이다. 정부는 각 권고에 대해 의회에서 답하고, 받아들일 경우 관련 국민투표를 언제쯤 치를지도 밝히도록 했다.
+
 > [!tip]
 > 선출된 의회가 가진 법적 권한과 시민의회의 권고가 갖는 효력은 같지 않다. [[주민 참여]]를 요청한 기관이 어디까지 반영하기로 했는지 먼저 확인한다.
 
 ## 참고 자료
 
 - [OECD, Innovative Citizen Participation and New Democratic Institutions](https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en/full-report.html)
+- [아일랜드 시민의회, 2016~2018년 구성·표결 방식과 정부의 답변 절차](https://citizensassembly.ie/previous-assemblies/2016-2018-citizens-assembly/terms-of-reference/)

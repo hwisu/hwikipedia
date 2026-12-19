@@ -48,6 +48,56 @@ test('renderMarkdown preserves [[wikilinks]] inside inline code and fenced code 
   assert.match(html, /<a href="\/w\/test\/">제텔카스텐<\/a>/);
 });
 
+test('standalone illustrations escape text and contribute alt and caption to search, without an image link', () => {
+  const md = [
+    '앞 문장.',
+    '![파랑 & "주황" 우산](/images/wiki/accent-color.webp "강조색 (한 개) <눈에 띄는 이유>")',
+    '뒤 문장.',
+    '![한 장면](/images/wiki/scene-2.jpg)',
+  ].join('\n');
+  const { html, plainText } = renderMarkdown(md);
+  assert.match(html, /<p>앞 문장\.<\/p>\s*<figure><img src="\/images\/wiki\/accent-color\.webp"/);
+  assert.match(html, /alt="파랑 &amp; &quot;주황&quot; 우산" loading="lazy"/);
+  assert.match(html, /<figcaption>강조색 \(한 개\) &lt;눈에 띄는 이유&gt;<\/figcaption><\/figure>/);
+  assert.match(html, /<p>뒤 문장\.<\/p>\s*<figure><img [^>]+><\/figure>/);
+  assert.doesNotMatch(html, /<a /);
+  assert.equal(plainText, '앞 문장. 파랑 & "주황" 우산 강조색 (한 개) <눈에 띄는 이유> 뒤 문장. 한 장면');
+});
+
+test('only embeds local raster illustrations, including inline, and skips code examples', () => {
+  for (const src of ['https://example.com/a.png', '/images/wiki/../a.png', '/images/wiki/a.svg', '//site/logo.jpg']) {
+    const image = `![설명](${src})`;
+    const { html } = renderMarkdown(`${image}\n\n문장 안 ${image}`);
+    assert.doesNotMatch(html, /<img|<a /);
+  }
+  const calls = [];
+  const image = '![설명](/images/wiki/example.png)';
+  const { html } = renderMarkdown(['문장 안 ' + image, '```markdown', image, '```'].join('\n'), {
+    onImage: ({ src }) => calls.push(src),
+  });
+  assert.deepEqual(calls, ['/images/wiki/example.png']);
+  assert.match(html, /<p>문장 안 <img /);
+  assert.ok(html.includes(image));
+});
+
+test('compileWiki reports missing files, unsupported paths and empty alt text by article', () => {
+  const raw = `---
+title: "그림"
+summary: "그림 예시다."
+category: "문화·출판"
+created: "2026-12-20"
+---
+![설명](/images/wiki/not-found.webp)
+![](https://example.com/img.png)
+`;
+  const { diagnostics } = compileWiki([{ slug: 'figure', raw }], { publicDir: 'tests' });
+  assert.deepEqual(diagnostics.errors, [
+    'figure.md: 그림 파일을 찾을 수 없습니다. public/images/wiki/not-found.webp',
+    'figure.md: 그림 대체 텍스트가 비어 있습니다.',
+    'figure.md: 지원하지 않는 그림 경로입니다. https://example.com/img.png',
+  ]);
+});
+
 test('renderMarkdown numbers headings hierarchically and renders editorial callouts & tables with wikilink pipes', () => {
   const md = [
     '## 개요',

@@ -5,7 +5,7 @@ aliases: ["Liquidity Risk"]
 category: "경제·금융"
 tags: ["스톡옵션", "매수·매도 호가 차이", "슬리피지"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
@@ -18,9 +18,16 @@ updated: "2026-12-19"
 
 비상장주식은 주문을 모아 보여 주는 시장 자체가 없거나 양도에 제한이 있을 수 있다. [[스톡옵션]]을 행사해 주식을 받더라도 곧바로 매각할 수 있다고 가정하기 어려운 이유다.
 
+## 통장에 돈이 있어도 인출할 수 없던 일주일
+
+1933년 3월 6일 새벽 1시, 미국 대통령 프랭클린 루스벨트는 전국의 은행 거래를 중단시켰다. 은행 위기가 번지는 것을 막기 위해서였다. 일주일 동안 사람들은 돈을 인출하거나 송금할 수 없었고 새로 입금할 수도 없었다.
+
+13일부터 허가받은 은행들이 다시 문을 열었다. 미국 연방준비제도 기록에 따르면 15일에는 사람들이 찾아간 돈보다 맡긴 돈이 훨씬 많았다. 주식을 급히 팔 때 겪는 가격 손실과는 원인이 다르지만, 당장 쓸 수 있는 돈이 얼마인지는 통장 잔액만으로 알 수 없다는 점이 선명하게 드러난 사건이다.
+
 > [!memory]
 > 평가액과 당장 쓸 수 있는 돈을 나눠 적는다. 거래가 드물다면 [[매수·매도 호가 차이]]와 주문 수량별 [[슬리피지]]도 살펴볼 만하다.
 
 ## 참고 자료
 
 - [미국 SEC, 사모 증권의 유동성 위험](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/private-placements-under-regulation-d-updated-investor-bulletin)
+- [미국 연방준비제도, 1933년 은행 휴업의 경과와 영업 재개](https://www.federalreservehistory.org/essays/bank-holiday-of-1933)

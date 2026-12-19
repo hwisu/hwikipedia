@@ -5,7 +5,7 @@ aliases: ["Type Systems"]
 category: "소프트웨어·컴퓨터과학"
 tags: ["정적 타입", "동적 타입", "타입 추론"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
@@ -17,6 +17,14 @@ updated: "2026-12-19"
 주문 번호와 수량을 모두 숫자로 두면 둘을 더해도 걸러지지 않는다. [[정적 타입 검사]]에 맡길 차이라면 서로 다른 타입으로 표현해야 한다.
 
 [[대수적 자료형]]은 주문이 성공한 경우와 실패한 경우처럼 한꺼번에 나타날 수 없는 상태를 구별하는 표현을 제공한다.
+
+## 단위를 잃어버린 화성 탐사선
+
+1999년 9월, 화성 궤도에 진입하던 NASA의 화성 기후 궤도선(Mars Climate Orbiter)과 교신이 끊겼다. 조사위원회는 지상 소프트웨어가 주고받은 숫자에서 원인을 찾았다. 추진기가 탐사선을 얼마나 밀었는지 나타내는 충격량을 한쪽은 파운드힘·초로 기록했고 다른 쪽은 뉴턴·초로 읽었다. 두 단위는 약 4.45배나 차이가 난다.
+
+이 상황에서 입력 타입이 그저 ‘숫자’라면 어느 쪽에서 보낸 값이든 검사를 통과한다. 두 단위를 서로 다른 타입으로 두면 변환이 필요한 자리를 찾을 수 있다.
+
+여기에도 한계가 있다. 파일을 읽는 순간부터 파운드힘·초로 잰 값에 뉴턴·초라는 이름을 붙였다면 어떻게 될까? 프로그램 안에서는 잘못 붙인 단위가 끝까지 일관되게 유지된다. [[기계학습 데이터 파이프라인]]에서도 센서 값을 처음 읽는 지점에 별도 검사를 두는 이유다.
 
 ## 같은 모양과 같은 이름
 
@@ -30,3 +38,5 @@ updated: "2026-12-19"
 ## 참고 자료
 
 - [TypeScript: Documentation - The Basics · typescriptlang.org](https://www.typescriptlang.org/docs/handbook/2/basic-types)
+- [NASA Science, Mars Climate Orbiter](https://science.nasa.gov/mission/mars-climate-orbiter/)
+- [NASA, 마스 클라이밋 오비터 사고조사위원회 보고서 · 5장](https://discovery.larc.nasa.gov/PDF_FILES/MCO_report_2.pdf#page=17)

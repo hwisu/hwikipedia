@@ -5,12 +5,20 @@ aliases: ["A/B Testing", "분할 실험", "AB 테스트"]
 category: "소프트웨어·컴퓨터과학"
 tags: ["실험설계", "통계", "제품개발"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
 
 서점의 검색 버튼을 바꿨더니 주말 매출이 늘었다. 마침 대형 신간이 나온 주말이었다면 버튼 덕인지 알기 어렵다. 같은 기간 방문자를 두 집단으로 나눠 한쪽에만 새 버튼을 보여 주면 사정이 나아진다.
+
+## 매출이 너무 올라서 울린 경보
+
+2012년 마이크로소프트 빙에서 검색 광고 제목을 표시하는 방식을 바꾸자는 제안이 나왔다. 우선순위에서 밀려 몇 달을 기다리던 아이디어였다. 한 엔지니어가 며칠이면 만들 수 있겠다 싶어 실제로 구현하고 실험을 시작했다.
+
+그러자 매출이 너무 높다는 경보가 울렸다. 평소라면 같은 매출을 두 번 집계한 건 아닌지 의심할 만한 신호였다. 마이크로소프트의 로니 코하비가 공개한 실험 결과를 보면 집계에 문제는 없었다. 새 방식을 보여 준 쪽의 매출은 12% 늘었고, 함께 지켜보던 주요 지표도 나빠지지 않았다.
+
+이 일화에서 눈여겨볼 건 경보가 울린 뒤의 순서다. 매출이 늘었다는 결과를 반기기 전에 먼저 매출을 제대로 셌는지 확인했다.
 
 ## 무엇을 한 번으로 셀까?
 
@@ -37,3 +45,4 @@ updated: "2026-12-19"
 
 - [Microsoft Research, Online Experimentation at Microsoft](https://www.microsoft.com/en-us/research/publication/online-experimentation-at-microsoft/)
 - [Johari 외, Always Valid Inference](https://arxiv.org/abs/1512.04922)
+- [Ronny Kohavi, 빙 광고 제목 실험과 매출 경보, 발표 자료 2쪽](https://exp-platform.com/Documents/2017-05-17EmetricsControlledExperimentsPitfallsKohaviNR.pdf#page=2)

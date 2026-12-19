@@ -5,7 +5,7 @@ aliases: ["Self-hosted Wiki", "Self-hosting"]
 category: "소프트웨어·컴퓨터과학"
 tags: ["마크다운", "정적 사이트", "백업"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
@@ -29,4 +29,4 @@ updated: "2026-12-19"
 
 ## 참고 자료
 
-- [What is GitHub Pages? - GitHub Docs · docs.github.com](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages?ref=insys)
+- [What is GitHub Pages? - GitHub Docs · docs.github.com](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)

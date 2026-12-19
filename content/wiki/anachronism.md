@@ -5,12 +5,18 @@ aliases: ["Anachronism", "시대착오적 표현"]
 category: "문화·출판"
 tags: ["고증", "역사", "서사"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
 
 조선 시대를 배경으로 한 영화에서 배우 손목에 전자시계가 보이면 금방 눈에 띈다. 그런데 그 시대 사람이 백 년 후에야 붙은 사건 이름으로 자기 시대를 부른다면 어떨까? 날짜가 맞지 않는다는 점에서는 둘이 비슷하다.
+
+## 고대 로마에서 세 시를 알리는 종이 울린다
+
+셰익스피어의 《줄리어스 시저》 2막 1장. 암살을 모의하는 사람들 사이로 시계 소리가 들린다. 브루터스가 몇 번 울리는지 세어 보라고 하자 카시우스가 세 시라고 답한다. 곧 자리를 파할 때라는 말이 나온다.
+
+시각에 맞춰 종을 치는 유럽의 기계식 시계는 고대 로마보다 한참 뒤에 등장했다. 그런데 무대에서는 종소리 세 번이면 모의가 새벽까지 이어졌다는 사실과 이제 흩어져야 한다는 긴박함이 한꺼번에 전해진다.
 
 ## 작품의 시간과 말하는 사람의 시간
 
@@ -24,3 +30,5 @@ updated: "2026-12-19"
 ## 참고 자료
 
 - [Cambridge Dictionary, Anachronism](https://dictionary.cambridge.org/us/dictionary/english/anachronism)
+- [폴저 셰익스피어 도서관, 《줄리어스 시저》 2막 1장](https://www.folger.edu/explore/shakespeares-works/julius-caesar/read/2/1/)
+- [치카코 D. 구마모토, 《줄리어스 시저》의 시계와 시대착오](https://omeka.li.suu.edu/ojs/index.php/woodeno/article/view/218)

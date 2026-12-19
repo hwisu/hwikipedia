@@ -5,12 +5,18 @@ aliases: ["Incident Command System", "ICS"]
 category: "일·조직"
 tags: ["재난 대응", "현장 지휘", "조정"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
 
 하천이 넘쳐 도로가 막혔다. 한쪽은 길을 비우려 하고 다른 쪽은 같은 길로 장비를 들여오려 한다. 각자가 자기 일을 잘 알아도 서로 다른 전제로 움직이면 충돌이 생긴다.
+
+## 산불 현장에 지원이 몰리자 생긴 문제
+
+1970년대 초 미국 캘리포니아 남부에서 대형 산불이 잇따랐다. 지역 소방대에 카운티와 주, 연방 기관까지 합류했다. 장비와 인력이 대거 모였지만 기관끼리 연락이 잘 닿지 않았고, 공통 지휘 체계가 없어 어디에 어떤 자원을 보낼지 조율하기도 어려웠다.
+
+이 문제를 풀려고 관계 기관들이 꾸린 협력 사업이 FIRESCOPE다. 여기서 초기 ICS가 나왔다. 주민 대피를 돕는 쪽과 소방차를 보내는 쪽이 같은 도로를 쓰려 한다면 서로 누구에게 상황을 알려야 하는지부터 맞춰 둬야 한다.
 
 ## 현장에서 누가 무엇을 맡나?
 
@@ -24,3 +30,4 @@ updated: "2026-12-19"
 ## 참고 자료
 
 - [FEMA, Incident Command System](https://training.fema.gov/programs/nims-ics-position-specific/icspositiontraining.aspx)
+- [Nicol P. Juratovac, The Incident Command System and the San Francisco Fire Department](https://apps.usfa.fema.gov/pdf/efop/efo26479.pdf#page=5)

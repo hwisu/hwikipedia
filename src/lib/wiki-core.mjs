@@ -60,8 +60,9 @@ function asStringArray(value) {
 /**
  * Compile raw markdown entries into a complete wiki knowledge graph and artifacts.
  * @param {Array<{ filename?: string, slug: string, raw: string }>} rawEntries
+ * @param {{publicDir?: string}} options
  */
-export function compileWiki(rawEntries) {
+export function compileWiki(rawEntries, { publicDir } = {}) {
   const errors = [];
   const warnings = [];
   const docs = [];
@@ -150,6 +151,14 @@ export function compileWiki(rawEntries) {
 
   for (const doc of docs) {
     const rendered = renderMarkdown(doc.rawBody, {
+      onImage: ({ src, alt, valid }) => {
+        if (!alt.trim()) errors.push(`${doc.filename}: 그림 대체 텍스트가 비어 있습니다.`);
+        if (!valid) {
+          errors.push(`${doc.filename}: 지원하지 않는 그림 경로입니다. ${src}`);
+        } else if (publicDir && !fs.lstatSync(path.join(publicDir, src), { throwIfNoEntry: false })?.isFile()) {
+          errors.push(`${doc.filename}: 그림 파일을 찾을 수 없습니다. public${src}`);
+        }
+      },
       resolveWikiLink: ({ rawTarget, section, displayText, contextExcerpt, insideHeading }) => {
         const normTarget = normalizeKey(rawTarget);
         const targetDoc = lookupMap.get(normTarget);

@@ -5,7 +5,7 @@ aliases: ["Fork", "프로젝트 포크"]
 category: "소프트웨어·컴퓨터과학"
 tags: ["오픈소스", "저장소", "기여"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
@@ -18,9 +18,16 @@ GitHub의 포크에 기능을 더한 뒤 원래 저장소로 [[풀 리퀘스트]
 
 별도 배포판을 계속 운영하기로 하면 사정이 달라진다. 원래 쪽에서 온 수정을 언제 들여올지, 독자 기능이 충돌하면 어떤 규칙을 따를지까지 새로운 [[오픈소스 거버넌스]]의 문제가 된다.
 
+## 다시 만난 두 프로젝트의 버전 번호
+
+2015년 9월 Node.js 재단은 따로 개발되던 Node.js와 io.js의 코드를 하나로 합쳐 배포했다. 통합판의 번호는 왜 하필 4.0.0이었을까?
+
+재단의 설명에 따르면 통합판에는 io.js 3.0.0의 주요 변경 사항이 들어갔다. Node.js의 이력만 따라가면 갑자기 등장하는 4라는 숫자가, 갈라져 나갔던 io.js의 이력과 나란히 놓으면 3 다음에 자연스럽게 이어진다.
+
 > [!tip]
 > 사본을 만들었다고 원래 프로젝트의 이름과 배포 권한까지 넘어오지는 않는다. 바뀐 파일을 나누기 전에 라이선스와 표시 조건을 살핀다.
 
 ## 참고 자료
 
 - [GitHub Docs, Fork a repo](https://docs.github.com/en/get-started/quickstart/fork-a-repo)
+- [Node.js Foundation, Node.js와 io.js의 통합판 발표](https://nodejs.org/en/blog/announcements/foundation-v4-announce)

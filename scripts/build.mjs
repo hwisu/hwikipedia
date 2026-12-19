@@ -56,7 +56,7 @@ export function buildSite(options = {}) {
   const silent = Boolean(options.silent);
 
   const rawEntries = loadRawWikiFiles(CONTENT_DIR);
-  const wiki = compileWiki(rawEntries);
+  const wiki = compileWiki(rawEntries, { publicDir: PUBLIC_DIR });
 
   if (wiki.diagnostics.errors.length > 0) {
     console.error('❌ 위키 빌드 실패 — 치명적 오류 발견:');

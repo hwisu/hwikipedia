@@ -5,7 +5,7 @@ aliases: ["Game Feel", "조작감", "게임 손맛"]
 category: "게임·디자인"
 tags: ["게임디자인", "입력", "상호작용"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
@@ -15,6 +15,15 @@ updated: "2026-12-19"
 ## 어디에서 망설였을까?
 
 가까이 갔을 때 집을 수 있는 위치가 살짝 드러나면 정확한 한 점을 누를 부담이 줄어든다. 반대로 멀리서도 자동으로 붙으면 어느 물건을 골랐는지 불분명해진다. [[입력 지연]]과 선택 범위를 따로 바꿔 보면 원인을 찾기 쉽다.
+
+## 발이 공중에 있는데 점프가 된다
+
+《셀레스트》 개발자 매디 토슨은 게임이 점프 버튼을 조금 늦게 누른 사람과 조금 일찍 누른 사람을 각각 어떻게 돕는지 공개했다.
+
+- 발판 끝을 막 벗어났다면 짧은 동안은 공중에서도 뛸 수 있다. 이 여유를 ‘코요테 타임’이라고 한다.
+- 착지하기 직전에 점프 버튼을 눌러 계속 누르고 있으면 바닥에 닿는 첫 순간에 바로 뛴다. ‘점프 버퍼링’이다.
+
+둘 다 플레이어에게는 “누른 대로 뛰었다”는 감각으로 돌아온다. 그런데 첫 번째는 방금 전까지 발판에 있었다는 사실을, 두 번째는 조금 전에 버튼을 눌렀다는 사실을 기억해야 한다.
 
 ## 한 동작만 남기는 실험
 
@@ -37,3 +46,4 @@ updated: "2026-12-19"
 
 - [Steve Swink, Game Feel](https://www.routledge.com/Game-Feel/Swink/p/book/9780123743282)
 - [NVIDIA Reflex SDK](https://developer.nvidia.com/performance-rendering-tools/reflex)
+- [Maddy Thorson, Celeste & Forgiveness](https://www.mattmakesgames.com/articles/celeste_and_forgiveness/index.html)

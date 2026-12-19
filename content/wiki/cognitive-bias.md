@@ -5,7 +5,7 @@ aliases: ["Cognitive Bias"]
 category: "학습·인지"
 tags: ["확증 편향", "선택 편향", "의사결정"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
@@ -29,4 +29,4 @@ updated: "2026-12-19"
 
 ## 참고 자료
 
-- [confirmation bias – APA Dictionary of Psychology · dictionary.apa.org](https://dictionary.apa.org/confirmation-bias?campaignid=70161000001Msst&vid=1000013)
+- [confirmation bias – APA Dictionary of Psychology · dictionary.apa.org](https://dictionary.apa.org/confirmation-bias)

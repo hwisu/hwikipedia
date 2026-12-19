@@ -5,7 +5,7 @@ aliases: ["Recommender System", "추천 알고리즘"]
 category: "AI·로보틱스"
 tags: ["머신러닝", "개인화", "추천"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
@@ -22,6 +22,12 @@ updated: "2026-12-19"
 
 학습 문제를 고를 때도 유형별로 가장 알맞은 문제를 하나씩 뽑아 이어 붙이면 아직 배우지 않은 풀이가 먼저 나올 수 있다. 이때는 [[커리큘럼 학습]]처럼 앞뒤 순서까지 따져야 한다.
 
+## 영화는 같은데 표지가 달라진다
+
+넷플릭스는 《굿 윌 헌팅》을 예로 들어 작품을 고른 다음에도 추천할 것이 하나 더 남는다고 설명했다. 로맨스를 자주 본 사람에게는 맷 데이먼과 미니 드라이버가 함께 있는 장면을, 코미디를 즐겨 본 사람에게는 로빈 윌리엄스가 나온 장면을 보여 줄 수 있다.
+
+둘 다 똑같은 영화를 같은 줄에서 만났더라도 클릭을 이끈 단서는 다르다. 영화를 골라 준 효과가 궁금하다면 어떤 표지를 보여 줬는지도 함께 기록할 이유다.
+
 ## 다섯 자리에 비슷한 결과만 찬다면?
 
 검색한 소설을 소개하는 글 다섯 편이 모두 같은 출판사의 보도자료를 옮겼다고 하자. 한 편씩 보면 적절해도 다섯 편을 읽어 새로 얻는 정보는 적다. 먼저 한 편을 고르고, 남은 후보는 이미 고른 글과 얼마나 겹치는지 반영해 순위를 다시 계산할 수 있다.
@@ -34,3 +40,4 @@ updated: "2026-12-19"
 ## 참고 자료
 
 - [Google Research, Deep Neural Networks for YouTube Recommendations](https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/)
+- [Netflix Technology Blog, Artwork Personalization at Netflix](https://netflixtechblog.com/artwork-personalization-c589f074ad76)

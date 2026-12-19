@@ -5,7 +5,7 @@ aliases: ["United States Constitution", "미합중국 헌법"]
 category: "정치·사회"
 tags: ["미국 정치", "권력 분립", "수정헌법"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
@@ -18,6 +18,12 @@ updated: "2026-12-19"
 
 헌법 자체를 바꾸는 절차는 제5조에 따로 있다. 예컨대 양원의 각 3분의 2가 수정안을 제안하는 경로를 거쳐도 주 4분의 3의 비준이 더 필요하다. 같은 숫자가 등장해도 누구의 어느 결정인지가 다르다.
 
+## 두 번째로 제안된 조항이 왜 제27조가 됐을까?
+
+1789년 미국 의회가 주들에 보낸 헌법 수정안은 열두 개였다. 1791년에는 세 번째부터 열두 번째까지 열 개가 먼저 비준됐다. 이 열 개가 오늘날 권리장전으로 불리는 수정헌법 제1조부터 제10조까지다.
+
+두 번째 안은 연방의원의 보수를 바꾸더라도 하원의원 선거를 한 번 거쳐야 효력이 생긴다는 내용이었다. 처음에는 여섯 주만 비준했다. 한참 뒤인 1982년 대학생 그레고리 왓슨이 비준 운동에 나섰고, 1992년에야 필요한 주의 수를 채웠다. 처음 제안할 때 두 번째였던 조항이 200여 년 뒤 **수정헌법 제27조**가 된 사연이다.
+
 > [!tip]
 > [[버락 오바마]]의 연설이나 《[[담대한 희망]]》에서 말하는 정치적 이상과 실제로 그 결정을 내릴 권한은 구별하자. 헌법 원문에 이어 해당 사항을 바꾼 수정조항도 함께 읽는다.
 
@@ -26,3 +32,5 @@ updated: "2026-12-19"
 - [미국 국립문서기록관리청, 헌법 원문](https://www.archives.gov/founding-docs/constitution-transcript)
 - [미국 국립문서기록관리청, 연방헌법 제5조](https://www.archives.gov/federal-register/constitution/article-v.html)
 - [미국 국립문서기록관리청, 수정헌법 11~27조](https://www.archives.gov/founding-docs/amendments-11-27)
+- [미국 국립문서기록관리청, 1789년의 열두 개 수정안 원문과 비준 순서](https://www.archives.gov/founding-docs/bill-of-rights-transcript)
+- [미국 국립문서기록관리청, 그레고리 왓슨의 비준 운동과 수정헌법 제27조](https://www.archives.gov/publications/prologue/2017/spring/historian-27-amendment)

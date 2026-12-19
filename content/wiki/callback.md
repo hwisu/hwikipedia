@@ -5,7 +5,7 @@ aliases: ["Callback", "콜백 함수"]
 category: "소프트웨어·컴퓨터과학"
 tags: ["함수 인자", "실행 시점", "비동기 처리"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
@@ -18,9 +18,23 @@ updated: "2026-12-19"
 
 버튼을 누를 때마다 작동하는 [[이벤트 리스너]]라면 같은 함수가 여러 번 불린다. 화면을 열 때마다 새 함수를 등록하면서 이전 등록을 지우지 않으면 한 번의 클릭에 같은 요청이 여러 번 나갈 수 있다.
 
+## 똑같은 ‘10’이 네 가지 값으로 바뀐다
+
+자바스크립트에서 다음 두 줄의 결과를 예상해 보자. 원소는 전부 같은 문자열이다.
+
+```js
+["10", "10", "10", "10"].map(parseInt)
+["10", "10", "10", "10"].map(text => parseInt(text, 10))
+```
+
+첫 줄은 `[10, NaN, 2, 3]`, 둘째 줄은 `[10, 10, 10, 10]`이다. `map`은 콜백의 두 번째 인자로 원소의 위치를 넘기는데, `parseInt`는 그 자리에 온 숫자를 몇 진법으로 읽을지 정하는 데 쓴다.
+
+첫 번째 위치인 0에서는 이 문자열을 십진수로 읽는다. 1진법은 지원하지 않으니 다음 값은 `NaN`이다. 그 뒤부터는 이진수 10과 삼진수 10을 읽은 셈이다. 둘째 줄처럼 함수를 한 겹 감싸면 위치와 관계없이 십진수로 읽으라고 지정할 수 있다.
+
 > [!tip]
 > [[함수형 프로그래밍]]에서 함수를 인자로 받는 일과 비동기로 실행하는 일은 구별한다. 호출 횟수와 실행 시점, 오류를 전달할 방식을 함께 살핀다.
 
 ## 참고 자료
 
 - [nodejs.org · Callback](https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick)
+- [MDN, map에 parseInt를 콜백으로 넘기는 경우](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map#using_parseint_with_map)

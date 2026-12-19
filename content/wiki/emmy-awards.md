@@ -5,12 +5,18 @@ aliases: ["Emmy Awards", "에미 어워드"]
 category: "문화·출판"
 tags: ["텔레비전", "연기", "시상식"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
 
 한 드라마가 에미상을 받았다고 하면 주연 배우가 상을 받았다는 뜻일까? 작품과 연기, 연출, 의상 같은 부문의 결과가 따로 나오기 때문에 어느 해의 어떤 상인지 제목만으로는 모른다.
+
+## 트로피가 들고 있는 건 왜 원자일까?
+
+1948년 미국 텔레비전 아카데미는 트로피 시안 47개를 퇴짜 놓은 끝에 텔레비전 기술자 루이스 맥매너스의 디자인을 골랐다. 자기 아내를 모델로 삼아 날개 달린 여성이 원자를 들어 올리는 모습을 만들었다. 날개는 예술에 영감을 주는 [[무사이|뮤즈]]를, 원자는 텔레비전을 가능하게 한 과학기술을 뜻한다.
+
+이름에도 기술의 흔적이 남았다. 초기 텔레비전 카메라에 쓰던 촬상관인 이미지 오시콘의 별명이 ‘이미’(Immy)였다. 이 별명을 트로피 속 여성에게 어울리게 고쳐 부른 이름이 ‘에미’(Emmy)다.
 
 ## 한 작품에서 두 사람이 같은 상을 놓고 만난다면
 
@@ -25,3 +31,4 @@ TV 아카데미의 검색 자료는 [[프라임타임 에미상]] 기록을 중�
 
 - [Television Academy, 에미상 자료 검색 안내](https://www.televisionacademy.com/faq)
 - [Television Academy, 2022년 리미티드·앤솔러지 시리즈 및 영화 남우조연상](https://www.televisionacademy.com/awards/nominees-winners/2022/outstanding-supporting-actor-in-a-miniseries-or-a-movie)
+- [텔레비전 아카데미, 에미 트로피의 디자인과 이름](https://www.televisionacademy.com/academy/about/statuette)

@@ -5,7 +5,7 @@ aliases: ["ML Pipeline"]
 category: "AI·로보틱스"
 tags: ["데이터 버전 관리", "모델 서빙", "재현성"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
@@ -22,7 +22,13 @@ updated: "2026-12-19"
 
 거리 센서가 값을 못 받으면 0을 기록한다고 해 보자. ‘숫자인가’라는 검사만 거치면 이 값은 장애물이 코앞에 있는 장면과 뒤섞인다. 실패 표시를 따로 두고 장비별로 결측 비율이 급증한 시점을 찾으면 수집 문제와 환경 변화를 구별할 실마리가 생긴다.
 
-학습용 파일을 만들 때와 실제 로봇이 움직일 때 같은 기록을 한 번씩 통과시켜 보자. 첫 단계부터 둘의 단위가 센티미터와 미터로 갈렸다면 모델을 다시 훈련하기 전에 고칠 수 있다.
+## 화성 탐사선의 궤도를 바꾼 단위
+
+1999년 NASA의 화성 기후 궤도선(Mars Climate Orbiter) 사고를 조사한 보고서에는 지상 프로그램이 주고받은 파일 하나가 등장한다. 파일을 만든 쪽은 충격량을 파운드힘·초로 적었고, 읽은 쪽은 뉴턴·초로 해석했다. 단위가 다른 두 값을 [[타입 시스템]]에서 똑같은 숫자로 다뤄도 되는지 생각해 볼 만한 사례다.
+
+파일에 `100`이라고 적혀 있었다면 어떤 일이 생길까? 100파운드힘·초는 약 445뉴턴·초다. 그대로 100뉴턴·초로 읽으면 추진기가 궤도에 미치는 영향을 실제의 약 22%로 작게 잡는다.
+
+학습 데이터를 다룰 때도 같은 문제가 생길 수 있다. 센서 기록의 숫자 형식과 빈칸만 검사하면 100cm와 100m가 모두 통과한다. ‘1m 앞에 둔 물체’처럼 거리를 아는 기록을 학습용 코드와 실제 로봇에서 쓰는 코드에 각각 넣어 보자. 둘의 처리 결과가 달라지는 지점부터 살피면 모델을 다시 훈련하기 전에 문제를 찾을 수 있다.
 
 > [!memory]
 > [[모델 평가]] 때는 가중치를 고정하고 입력만 바꿔 보면 원인을 좁힐 수 있다.
@@ -31,3 +37,4 @@ updated: "2026-12-19"
 
 - [Data validation using TFX Pipeline and TensorFlow Data Validation · tensorflow.org](https://www.tensorflow.org/tfx/tutorials/tfx/penguin_tfdv)
 - [OpenLineage, Object Model](https://openlineage.io/docs/spec/object-model/)
+- [NASA, Mars Climate Orbiter Mishap Investigation Board Phase I Report, 16쪽](https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf#page=16)

@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import { buildSite, CONTENT_DIR, DIST_DIR, ROOT_DIR } from './build.mjs';
+import { buildSite, CONTENT_DIR, DIST_DIR, PUBLIC_DIR, ROOT_DIR } from './build.mjs';
 
 const isPreview = process.argv.includes('--preview');
 const portIdx = process.argv.indexOf('--port');
@@ -131,7 +131,7 @@ if (!isPreview) {
     }, 120);
   };
 
-  for (const watchTarget of [CONTENT_DIR, path.join(ROOT_DIR, 'src')]) {
+  for (const watchTarget of [CONTENT_DIR, PUBLIC_DIR, path.join(ROOT_DIR, 'src')]) {
     if (fs.existsSync(watchTarget)) {
       fs.watch(watchTarget, { recursive: true }, (_, filename) => {
         triggerRebuild(filename);

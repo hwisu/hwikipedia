@@ -5,7 +5,7 @@ aliases: ["Integer overflow", "정수 오버플로"]
 category: "소프트웨어·컴퓨터과학"
 tags: ["정수", "표현 범위", "비트"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
@@ -18,9 +18,18 @@ updated: "2026-12-19"
 
 거꾸로 1111에 1을 더하면 다섯 번째 자리에 1이 생긴다. 아래 네 자리는 0000이다. −1과 1의 합은 정확히 0이니 부호 있는 정수의 오버플로는 없다. [[자리올림]]과 표현 범위는 서로 다른 질문에 답하는 셈이다.
 
+## 중간값이 양 끝보다 작아진 날
+
+2006년 조슈아 블로크는 자신이 자바 표준 라이브러리에 작성한 이진 탐색 코드에 약 9년 동안 숨어 있던 오류를 소개했다. 대학원 첫 수업에서 이진 탐색의 함정을 가르쳐 준 존 벤틀리의 책에도 똑같은 실수가 있었다고 한다.
+
+문제의 계산은 두 위치의 중간을 찾는 `(low + high) / 2`였다. 왼쪽이 11억, 오른쪽이 13억이면 답은 12억이다. 세 값 모두 자바의 `int`에 들어간다. 그런데 덧셈부터 하면 잠깐 만들어지는 24억이 양수 범위를 넘는다. 2로 나눌 차례가 왔을 때는 이미 음수다.
+
+두 위치가 음수가 아니고 왼쪽이 오른쪽을 넘지 않는다면 `low + (high - low) / 2`로 계산할 수 있다. 11억에서 출발해 두 위치 사이 거리의 절반인 1억만 더하면 중간에 24억을 담을 일이 없다.
+
 > [!tip]
 > 자바에서 int 두 개를 더하면 아래 32비트가 남는다. 다른 언어와 연산에서도 이 규칙이 그대로 통할지는 [[타입 시스템]]과 해당 연산의 명세를 함께 확인한다.
 
 ## 참고 자료
 
 - [Java Language Specification, Integer Operations](https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html)
+- [Joshua Bloch, 자바의 이진 탐색 오류를 발견한 경위, Google Research](https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/)

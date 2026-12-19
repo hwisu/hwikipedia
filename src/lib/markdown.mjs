@@ -25,6 +25,24 @@ const CALLOUT_META = {
   warning: { label: '주의' },
 };
 
+// A caption is plain text and may contain parentheses. Only local raster files
+// copied by the site builder can be embedded, including in inline Markdown.
+const IMAGE = /!\[([^\]\n]*)\]\(([^)\n]*?)(?:[ \t]+"([^"\n]*)")?\)/g;
+const FIGURE = new RegExp(`^${IMAGE.source}$`);
+const INLINE_IMAGE = new RegExp(`^${IMAGE.source}`);
+const LOCAL_IMAGE = /^\/images\/wiki\/[a-z0-9]+(?:-[a-z0-9]+)*\.(?:webp|png|jpe?g)$/;
+
+function renderImage([, alt, src, caption], ctx, standalone = false) {
+  const valid = LOCAL_IMAGE.test(src);
+  ctx.onImage?.({ src, alt, valid });
+  if (!valid) return escapeHtml(alt);
+
+  const img = `<img src="${escapeAttr(src)}" alt="${escapeAttr(alt)}" loading="lazy" decoding="async" />`;
+  if (!standalone) return img;
+  const legend = caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : '';
+  return `<figure>${img}${legend}</figure>`;
+}
+
 /**
  * Strip markdown/wikilink syntax into readable plain text for excerpts & search indexing.
  * @param {string} text
@@ -34,7 +52,7 @@ export function stripInlineSyntax(text) {
   return String(text ?? '')
     .replace(/`([^`]+)`/g, '$1')
     .replace(/\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|([^\]]+))?\]\]/g, (_, target, label) => (label || target).trim())
-    .replace(/!\[([^\]]*)\]\([^)]+\)/g, '$1')
+    .replace(IMAGE, '$1')
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
     .replace(/\*\*\*([^*]+)\*\*\*/g, '$1')
     .replace(/\*\*([^*]+)\*\*/g, '$1')
@@ -152,6 +170,7 @@ function isBlockStart(lines, i) {
   if (/^(`{3,}|~{3,})/.test(trimmed)) return true;
   if (/^#{1,6}\s+/.test(trimmed)) return true;
   if (/^>\s?/.test(trimmed)) return true;
+  if (FIGURE.test(trimmed)) return true;
   if (isHr(trimmed)) return true;
   if (/^\s*([-*+])\s+/.test(line)) return true;
   if (/^\s*\d+\.\s+/.test(line)) return true;
@@ -162,7 +181,7 @@ function isBlockStart(lines, i) {
 /**
  * Single-pass left-to-right inline scanner so inline code shields [[wikilinks]] and emphasis.
  * @param {string} text
- * @param {{ resolveWikiLink?: Function, contextBlock?: string, insideHeading?: boolean }} ctx
+ * @param {{ resolveWikiLink?: Function, onImage?: Function, contextBlock?: string, insideHeading?: boolean }} ctx
  * @returns {string}
  */
 export function renderInline(text, ctx = {}) {
@@ -235,16 +254,11 @@ export function renderInline(text, ctx = {}) {
 
     // 4. Image ![alt](url)
     if (src[i] === '!' && src[i + 1] === '[') {
-      const altEnd = src.indexOf('](', i + 2);
-      if (altEnd !== -1) {
-        const urlEnd = src.indexOf(')', altEnd + 2);
-        if (urlEnd !== -1) {
-          const alt = src.slice(i + 2, altEnd);
-          const url = src.slice(altEnd + 2, urlEnd).trim();
-          out += `<img src="${escapeAttr(url)}" alt="${escapeAttr(alt)}" loading="lazy" />`;
-          i = urlEnd + 1;
-          continue;
-        }
+      const image = src.slice(i).match(INLINE_IMAGE);
+      if (image) {
+        out += renderImage(image, ctx);
+        i += image[0].length;
+        continue;
       }
     }
 
@@ -390,7 +404,7 @@ function parseListBlock(lines, startIndex, ctx) {
 /**
  * Render Markdown text into HTML, hierarchical TOC, and plain text.
  * @param {string} rawMarkdown
- * @param {{ resolveWikiLink?: Function }} options
+ * @param {{ resolveWikiLink?: Function, onImage?: Function }} options
  * @returns {{ html: string, toc: Array<{ id: string, number: string, text: string, depth: number }>, plainText: string }}
  */
 export function renderMarkdown(rawMarkdown, options = {}) {
@@ -403,6 +417,7 @@ export function renderMarkdown(rawMarkdown, options = {}) {
 
   const sharedCtx = {
     resolveWikiLink: options.resolveWikiLink,
+    onImage: options.onImage,
     plainChunks,
   };
 
@@ -582,7 +597,16 @@ export function renderMarkdown(rawMarkdown, options = {}) {
         continue;
       }
 
-      // 7. Paragraph
+      // 7. Standalone illustration
+      const figure = trimmed.match(FIGURE);
+      if (figure) {
+        htmlParts.push(renderImage(figure, sharedCtx, true));
+        plainChunks.push(figure[1], figure[3] || '');
+        i += 1;
+        continue;
+      }
+
+      // 8. Paragraph
       const paraLines = [];
       while (i < blockLines.length && !isBlockStart(blockLines, i)) {
         paraLines.push(blockLines[i].trim());

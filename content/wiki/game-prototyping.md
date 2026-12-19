@@ -1,22 +1,28 @@
 ---
 title: "게임 프로토타입"
-summary: "게임에서 가장 불확실한 가정 하나를 작은 실행물로 확인하는 작업이다."
+summary: "게임에서 궁금한 점 한 가지를 직접 시험해 볼 수 있게 만든 초기 모형이다."
 aliases: ["Game Prototyping"]
 category: "게임·디자인"
 tags: ["핵심 가설", "플레이테스트", "최소 조작"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
 
-게임의 재미가 손에 붙는지 알아보려면 임시 그림과 버튼 하나로도 충분할 때가 있다. 이번에 확인할 질문이 무엇인지가 먼저다.
+천 조각을 집어서 짝을 찾는 게임을 만든다고 하자. ‘집어 드는 느낌이 좋은가?’와 ‘짝을 찾는 과정이 재미있는가?’는 서로 다른 질문이다. 답을 알아내려면 어떤 모형을 만들어야 할까?
 
 ## 물건 하나로 알 수 있는 것
 
 천 조각 하나만 있어도 집을 때 손에 붙는지, 놓을 때 자연스럽게 처지는지 볼 수 있다. 비슷한 무늬를 헷갈리는지는 여러 장을 둬야 보인다.
 
-실제로 천이 움직이는 모습까지 시험한다면 [[천 시뮬레이션]]에서 어떤 반응을 생략해도 되는지 가설로 적어 둔다.
+가령 [[천 시뮬레이션]]에서 잔주름을 생략해도 집은 모서리와 반대쪽 끝이 한 박자씩 어긋나게 움직이면 천처럼 느껴지는지 시험해 볼 수 있다.
+
+## 오징어보다 먼저 싸운 두부
+
+닌텐도 개발진이 인터뷰에서 털어놓은 《스플래툰》의 출발점은 오징어가 아니었다. 검은 두부와 흰 두부처럼 생긴 덩어리 두 개가 잉크를 쏘며 땅을 빼앗는 게임이었다. 이와타 사토루가 두부는 보통 하얗다고 하자 개발진은 검은 쪽은 깨두부였다고 답했다.
+
+두부만으로도 바닥을 칠할지 상대가 칠한 쪽으로 파고들지 고민하게 만들 수 있다. 주인공의 생김새를 정하기 전에 그 고민이 재미있는지부터 만져 볼 수 있었던 셈이다.
 
 ## 어떤 가설은 종이로도 시험할 수 있다
 
@@ -31,3 +37,4 @@ updated: "2026-12-19"
 
 - [Creative Core: Prototyping · learn.unity.com](https://learn.unity.com/course/creative-core-prototyping)
 - [Playtesting - Unity Learn](https://learn.unity.com/course/design-and-publish-your-original-game-unity-usc-games-unlocked/unit/playtesting)
+- [닌텐도 개발진 인터뷰, Iwata Asks: Splatoon — It Started With Tofu](https://iwataasks.nintendo.com/interviews/wiiu/splatoon/0/0/)

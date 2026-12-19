@@ -5,12 +5,18 @@ aliases: ["Strangler Fig Pattern", "스트랭글러 피그 패턴"]
 category: "소프트웨어·컴퓨터과학"
 tags: ["아키텍처", "마이그레이션", "레거시"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
 
 영업을 이어 가면서 매장을 고친다면 한쪽 진열대부터 비우고 완성된 구역으로 물건을 옮길 수 있다. 프로그램에도 이런 순서를 만들 수 있다. 파사드 뒤에서 상품 조회부터 새 코드로 넘기는 식이다.
+
+## 이름에 무화과나무가 들어간 사연
+
+마틴 파울러는 2001년 호주 퀸즐랜드의 열대우림에서 휴가를 보내다 다른 나무의 가지 위에서 싹튼 무화과나무를 봤다. 이 나무는 땅까지 뿌리를 내리며 자란다. 나중에 안쪽의 나무가 죽고 나면 겉을 감싸던 무화과나무에 옛 나무의 윤곽이 남기도 한다.
+
+파울러는 이 모습에서 동료들이 오래된 시스템을 조금씩 교체하던 방식을 떠올렸다. 그래서 붙은 이름이 **스트랭글러 피그**다. 이 비유대로라면 주문 처리 기능이 스스로 설 수 있게 됐는지 보려면 옛 시스템을 꺼도 주문이 끝까지 처리되는지 시험해 보면 된다.
 
 ## 어디를 먼저 떼어 낼까?
 
@@ -36,3 +42,4 @@ updated: "2026-12-19"
 ## 참고 자료
 
 - [Martin Fowler, Strangler Fig Application](https://martinfowler.com/bliki/StranglerFigApplication.html)
+- [Martin Fowler, Original Strangler Fig Application · 2004년 원문](https://martinfowler.com/bliki/OriginalStranglerFigApplication.html)

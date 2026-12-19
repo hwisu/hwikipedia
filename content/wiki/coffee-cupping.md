@@ -5,7 +5,7 @@ aliases: ["Coffee Cupping", "커피 커핑"]
 category: "생활·기술"
 tags: ["커피", "향미", "관능 평가"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
@@ -18,9 +18,17 @@ updated: "2026-12-19"
 
 한 사람이 ‘감귤 향이 뚜렷하다’고 적고 다른 사람은 ‘그 향이 지나치게 강하다’고 썼다면 먼저 관찰과 평가를 분리해 보자. 두 사람의 [[관능 평가]]에서 향의 세기에 대한 묘사는 같고 기호만 다를 수도 있다.
 
+## 세 잔 중 딱 한 잔만 다르다
+
+세계 커피 시음 대회인 월드 컵 테이스터스 챔피언십에서는 커피 세 잔을 삼각형으로 놓는다. 두 잔에는 같은 커피, 남은 한 잔에는 다른 커피가 들어 있다. 선수가 할 일은 나머지 두 잔과 맛이 다른 한 잔을 찾아내는 것이다.
+
+2025년 대회 규정상 한 라운드에 삼각형이 여덟 개, 제한 시간은 8분이었다. 가령 두 잔에서 유난히 마음에 드는 향이 똑같이 났다면, 그 둘을 내려놓고 나머지 한 잔을 골라야 점수를 딴다.
+
 > [!memory]
 > [[스페셜티 커피]]에 관해 산지 정보를 아는 상태와 가린 상태의 인상도 구별한다. 향을 구분하는 [[변별 능력]]과 가격에 대한 판단은 다른 일이다.
 
 ## 참고 자료
 
 - [Coffee Value Assessment — Specialty Coffee Association · sca.coffee](https://sca.coffee/value-assessment/)
+- [World Coffee Championships, 월드 컵 테이스터스 챔피언십 경기 방식](https://wcc.coffee/world-cup-tasters-championship)
+- [2025년 월드 컵 테이스터스 챔피언십 공식 규정 3조](https://wcc.coffee/s/2025-WCTC-Rules-and-Regulations.pdf#page=7)

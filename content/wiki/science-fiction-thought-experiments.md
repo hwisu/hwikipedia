@@ -5,12 +5,18 @@ aliases: ["Science Fiction Thought Experiments"]
 category: "문화·출판"
 tags: ["아포칼립스", "가상 조건", "과학적 추론"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
 
 현실에서 바꾸기 힘든 조건 하나를 이야기 속에서 바꿔 본다. 그 뒤에도 당연하게 여겼던 규칙이 통할지 살피는 재미가 있다.
+
+## 공이 위로 올라가면 왜 작아질까?
+
+에드윈 애벗의 《플랫랜드》에는 평면에 사는 정사각형이 등장한다. 어느 날 찾아온 구가 위로 올라가 보이겠다고 한다. 정사각형이 알아차린 건 원이 자꾸 작아지더니 마침내 사라졌다는 것뿐이다.
+
+공 한가운데에 종이 한 장을 수평으로 끼웠다고 상상해 보자. 공을 위로 밀면 종이와 맞닿는 단면은 점점 작아진다. 평면에 사는 정사각형은 그 단면만 만날 수 있다. 분명히 움직인 건 공인데 정사각형에게는 손님이 제 몸의 크기를 바꾼 사건이 된다.
 
 ## 기억을 복사할 수 있다면?
 
@@ -31,3 +37,4 @@ updated: "2026-12-19"
 
 - [SFE: Thought Experiment · sf-encyclopedia.com](https://sf-encyclopedia.com/entry/thought_experiment)
 - [Stanford Encyclopedia of Philosophy, Personal Identity](https://plato.stanford.edu/entries/identity-personal/)
+- [프로젝트 구텐베르크, 에드윈 애벗 《플랫랜드》 원문](https://www.gutenberg.org/cache/epub/201/pg201-images.html)

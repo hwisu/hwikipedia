@@ -5,12 +5,18 @@ aliases: ["Prototype", "시제품"]
 category: "소프트웨어·컴퓨터과학"
 tags: ["설계", "사용성", "가설"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
 
 예매 화면에서 빈자리를 알아볼 수 있는지만 궁금하다면 좌석 그림을 출력해 손가락으로 가리키게 해도 된다. 실제로 한 자리를 두 사람이 동시에 예약할 수 있는지는 종이로 시험하기 어렵다.
+
+## 젓가락으로 메모를 해 본 사람
+
+컴퓨터역사박물관에 전시된 팜파일럿 모형은 나무로 만들었다. 제프 호킨스는 회의 중에 이 모형을 꺼내 젓가락을 펜처럼 쥐고 메모하는 시늉을 했다. 자주 하는 작업에 손이 몇 번 가는지도 세어 봤다.
+
+이 모형에 ‘방금 쓴 글씨를 알아볼 수 있나?’라고 물으면 아무 답도 얻을 수 없다. 하지만 ‘회의 중에 한 줄 적으려면 어디를 몇 번 눌러야 하나?’라는 질문에는 전원을 켤 필요조차 없었다.
 
 ## 무엇을 진짜처럼 만들까?
 
@@ -24,3 +30,4 @@ updated: "2026-12-19"
 ## 참고 자료
 
 - [GOV.UK, Making prototypes](https://www.gov.uk/service-manual/design/making-prototypes)
+- [Computer History Museum, The PalmPilot · 나무 모형 사진과 사용 일화](https://www.computerhistory.org/revolution/mobile-computing/18/321)

@@ -5,7 +5,7 @@ aliases: ["Historiography", "역사서술", "역사 쓰기"]
 category: "정치·사회"
 tags: ["역사학", "사료", "해석"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
@@ -28,6 +28,12 @@ updated: "2026-12-19"
 
 다른 참석자의 일기에서 연기됐다는 문장을 찾으면 두 기록이 동시에 맞을 수도 있다. 모순을 없애려고 한 날짜를 먼저 지우기보다 어느 질문에 답하는 기록인지 나눠 놓는 편이 서술의 근거를 더 잘 보여 준다.
 
+## 주소란에 적힌 ‘지하실에 숨어 있다가 발견됨’
+
+1911년 영국 인구조사가 있던 밤, 여성 참정권 운동가 에밀리 와일딩 데이비슨은 영국 의회 건물 안 예배당의 찬장에 숨었다. 조사원은 주소란에 웨스트민스터 홀 지하실에 숨어 있다가 발견됐다고 썼다. 성을 적을 때는 Davison에 d를 하나 더 넣어 Davidson으로 잘못 적었다.
+
+의회에 누가 살았는지를 조사하는 사람이라면 이 한 줄을 따로 빼놓을 것이다. 여성들이 정치에 참여할 권리를 어떻게 요구했는지 쓰는 사람이라면 바로 이 한 줄로 이야기를 시작할 수도 있다. [[사료 비판]]에서 다룬 그해의 다른 조사표에는 여성이 자기 이름을 지우며 항의한 흔적도 남아 있다.
+
 > [!tip]
 > [[담대한 희망]]을 정치사 자료로 읽는다면 저자가 당시에 어떤 입장을 내세웠는지와 그 입장이 훗날 어떤 결과를 낳았는지를 따로 확인해야 한다.
 
@@ -35,3 +41,5 @@ updated: "2026-12-19"
 
 - [Stanford Encyclopedia of Philosophy, Philosophy of History](https://plato.stanford.edu/entries/history/)
 - [Teacher's Guide: Analyzing Manuscripts · Teacher Resources - Library of Congress · loc.gov](https://www.loc.gov/static/programs/teachers/getting-started-with-primary-sources/documents/Analyzing_Manuscripts.pdf#page=1)
+- [영국 의회, 에밀리 와일딩 데이비슨의 1911년 인구조사표 원본과 해설](https://www.parliament.uk/about/living-heritage/transformingsociety/electionsvoting/womenvote/case-studies-women-parliament/ewd/1911-census-form/census-form-main-page/)
+- [영국 국립문서보관소, 1911년 인구조사 거부 운동](https://cdn.nationalarchives.gov.uk/documents/rg-14.pdf)

@@ -5,7 +5,7 @@ aliases: ["OCR", "Optical Character Recognition", "광학문자인식"]
 category: "문화·출판"
 tags: ["문서인식", "디지털화", "전자책"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
@@ -15,6 +15,12 @@ updated: "2026-12-19"
 ## 글자를 다 맞히고도 틀리는 경우
 
 두 단짜리 잡지를 가로로 한 줄씩 읽으면 왼쪽 첫 문장 중간에 오른쪽 단의 첫 문장이 끼어든다. 글자 인식과 별도로 제목, 본문, 각주를 구분하고 읽을 순서를 잡는 [[문서 레이아웃 분석]]이 필요하다.
+
+## 회원 가입을 하다가 고서 한 단어를 읽었다
+
+예전 웹사이트에서 일그러진 영단어 두 개를 입력해 본 적이 있을지 모른다. 2008년 연구진이 소개한 초기 reCAPTCHA에서는 두 단어의 출처가 달랐다. 하나는 이미 답을 아는 단어였고, 다른 하나는 오래된 인쇄물을 스캔했더니 OCR이 제대로 읽었는지 확신하기 어려운 단어였다.
+
+사람이 첫 단어를 잘 읽었다면 두 번째 단어에 적어 낸 답도 판독의 실마리가 됐다. 다른 사람이 읽은 결과까지 모아 대조했다. 컴퓨터가 읽기 힘든 글자라는 바로 그 성질이 옛 책을 디지털로 옮길 때는 사람의 눈이 필요한 곳을 알려 준 셈이다.
 
 ## 어떤 표본으로 확인할까?
 
@@ -35,3 +41,4 @@ updated: "2026-12-19"
 
 - [Tesseract, Improving the quality of the output](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html)
 - [Microsoft Learn, OCR의 성능과 한계](https://learn.microsoft.com/en-us/legal/cognitive-services/computer-vision/ocr-characteristics-and-limitations)
+- [루이스 폰 안 외, 초기 reCAPTCHA로 옛 인쇄물을 판독한 연구, Science(2008)](https://www.cs.cmu.edu/~biglou/reCAPTCHA_Science.pdf)

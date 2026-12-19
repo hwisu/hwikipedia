@@ -5,7 +5,7 @@ aliases: ["요하네스 구텐베르크", "Johannes Gutenberg"]
 category: "인물·창작자"
 tags: ["인쇄", "출판사", "지식의 역사"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
@@ -17,6 +17,12 @@ updated: "2026-12-19"
 금속활자 자체를 세계 최초로 발명한 사람으로 흔히 알려져 있지만, 그보다 앞서 동아시아에서 금속활자 인쇄가 이루어졌다. 1377년 고려에서 찍힌 [[직지]]는 현존하는 금속활자 인쇄본 가운데 가장 오래된 것으로 알려져 있다. 구텐베르크가 역사적으로 중요한 이유는 유럽에서 활자·잉크·인쇄기를 결합해 반복 생산하는 체계를 발전시켰다는 데 있다.
 
 대표적인 결과가 1450년대 중반에 인쇄한 구텐베르크 성서다. 42행 성서라고도 불리며, 손으로 필사하는 방식에서 인쇄 방식으로 넘어가던 시기의 특징을 보여 준다.
+
+## 인쇄한 책에 누가 빨간 줄을 그었을까?
+
+미국 의회도서관이 소장한 구텐베르크 성서에는 빨강과 파랑이 눈에 띈다. 그 색은 어디서 입혔을까? 의회도서관의 설명을 보면 인쇄를 마친 뒤 책을 산 쪽에서 색을 더했다. 구절이 시작되는 곳에는 붉은 획을 그어 표시했다.
+
+아래쪽 여백에서도 작은 수수께끼를 만날 수 있다. 오른쪽 구석에 다음 종이 묶음의 첫 구절을 미리 적어 둔 것이다. 책을 엮는 사람은 이 말을 다음 묶음 첫머리와 맞춰 보고 순서가 맞는지 확인할 수 있었다.
 
 ## 책이 장터로, 지식이 사회로
 
@@ -40,3 +46,5 @@ updated: "2026-12-19"
 - [UNESCO — Jikji, Memory of the World](https://www.unesco.org/en/memory-world/baegun-hwasang-chorok-buljo-jikji-simche-yojeol-volii-second-volume-anthology-great-buddhist-priests)
 - [미국 의회도서관, 구텐베르크 성서 연구 자료](https://guides.loc.gov/gutenberg/resources)
 - [프랑스국립도서관, 인쇄사의 보물 직지](https://www.bnf.fr/en/jikji-treasure-world-printing)
+- [미국 의회도서관, 구텐베르크 성서의 잉크와 활자](https://www.loc.gov/exhibits/bibles/interactives/gutenberg/text.html)
+- [미국 의회도서관, 지면 구성과 제본용 표지어](https://loc.gov/exhibits/bibles/interactives/gutenberg/page.html)

@@ -5,7 +5,7 @@ aliases: ["Autobiographical Memory"]
 category: "학습·인지"
 tags: ["향수", "회상", "자기 서사"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
@@ -24,6 +24,12 @@ updated: "2026-12-19"
 
 사진을 찍은 날과 장소를 확인하면 일정 일부는 검증할 수 있다. 그렇다고 그날의 기분이나 누가 어떤 말을 했는지까지 자동으로 확인되지는 않는다. 사건의 사실 여부와 그 사실을 언제 어떻게 알았는지에 대한 기억은 따로 살펴야 한다.
 
+## 타 본 적 없는 열기구가 기억난다면
+
+2002년 웨이드 연구진은 참가자 20명에게 어린 시절 자신이 열기구에 탄 모습을 보여 줬다. 사진은 합성이었다. 연구진은 세 차례에 걸쳐 면담하면서 그날의 장면을 머릿속에 그려 보도록 했다. 그 과정에서 열 명이 실제로 없었던 경험을 전부 또는 일부 기억한다고 보고했다.
+
+여기서 ‘절반’은 이 실험에 참여한 스무 명 가운데 열 명이라는 뜻이다. 사진 한 장만 보여 줬을 때의 효과를 알려면 장면을 거듭 상상하게 하는 절차도 따로 떼어 봐야 한다.
+
 > [!memory]
 > [[일화 기억]]과 나중에 들은 설명을 구분하면 [[개인 에세이]]에서 기억의 빈 곳을 정직하게 남길 수 있다.
 
@@ -31,3 +37,4 @@ updated: "2026-12-19"
 
 - [Autobiographical memory, self, and stress-related psychiatric disorders: which… · pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/23640242/)
 - [episodic memory – APA Dictionary of Psychology · dictionary.apa.org](https://dictionary.apa.org/episodic-memory)
+- [Wade 외, A Picture Is Worth a Thousand Lies (2002)](https://pubmed.ncbi.nlm.nih.gov/12412902/)

@@ -5,7 +5,7 @@ aliases: ["Retrieval-Augmented Generation", "RAG"]
 category: "AI·로보틱스"
 tags: ["RAG", "문서 분할", "검색"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-20"
 ---
 
 ## 개요
@@ -17,6 +17,12 @@ updated: "2026-12-19"
 개정된 규정을 물었는데 옛 조항만 검색됐다면 문장을 매끄럽게 써도 오답이다. [[검색 재현율]]과 찾은 내용을 제대로 인용했는지를 따로 잰다.
 
 찾은 두 조항이 같은 개정문을 가리킬 수도 있다. [[지식 그래프]]에 원문과 인용 관계를 남기면 독립적인 근거를 세는 데 도움이 된다.
+
+## 백과사전만 두 해 전 것으로 바꾼다면?
+
+초기 RAG 논문의 연구진은 2016년 12월과 2018년 12월 사이에 지도자가 바뀐 사례 82건을 모았다. 모델은 그대로 둔 채 검색에 쓰는 위키백과 색인을 두 시점의 자료로 번갈아 바꾸고, 각 나라의 지도자가 누구인지 물었다.
+
+2018년의 지도자를 정답으로 채점하면 2018년 색인에서 정답률은 68%였다. 2016년 색인을 연결하자 4%로 떨어졌다. 그 답을 다시 2016년 지도자 명단과 맞춰 보니 이번에는 70%가 맞았다. 오답의 상당수는 다른 시점의 정답이었다.
 
 ## 틀린 답을 거꾸로 추적하기
 
@@ -31,3 +37,4 @@ updated: "2026-12-19"
 
 - [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks · arxiv.org](https://arxiv.org/abs/2005.11401)
 - [Stanford, Introduction to Information Retrieval · Evaluation of unranked retrieval sets](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-unranked-retrieval-sets-1.html)
+- [Lewis 외, RAG 원 논문의 색인 교체 실험, 7~8쪽](https://arxiv.org/pdf/2005.11401#page=7)
