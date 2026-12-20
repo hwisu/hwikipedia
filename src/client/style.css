@@ -213,19 +213,8 @@ button {
 }
 
 .brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 9px;
-  background: var(--leaf);
-  color: #FFFFFF;
-  flex-shrink: 0;
-}
-
-[data-theme="dark"] .brand-mark {
-  color: #0E1914;
+  display: block;
+  flex: none;
 }
 
 .main-nav {
@@ -236,6 +225,7 @@ button {
 
 .nav-link {
   padding: 0.4rem 0.82rem;
+  white-space: nowrap;
   border-radius: 999px;
   color: var(--text-muted);
   font-size: 0.92rem;
@@ -264,6 +254,8 @@ button {
 .icon-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  white-space: nowrap;
   gap: 0.42rem;
   height: 36px;
   padding: 0 0.92rem;
@@ -286,7 +278,6 @@ button {
 .icon-btn {
   width: 36px;
   padding: 0;
-  justify-content: center;
 }
 
 [data-theme="light"] .theme-icon-dark { display: none; }
@@ -698,7 +689,7 @@ button {
 
 .doc-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
   gap: 1.2rem;
 }
 
@@ -788,7 +779,7 @@ button {
 
 .home-two-col {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2.25rem;
 }
 
@@ -2328,24 +2319,59 @@ button.conn-chip-missing:hover {
   }
 }
 
+/* Keep all four controls within reach even when the track title changes. */
+@media (max-width: 52em) {
+  .header-inner { gap: 4px; padding: 6px 12px 6px 16px; }
+  .header-left { gap: 12px; }
+  .brand { min-height: 44px; }
+  .main-nav { gap: 0; }
+  .nav-link { padding: 9px 8px; font-size: .88rem; line-height: 22px; }
+  .header-actions { gap: 0; }
+  .site-header :is(.action-label, .action-label-desktop) { display: none; }
+  .header-actions > button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+    color: var(--forest);
+  }
+  .header-actions > button svg { width: 20px; height: 20px; }
+  .header-actions > button:is(:hover, :active, :focus-visible) { background: var(--surface-hover); }
+}
+
+@media (max-width: 34em) {
+  .header-inner { padding-inline: 12px 6px; }
+  .header-left { gap: 6px; }
+  .brand-name { display: none; }
+  .nav-link { padding-inline: 1.65vw; }
+  .header-actions > button { width: min(10.8vw, 44px); }
+
+  .container:has(> .hero) { padding: 1rem; }
+  .hero-banner { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.25rem; }
+  .hero-quick-actions {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px 8px;
+  }
+  .hero-quick-actions > * {
+    grid-column: span 3;
+    min-height: 44px;
+    padding: 0;
+    font-size: .87rem;
+    word-break: keep-all;
+  }
+  .hero-quick-actions .ghost-btn { grid-column: span 2; font-size: .81rem; }
+}
+
+@media (max-width: 23.5em) {
+  .nav-link span { display: none; }
+  .nav-link { padding-inline: 8px; }
+  .header-actions > button { width: 11.6vw; }
+}
+
 @media (max-width: 760px) {
-  .home-two-col {
-    grid-template-columns: 1fr;
-  }
-
-  .action-label-desktop {
-    display: none;
-  }
-
-  .header-left {
-    gap: 0.8rem;
-  }
-
-  .nav-link {
-    padding: 0.34rem 0.56rem;
-    font-size: 0.87rem;
-  }
-
+  .home-two-col { grid-template-columns: minmax(0, 1fr); }
   .graph-stage-home { height: 310px; }
 
   .graph-stage-full {
@@ -2385,12 +2411,6 @@ button.conn-chip-missing:hover {
 .graph-neighbors .chip-dot { flex-shrink: 0; }
 .graph-help-hint { left: 50%; transform: translateX(-50%); white-space: nowrap; }
 @media (max-width: 760px) {
-  .header-inner { gap: .25rem; padding: .6rem .75rem; }
-  .header-left { gap: .45rem; }
-  .header-actions { gap: .22rem; }
-  .site-header .action-label, .site-header .brand-name { display: none; }
-  .main-nav .nav-link { padding: .32rem .4rem; white-space: nowrap; font-size: .8rem; }
-  .site-header .action-btn, .site-header .icon-btn { width: 32px; height: 34px; padding: 0; }
   .graph-page-shell { padding: .9rem .7rem 0; }
   .graph-explorer-title { flex-wrap: wrap; gap: .22rem .7rem; }
   .graph-explorer-title h1 { font-size: 1.18rem; white-space: nowrap; }
@@ -2456,7 +2476,7 @@ button.conn-chip-missing:hover {
 .archive-item-tags .feature-label { color:var(--accent); background:var(--surface-selected); font-weight:650; }
 
 /* Mini album */
-#bgm { color: var(--accent); justify-content: center; white-space: nowrap; }
+#bgm { color: var(--accent); }
 #bgm.playing { background: var(--surface-selected); border-color: var(--leaf); }
 #album {
   position: fixed;
@@ -2508,8 +2528,3 @@ button.conn-chip-missing:hover {
 .tracks span:first-child { font-family: monospace; }
 .tracks span:last-child { margin-left: auto; }
 #album .tracks [aria-current=true] { background: var(--surface-selected); color: var(--accent); }
-@media (max-width: 370px) {
-  .header-inner { padding-inline: 5px; }
-  .main-nav .nav-link { padding-inline: 3px; }
-  .main-nav { gap: 0; }
-}

@@ -255,3 +255,33 @@ test('a changed nested module invalidates asset URLs throughout the layout', (t)
   }
   assert.ok(assets.every(url => url.startsWith(`/assets/${assetVersion}/`)));
 });
+
+test('the header, favicon and home-screen icons work from nested wiki pages', () => {
+  const html = renderLayout({ currentSlug: 'example', canonicalPath: '/w/example/', contentHtml: '', allSlugs: [] });
+  const header = html.match(/<header class="site-header">([\s\S]+?)<\/header>/)[1];
+  const mark = header.match(/class="brand-mark" src="([^"]+)"/)[1];
+  assert.match(mark, /^\/favicon\.svg/);
+  assert.ok(html.includes(`type="image/svg+xml" sizes="any" href="${mark}"`));
+  for (const name of ['hwikipedia 홈', '문서 목록', '연결 그래프', '배경음악 한 장 더', '문서 검색', '임의 문서 열기', '다크/라이트 테마 전환']) {
+    assert.ok(header.includes(`aria-label="${name}"`));
+  }
+
+  const asset = (url) => fs.readFileSync(new URL('../public' + url, import.meta.url));
+  const manifest = JSON.parse(asset(html.match(/rel="manifest" href="([^"]+)"/)[1]));
+  assert.equal(manifest.short_name, 'hwikipedia');
+  assert.equal(manifest.start_url, '/');
+  assert.equal(manifest.display, 'standalone');
+  const png = (src, size, opaque = false) => {
+    const data = asset(src);
+    assert.equal(data.toString('ascii', 1, 4), 'PNG');
+    assert.equal(data.readUInt32BE(16), size);
+    assert.equal(data.readUInt32BE(20), size);
+    if (opaque) assert.equal(data[25], 2, 'full-bleed icons must be RGB without an alpha channel');
+  };
+  for (const [size, purpose] of [[192, 'any'], [512, 'any'], [512, 'maskable']]) {
+    const icon = manifest.icons.find((i) => i.sizes === `${size}x${size}` && (i.purpose ?? 'any') === purpose);
+    assert.equal(icon.type, 'image/png');
+    png(icon.src, size, purpose === 'maskable');
+  }
+  png(html.match(/rel="apple-touch-icon"[^>]+href="([^"]+)"/)[1], 180, true);
+});

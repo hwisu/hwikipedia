@@ -24,6 +24,7 @@
       const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
       const next = current === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
+      document.querySelector('meta[name="theme-color"]').content = next === 'dark' ? '#0E1914' : '#F8FBF6';
       try {
         localStorage.setItem('wiki-theme-mode', next);
       } catch (_) {}

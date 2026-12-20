@@ -55,7 +55,12 @@ export function renderLayout(opts) {
   <title>${escapeHtml(pageTitle)}</title>
   <meta name="description" content="${escapeAttr(description)}" />
   <link rel="canonical" href="${escapeAttr(canonicalUrl)}" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/wiki-192.png" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="${SITE_NAME}" />
+  <meta name="theme-color" content="#F8FBF6" />
 
   <meta property="og:type" content="${opts.currentSlug ? 'article' : 'website'}" />
   <meta property="og:site_name" content="${SITE_NAME}" />
@@ -70,6 +75,7 @@ export function renderLayout(opts) {
         var saved = localStorage.getItem('wiki-theme-mode');
         var theme = saved === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', theme);
+        if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#0E1914';
       } catch (_) {}
     })();
   </script>
@@ -87,14 +93,12 @@ export function renderLayout(opts) {
     <div class="header-inner">
       <div class="header-left">
         <a href="/" class="brand" aria-label="hwikipedia 홈">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
-          </span>
+          <img class="brand-mark" src="/favicon.svg?v=2" width="34" height="34" alt="" />
           <span class="brand-name">hwikipedia</span>
         </a>
         <nav class="main-nav" aria-label="주요 메뉴">
-          <a href="/docs/" class="nav-link${activeNav === 'docs' ? ' is-active' : ''}">문서 목록</a>
-          <a href="/graph/" class="nav-link${activeNav === 'graph' ? ' is-active' : ''}">연결 그래프</a>
+          <a href="/docs/" class="nav-link${activeNav === 'docs' ? ' is-active' : ''}" aria-label="문서 목록">문서<span> 목록</span></a>
+          <a href="/graph/" class="nav-link${activeNav === 'graph' ? ' is-active' : ''}" aria-label="연결 그래프"><span>연결 </span>그래프</a>
         </nav>
       </div>
 
@@ -128,7 +132,7 @@ export function renderLayout(opts) {
           <span class="action-label">검색</span>
         </button>
 
-        <button type="button" class="action-btn random-btn" data-random-doc title="임의 문서 열기">
+        <button type="button" class="action-btn random-btn" data-random-doc aria-label="임의 문서 열기" title="임의 문서 열기">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
           <span class="action-label-desktop">임의 문서</span>
         </button>
