@@ -5,7 +5,7 @@ aliases: ["Talent and Environment", "재능과 기회"]
 category: "학습·인지"
 tags: ["발달", "교육", "학습환경"]
 created: "2026-12-19"
-updated: "2026-12-20"
+updated: "2026-12-21"
 ---
 
 ## 개요
@@ -15,6 +15,8 @@ updated: "2026-12-20"
 ## 결과가 다시 조건이 된다
 
 앞선 성과가 다음 훈련 기회를 늘리면 [[피드백 루프]]가 생긴다. 좋은 선생님과 연습 장소에 접근할 수 있는지에 따라 같은 시간에도 [[의도적 수련]]의 내용이 달라진다. 이런 경로는 [[누적 우위]]의 한 예다.
+
+어린 [[가우스]]가 산수 문제를 단번에 풀자 선생님 [[뷔트너]]가 제자를 위해 함부르크에 새 산수책을 주문했다는 일화도 있다.
 
 ## 어디까지 타고났다고 말할까?
 
@@ -35,5 +37,6 @@ updated: "2026-12-20"
 
 ## 참고 자료
 
+- [자르토리우스, 가우스 회고록 12~13쪽 발췌(1856)](https://home.degnet.de/metten_gym/gauss1.htm)
 - [NHGRI, Gene–Environment Interaction](https://www.genome.gov/genetics-glossary/Gene-Environment-Interaction)
 - [Reinforcement generates systematic differences without heterogeneity · pnas.org](https://www.pnas.org/doi/pdf/10.1073/pnas.2408163122#page=2)
