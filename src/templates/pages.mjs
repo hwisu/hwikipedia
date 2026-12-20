@@ -29,6 +29,23 @@ function renderTagPill(tag) {
   return `<a href="/docs/?tag=${encodeURIComponent(tag)}" class="tag-pill">${escapeHtml(tag)}</a>`;
 }
 
+function renderGraphFilters(categories, full = false) {
+  const chips = categories.map(({ name, count }) =>
+    `<button type="button" class="graph-filter-chip" data-graph-category="${escapeAttr(name)}"><span class="chip-dot" data-dot-cat="${escapeAttr(name)}"></span>${escapeHtml(name)}${full ? ` <small>${count}</small>` : ''}</button>`
+  ).join('');
+  const options = categories.map(({ name, count }) =>
+    `<option value="${escapeAttr(name)}">${escapeHtml(name)} (${count})</option>`
+  ).join('');
+  return `<div class="${full ? 'graph-filter-bar' : 'graph-filter-row'}" role="group" aria-label="분류 필터">
+    <button type="button" class="graph-filter-chip is-active" data-graph-overview>분야 지도</button>
+    <button type="button" class="graph-filter-chip" data-graph-all>전체 문서</button>
+    <select class="graph-select" data-graph-select aria-label="분야 선택">
+      <option value="" disabled selected>분야 선택</option>${options}
+    </select>
+    ${chips}
+  </div>`;
+}
+
 function renderDocCard(doc) {
   const connCount = doc.neighborCount ?? doc.degree;
   const connLabel =
@@ -92,13 +109,6 @@ export function renderHomePage(wiki) {
           )
           .join('')
       : `<p class="empty-hint">현재 언급된 모든 주제가 문서로 채워져 있습니다.</p>`;
-
-  const categoryFilterButtons = wiki.categories
-    .map(
-      (cat) =>
-        `<button type="button" class="graph-filter-chip" data-graph-category="${escapeAttr(cat.name)}"><span class="chip-dot" data-dot-cat="${escapeAttr(cat.name)}"></span>${escapeHtml(cat.name)}</button>`
-    )
-    .join('');
 
   return `<div class="container">
     <section class="hero">
@@ -193,11 +203,7 @@ export function renderHomePage(wiki) {
 
       <div class="graph-card" data-wiki-graph-root data-graph-mode="global">
         <div class="graph-toolbar">
-          <div class="graph-filter-row" role="group" aria-label="분류 필터">
-            <button type="button" class="graph-filter-chip is-active" data-graph-overview>분야 지도</button>
-            <button type="button" class="graph-filter-chip" data-graph-all>전체 문서</button>
-            ${categoryFilterButtons}
-          </div>
+          ${renderGraphFilters(wiki.categories)}
           <div class="graph-toolbar-right">
             <label class="toggle-check">
               <input type="checkbox" data-graph-toggle-missing />
@@ -437,13 +443,6 @@ export function renderDocPage(doc) {
  * Full-Screen Knowledge Graph Explorer (/graph/)
  */
 export function renderGraphPage(wiki) {
-  const categoryButtons = wiki.categories
-    .map(
-      (cat) =>
-        `<button type="button" class="graph-filter-chip" data-graph-category="${escapeAttr(cat.name)}"><span class="chip-dot" data-dot-cat="${escapeAttr(cat.name)}"></span>${escapeHtml(cat.name)} <small>${cat.count}</small></button>`
-    )
-    .join('');
-
   return `<div class="graph-page-shell" data-wiki-graph-root data-graph-mode="global" data-graph-fullscreen="true">
     <div class="graph-explorer-bar">
       <div class="graph-explorer-title">
@@ -468,13 +467,12 @@ export function renderGraphPage(wiki) {
       </div>
     </div>
 
-    <div class="graph-filter-bar" role="group" aria-label="분류 필터">
-      <button type="button" class="graph-filter-chip is-active" data-graph-overview>분야 지도</button>
-      <button type="button" class="graph-filter-chip" data-graph-all>전체 문서</button>
-      ${categoryButtons}
-    </div>
+    ${renderGraphFilters(wiki.categories, true)}
 
-    <div class="graph-bridges" data-graph-bridges role="group" aria-label="다른 분야와의 연결" hidden></div>
+    <div class="graph-bridges" data-graph-bridges role="group" aria-label="다른 분야와의 연결" hidden>
+      <select class="graph-select" data-graph-pair aria-label="다른 분야와의 연결"></select>
+      <div class="graph-bridge-links"></div>
+    </div>
     <div class="graph-stage graph-stage-full">
       <canvas data-wiki-graph aria-label="전체 연결 그래프"></canvas>
       <div class="graph-tooltip" data-graph-tooltip hidden></div>

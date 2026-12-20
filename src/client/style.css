@@ -1563,8 +1563,8 @@ button.conn-chip-missing:hover {
   gap: 0.45rem;
 }
 
-.graph-filter-chip {
-  display: inline-flex;
+.graph-select { display: none; }
+.graph-filter-chip, .graph-select {
   align-items: center;
   gap: 0.4rem;
   padding: 0.3rem 0.76rem;
@@ -1574,15 +1574,13 @@ button.conn-chip-missing:hover {
   color: var(--text-muted);
   font-size: 0.81rem;
   font-weight: 600;
-  opacity: 0.55;
-  transition: opacity 0.15s, border-color 0.15s, color 0.15s;
+  transition: border-color 0.15s, color 0.15s;
 }
 
-.graph-filter-chip.is-active {
-  opacity: 1;
-  color: var(--forest);
-  border-color: var(--border-strong);
-}
+.graph-filter-chip { display: inline-flex; white-space: nowrap; min-height: 34px; }
+.graph-filter-chip.is-active, .graph-select.is-active { background-color: var(--forest); color: var(--surface); border-color: var(--forest); }
+.graph-filter-chip small { font-size: .75rem; }
+.graph-filter-chip:hover, .graph-filter-chip:focus-visible { border-color: var(--accent); }
 
 .chip-dot {
   width: 8px;
@@ -2406,10 +2404,13 @@ button.conn-chip-missing:hover {
   .hero-banner { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.25rem; }
   .hero-quick-actions > * { font-size: .87rem; }
   .hero-quick-actions .ghost-btn { font-size: .81rem; }
+}
 
+@media (max-width: 52em) {
   .archive-controls .filter-tabs {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
     gap: 6px;
   }
   .filter-tab[data-archive-category=""]:nth-last-child(odd) { grid-column: 1 / -1; }
@@ -2422,27 +2423,25 @@ button.conn-chip-missing:hover {
     overflow-wrap: anywhere;
     text-wrap: balance;
   }
+}
+@media (max-width: 43em) {
+  .archive-controls .filter-tabs:where(:not(.archive-features)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 34em) {
+  .archive-controls .filter-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .archive-subbar .archive-filter-input { min-width: 0; max-width: none; flex-basis: 100%; }
   .archive-subbar .sort-group { width: 100%; }
   .archive-subbar .sort-btn { flex: 1; padding-inline: 3px; min-height: 36px; word-break: keep-all; }
 }
+@media (max-width: 22em) {
+  .archive-controls .filter-tab { padding-inline: 3px; font-size: .75rem; letter-spacing: -.035em; }
+}
 
 @media (max-width: 760px) {
   .home-two-col { grid-template-columns: minmax(0, 1fr); }
-  .graph-stage-home { height: 310px; }
-
-  .graph-stage-full {
-    height: 62vh;
-    min-height: 380px;
-  }
-
 }
 
 /* The category map, individual documents and focused neighbourhood share a stage. */
-.graph-filter-chip { opacity: 1; white-space: nowrap; min-height: 34px; }
-.graph-filter-chip.is-active { background: var(--forest); color: var(--surface); border-color: var(--forest); }
-.graph-filter-chip small { font-size: .75rem; }
-.graph-filter-chip:hover, .graph-filter-chip:focus-visible { border-color: var(--accent); }
 .graph-stage canvas { touch-action: none; }
 .graph-card .graph-stage canvas, .rail-graph-wrap canvas { touch-action: pan-y pinch-zoom; }
 .graph-stage-full { height: max(510px, calc(100svh - 266px)); }
@@ -2468,19 +2467,52 @@ button.conn-chip-missing:hover {
 .graph-neighbors .chip-dot { flex-shrink: 0; }
 .graph-help-hint { left: 50%; transform: translateX(-50%); white-space: nowrap; }
 @media (max-width: 760px) {
+  .graph-page-shell, .graph-toolbar { container: graph-tools / inline-size; }
   .graph-page-shell { padding-top: .9rem; }
   .graph-explorer-title { flex-wrap: wrap; gap: .22rem .7rem; }
   .graph-explorer-title h1 { font-size: 1.18rem; white-space: nowrap; }
-  .graph-explorer-counts { font-size: .75rem; color: var(--text-muted); }
+  .graph-explorer-counts { font-size: .75rem; color: var(--text-muted); word-break: keep-all; text-wrap: balance; }
   .graph-explorer-bar { gap: .55rem; margin-bottom: .55rem; }
-  .graph-explorer-controls { gap: .42rem; width: 100%; }
-  .graph-search-wrap { min-width: 74px; flex: 1; }
+  .graph-explorer-controls { gap: 6px; width: 100%; justify-content: space-between; }
+  .graph-search-wrap { min-width: 104px; flex: 1; }
   .graph-node-search { font-size: 16px; width: 100%; padding: 0 .65rem; }
-  .graph-explorer-controls .toggle-check { font-size: .75rem; gap: .25rem; }
-  .graph-filter-row, .graph-filter-bar { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding: .18rem 0; scrollbar-width: thin; }
-  .graph-filter-bar { margin-bottom: .45rem; }
-  .graph-filter-chip { flex-shrink: 0; }
-  .graph-stage-full { height: max(474px, calc(100svh - 216px)); }
+  .toggle-check { min-height: 36px; font-size: .75rem; gap: 4px; }
+  .toggle-check input { margin: 0; }
+  .zoom-btn { display: grid; place-items: center; padding: 0; width: 36px; height: 34px; }
+  .graph-toolbar { padding: 12px; gap: 8px; }
+  .graph-toolbar-right { width: 100%; justify-content: space-between; }
+  .graph-filter-row, .graph-filter-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+  }
+  .graph-filter-bar { margin-bottom: 8px; }
+  .graph-filter-chip, .graph-select {
+    min-height: 36px;
+    padding-block: 4px;
+    font-size: min(.81rem, 6.75cqi);
+    justify-content: center;
+  }
+  .graph-filter-chip[data-graph-category], .graph-bridge-links { display: none; }
+  .graph-select {
+    display: block;
+    grid-column: 1 / -1;
+    min-width: 0;
+    width: 100%;
+    padding-inline: 24px;
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 45%, currentColor 45% 70%, transparent 70%),
+                      linear-gradient(-45deg, transparent 45%, currentColor 45% 70%, transparent 70%);
+    background-size: 5px 6px;
+    background-repeat: no-repeat;
+    background-position: right 17px center, right 12px center;
+    font-family: inherit;
+    text-align: center;
+    text-align-last: center;
+    cursor: pointer;
+  }
+  .graph-stage-full { --controls-height: 254px; min-height: 380px; height: max(474px, 100svh - var(--controls-height)); }
   .graph-stage-home { height: 494px; }
   .graph-stage .graph-inspector:not([hidden]) {
     display: block; top: auto; right: 8px; bottom: 8px; left: 8px; padding: .65rem .8rem;
@@ -2491,6 +2523,14 @@ button.conn-chip-missing:hover {
   .graph-inspector .primary-btn-sm { padding: .25rem .6rem; margin-top: .22rem; }
   .graph-help-hint { font-size: .69rem; padding: .2rem .4rem; bottom: .5rem; }
 }
+@container graph-tools (max-width: calc(234px + 5rem)) {
+  .graph-search-wrap { flex-basis: 100%; }
+}
+@container graph-tools (min-width: 26rem) {
+  .graph-filter-row, .graph-filter-bar { grid-template-columns: 1fr 1fr 2.25fr; }
+  .graph-select { grid-column: auto; }
+  .graph-stage-full { --controls-height: 212px; }
+}
 .graph-close, .graph-neighbors button, .graph-results button { border: 0; }
 .graph-results button, .graph-neighbors button { background: transparent; }
 .graph-neighbors button { min-height: 36px; }
@@ -2500,7 +2540,10 @@ button.conn-chip-missing:hover {
   margin: -.2rem 0 .6rem; overflow-x: auto; scrollbar-width: thin; padding: .1rem 0 .3rem;
   white-space: nowrap; color: var(--text-muted);
 }
-.graph-bridges > span { font-weight: 750; color: var(--forest); padding-left: .3rem; }
+@media (min-width: 761px) {
+  .graph-bridge-links { display: contents; }
+}
+.graph-bridge-links > span { font-weight: 750; color: var(--forest); padding-left: .3rem; }
 .graph-bridges button {
   display: inline-flex; align-items: center; gap: .35rem; background: transparent;
   border: 0; border-radius: .55rem; color: var(--text-muted); padding: .5rem .65rem;
@@ -2510,7 +2553,9 @@ button.conn-chip-missing:hover {
 }
 .graph-bridges:not([hidden]) + .graph-stage-full { height: max(474px, calc(100svh - 318px)); }
 @media (max-width: 760px) {
-  .graph-bridges:not([hidden]) + .graph-stage-full { height: max(420px, calc(100svh - 265px)); }
+  .graph-bridges:not([hidden]) { margin: 0 0 8px; padding: 0; overflow: visible; }
+  .graph-bridges .graph-select { font-size: min(.81rem, 5.4cqi); }
+  .graph-bridges:not([hidden]) + .graph-stage-full { height: max(420px, 100svh - var(--controls-height) - 44px); }
   .graph-bridges:not([hidden]) + .graph-stage-full .graph-help-hint { max-width: 98%; white-space: normal; width: max-content; }
 }
 
@@ -2535,9 +2580,9 @@ button.conn-chip-missing:hover {
 #bgm.playing { background-color: var(--surface-selected); color: var(--accent-hover); }
 #album {
   position: fixed;
-  inset: 66px max(10px, (100vw - 1096px) / 2) auto auto;
+  inset: 66px max(var(--mobile-inset), (100% - 1096px) / 2) auto auto;
   margin: 0;
-  width: min(350px, 100vw - 20px);
+  width: min(400px, 100% - 2 * var(--mobile-inset));
   max-height: calc(100dvh - 82px);
   padding: 10px;
   color: var(--text);
@@ -2546,20 +2591,23 @@ button.conn-chip-missing:hover {
   border-radius: 16px;
   box-shadow: 0 12px 44px #14361730;
   font-size: 14px;
+  line-height: 1.4;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 8px;
 }
-#album:popover-open { display: flex; flex-direction: column; }
+#album:popover-open { display: grid; }
 #album button { background: transparent; color: inherit; border: none; border-radius: 8px; cursor: pointer; }
 #album button:hover { background: var(--surface-hover); }
-.record-head, .timeline, .transport, .tracks button { display: flex; align-items: center; gap: 10px; }
-.record-head { padding: 3px 0 12px 3px; }
-.record-head strong { display: block; font-size: 19px; line-height: 1.4; }
-.record-head small { color: var(--accent); font: bold 10px monospace; letter-spacing: .1em; }
+.record-head, .timeline, .transport, .tracks button { display: grid; align-items: center; gap: 10px; }
+.record-head { grid-template-columns: auto minmax(0, 1fr) auto; padding-block: 2px 4px; }
+.record-head strong { font-size: 19px; margin-right: 5px; }
+.record-head small { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .08em; }
 .record-head div > span, .tracks span { font-size: 12px; color: var(--text-muted); }
-.record-head button { align-self: start; margin-left: auto; font-size: 20px; width: 30px; }
+.record-head button, .transport button { display: grid; place-items: center; height: 38px; padding: 0; }
+.record-head button { align-self: start; width: 38px; }
 .sleeve {
-  width: 70px;
-  height: 70px;
-  flex: none;
+  width: 64px;
+  height: 64px;
   padding: 6px;
   border-radius: 5px;
   background:
@@ -2569,17 +2617,44 @@ button.conn-chip-missing:hover {
   box-shadow: inset 4px 0 #60381220, inset 5px 0 #ffffff85;
 }
 #album .sleeve span { color: #215746; font: bold 10px serif; }
-.deck { background: var(--surface-subtle); padding: 10px 12px; border-radius: 10px; }
+.deck { background: var(--surface-subtle); padding: 10px; border-radius: 10px; }
 #now { font-weight: 700; color: var(--accent); }
-.timeline { font: 12px monospace; margin: 6px 0; }
-#album input { min-width: 0; flex: 1; cursor: pointer; accent-color: var(--accent); }
-.transport { gap: 4px; }
-.transport button { min-width: 34px; min-height: 34px; font-size: 11px; }
-#album #play { border-radius: 50%; background: var(--accent); color: var(--surface); font-size: 14px; }
+.timeline { grid-template-columns: 4ch minmax(0, 1fr) 4ch; font: 12px monospace; margin: 3px 0 5px; }
+#album input { width: 100%; min-width: 0; height: 26px; margin: 0; cursor: pointer; accent-color: var(--accent); }
+.transport { grid-template-columns: repeat(3, 38px) max-content minmax(0, 1fr); gap: 4px; }
+#album #play { border-radius: 50%; background: var(--accent); color: var(--surface); }
+#play.playing .play-icon, #play:not(.playing) .pause-icon { display: none; }
 #album #repeat { color: var(--accent); font-weight: bold; font-size: 12px; white-space: nowrap; }
-.transport input { max-width: 84px; margin-left: auto; }
-.tracks { overflow: auto; overscroll-behavior: contain; margin-top: 7px; }
-.tracks button { width: 100%; padding: 8px 10px; font-size: 14px; }
-.tracks span:first-child { font-family: monospace; }
-.tracks span:last-child { margin-left: auto; }
+.transport input { max-width: 112px; justify-self: end; }
+.tracks { position: relative; overflow: auto; overscroll-behavior: contain; }
+.tracks button {
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 10px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.tracks span:first-child { font-variant-numeric: tabular-nums; text-align: center; }
 #album .tracks [aria-current=true] { background: var(--surface-selected); color: var(--accent); }
+
+/* On short screens give the track list the full height beside the player. */
+@media (max-height: 310px), (max-height: 520px) and (max-width: 559px) {
+  #album { top: 8px; max-height: calc(100dvh - 16px); }
+  .tracks { min-height: 80px; }
+}
+@media (max-height: 520px) and (min-width: 560px) {
+  #album {
+    width: min(720px, 100% - 2 * var(--mobile-inset));
+    max-height: 222px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: 14px;
+  }
+  .deck { display: grid; align-content: space-evenly; }
+  .tracks { grid-column: 2; grid-row: 1 / -1; }
+}
+@media (min-height: 344px) and (max-height: 520px) and (min-width: 560px) {
+  #album { max-height: 262px; }
+}

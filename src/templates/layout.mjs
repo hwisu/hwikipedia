@@ -110,17 +110,30 @@ export function renderLayout(opts) {
         <section id="album" popover aria-label="한 장 더 앨범">
           <div class="record-head">
             <div class="sleeve" aria-hidden="true"><span>한 장 더</span></div>
-            <div><small>HWIKIPEDIA · VOL. 01</small><strong>한 장 더</strong>
-            <span>12곡 · 19분 · Google Flow Music</span></div>
-            <button popovertarget="album" aria-label="앨범 닫기">×</button>
+            <div><small>HWIKIPEDIA · VOL. 01</small>
+              <div><strong>한 장 더</strong> <span>12곡 · 19분</span></div>
+              <span>Google Flow Music</span>
+            </div>
+            <button popovertarget="album" aria-label="앨범 닫기">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
           </div>
           <div class="deck">
             <div id="now" aria-live="polite"></div>
             <div class="timeline"><time>0:00</time><input type="range" aria-label="재생 위치" value="0" step="0.1" disabled><time>0:00</time></div>
             <div class="transport">
-              <button id="prev" aria-label="이전 곡">◀◀</button>
-              <button id="play" aria-label="재생">▶</button>
-              <button id="next" aria-label="다음 곡">▶▶</button>
+              <button id="prev" aria-label="이전 곡">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5h3v14H5zM19 5 8 12l11 7z"/></svg>
+              </button>
+              <button id="play" aria-label="재생">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path class="play-icon" d="M7 4v16l13-8z"/>
+                  <path class="pause-icon" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+                </svg>
+              </button>
+              <button id="next" aria-label="다음 곡">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h3v14h-3zM5 5l11 7-11 7z"/></svg>
+              </button>
               <button id="repeat" aria-label="반복 방식">전체 반복</button>
               <input type="range" aria-label="음량" min="0" max="1" step="0.01" value="0.35">
             </div>

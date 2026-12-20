@@ -12,6 +12,7 @@
   const play = album.querySelector('#play');
   const repeat = album.querySelector('#repeat');
   const now = album.querySelector('#now');
+  const list = album.querySelector('.tracks');
   const [seek, volume] = album.querySelectorAll('input');
   const [elapsed, total] = album.querySelectorAll('time');
   const pad = n => String(n).padStart(2, '0');
@@ -21,13 +22,13 @@
     const row = document.createElement('button');
     row.innerHTML = `<span>${pad(i + 1)}</span><b>${title}</b><span>${genre}</span>`;
     row.onclick = () => select(i, 0, true);
-    album.querySelector('.tracks').append(row);
+    list.append(row);
     return row;
   });
 
   function render() {
     const active = !audio.paused;
-    play.textContent = active ? 'Ⅱ' : '▶';
+    play.classList.toggle('playing', active);
     play.setAttribute('aria-label', active ? '일시정지' : '재생');
     trigger.classList.toggle('playing', active);
     trigger.querySelector('span').textContent = active ? tracks[index][0] : 'BGM';
@@ -35,6 +36,17 @@
     now.textContent = pad(index + 1) + ' · ' + tracks[index][0];
     rows.forEach((row, i) => row.setAttribute('aria-current', String(i === index)));
   }
+
+  // Keep the current track in view on skip, reopen and rotation without scrolling the page.
+  function revealTrack() {
+    if (!list.clientHeight) return;
+    const row = rows[index];
+    if (row.offsetTop < list.scrollTop) list.scrollTop = row.offsetTop;
+    else if (row.offsetTop + row.offsetHeight > list.scrollTop + list.clientHeight) {
+      list.scrollTop = row.offsetTop + row.offsetHeight - list.clientHeight;
+    }
+  }
+  new ResizeObserver(revealTrack).observe(list);
 
   function start() {
     audio.play().catch(error => {
@@ -53,6 +65,7 @@
     elapsed.textContent = clock(time);
     total.textContent = '0:00';
     render();
+    revealTrack();
     if (autoplay) start();
   }
 

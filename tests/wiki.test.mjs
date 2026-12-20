@@ -232,6 +232,9 @@ test('graph explorer exposes category overview, document view and optional seeds
   assert.match(page, /data-graph-overview/);
   assert.match(page, /data-graph-all/);
   assert.match(page, /data-graph-category="A &amp; B"/);
+  assert.match(page, /data-graph-select[^>]*aria-label="분야 선택"/);
+  assert.ok(page.includes('<option value="A &amp; B">A &amp; B (11)</option>'));
+  assert.match(page, /data-graph-pair[^>]*aria-label="다른 분야와의 연결"/);
   assert.match(page, /data-graph-bridges/);
   assert.match(page, /data-graph-results/);
   assert.doesNotMatch(page, /data-graph-toggle-missing[^>]*checked/);
@@ -262,7 +265,8 @@ test('the header, favicon and home-screen icons work from nested wiki pages', ()
   const mark = header.match(/class="brand-mark" src="([^"]+)"/)[1];
   assert.match(mark, /^\/favicon\.svg/);
   assert.ok(html.includes(`type="image/svg+xml" sizes="any" href="${mark}"`));
-  for (const name of ['hwikipedia 홈', '문서 목록', '연결 그래프', '배경음악 한 장 더', '문서 검색', '임의 문서 열기', '다크/라이트 테마 전환']) {
+  for (const name of ['hwikipedia 홈', '문서 목록', '연결 그래프', '배경음악 한 장 더', '문서 검색', '임의 문서 열기', '다크/라이트 테마 전환',
+    '앨범 닫기', '이전 곡', '재생', '다음 곡', '반복 방식', '재생 위치', '음량']) {
     assert.ok(header.includes(`aria-label="${name}"`));
   }
 

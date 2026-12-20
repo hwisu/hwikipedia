@@ -132,6 +132,7 @@
     let focus = docs.has(initial) ? docs.get(initial) : null;
     let other = null;
     const bridges = get('[data-graph-bridges]');
+    const categorySelect = get('[data-graph-select]'), pairSelect = get('[data-graph-pair]');
     let view = 'overview', nodes = [], edges = [], labels = [];
     let w = 0, h = 0, zoom = 1, ox = 0, oy = 0;
     let hover = null, drag = null, pinch = null;
@@ -169,13 +170,20 @@
         const d = b.querySelector('[data-dot-cat]');
         if (d) d.style.background = color(groups.get(b.dataset.graphCategory));
       }
+      if (categorySelect) {
+        categorySelect.value = !focus && groups.has(view) ? view : '';
+        categorySelect.classList.toggle('is-active', !!categorySelect.value);
+      }
       if (bridges) {
         bridges.hidden = !!focus || !groups.has(view);
         if (!bridges.hidden) {
           const options = pairs.filter(e => e.source === view || e.target === view)
             .sort((a,b) => b.count-a.count)
             .map(e => [e.source === view ? e.target : e.source, e.count]);
-          bridges.innerHTML = `<span>${escape(view)}</span>
+          pairSelect.innerHTML = '<option value="">분야 안에서</option>' +
+            options.map(([name,total]) => `<option value="${escape(name)}">${escape(name)} · 연결 ${total}개</option>`).join('');
+          pairSelect.value = other || '';
+          get('.graph-bridge-links').innerHTML = `<span>${escape(view)}</span>
             <button type="button" aria-pressed="${!other}" data-pair="">분야 안에서</button>` +
             options.map(([name,total]) => `<button type="button" data-pair="${escape(name)}" aria-pressed="${other === name}">${dot(groups.get(name))}${escape(name)} ${total}</button>`).join('');
           const chosen = bridges.querySelector('[aria-pressed=true]');
@@ -365,11 +373,6 @@
         history.replaceState(null,'',url);
       }
       layout();
-      const current = buttons.find(b => b.getAttribute('aria-pressed') === 'true');
-      if (current) {
-        const bar = current.parentElement;
-        bar.scrollLeft = Math.max(0, current.offsetLeft - bar.offsetLeft - 12);
-      }
     }
     function select(n) {
       if (n.group) navigate(n.id);
@@ -472,6 +475,11 @@
       if ('pair' in d) { other = d.pair || null; navigate(view); }
       if (d.graphZoom === 'reset') layout();
       else if (d.graphZoom) zoomAt(w/2,h/2,d.graphZoom === 'in' ? 1.4 : 1/1.4);
+    });
+    categorySelect?.addEventListener('change', () => navigate(categorySelect.value));
+    pairSelect?.addEventListener('change', () => {
+      other = pairSelect.value || null;
+      navigate(view);
     });
     missing?.addEventListener('change', () => {
       if (focus?.isMissing && !missing.checked) navigate(view);
