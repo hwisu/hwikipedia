@@ -1,11 +1,11 @@
 ---
 title: "문서 형식 변환"
-summary: "문서의 구조와 내용을 다른 형식이 제공하는 표현으로 옮기는 작업이다."
+summary: "문서의 구조와 내용을 다른 파일 형식이 지원하는 표현으로 옮기는 작업이다."
 aliases: ["Document Conversion"]
 category: "소프트웨어·컴퓨터과학"
 tags: ["AsciiDoc", "파싱", "직렬화"]
 created: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-21"
 ---
 
 ## 개요
