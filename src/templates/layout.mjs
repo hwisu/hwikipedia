@@ -104,7 +104,7 @@ export function renderLayout(opts) {
 
       <div class="header-actions">
         <button type="button" class="action-btn" id="bgm" aria-label="배경음악 한 장 더" popovertarget="album">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3 15 1v10a2.7 2.1 0 1 1-1.5-1.9V4L6.5 5.4V13A2.7 2.1 0 1 1 5 11.1Z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><ellipse cx="6" cy="18" rx="3" ry="2.6"/><ellipse cx="18" cy="16" rx="3" ry="2.6"/></svg>
           <span class="action-label">BGM</span>
         </button>
         <section id="album" popover aria-label="한 장 더 앨범">

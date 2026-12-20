@@ -540,7 +540,7 @@
 }
 .sh-scroll th:first-child { position: sticky; left: 0; background: var(--surface-subtle); }
 .sh-timeline button:is([data-year="2010"], [data-year="2020"], [data-year="2030"]) span { font-weight: 750; }
-@container (max-width: 545px) {
+@container (max-width: 34rem) {
   .sh-report .sh-details :is(th, td) { padding: 0.32rem 0.15rem; font-size: 0.73rem; }
   .sh-columns { grid-template-columns: 1fr; gap: 0; }
   .sh-figures, .sh-timeline button { font-size: 0.78rem; }
@@ -550,14 +550,14 @@
   .sh-report .sh-compact :is(th, td) { padding: 0.35rem 0.2rem; font-size: 0.8rem; }
   .sh-compact th small { display: block; margin: 0; font-size: 0.72rem; }
 }
-@container (max-width: 530px) {
+@container (max-width: 33rem) {
   .sh-timeline button:nth-of-type(even) span { display: none; }
   .sh-timeline button span { padding-inline: 1px; font-size: 0.69rem; }
   .sh-head { font-size: 0.75rem; }
   .sh-type { column-gap: 0.32rem; font-size: 0.8rem; }
   .sh-type small { font-size: 0.74rem; }
 }
-@container (max-width: 310px) {
+@container (max-width: 19.5rem) {
   .sh-report .sh-compact :is(th, td) { padding-inline: 0.12rem; font-size: 0.73rem; }
   .sh-report .sh-compact th:first-child { white-space: normal; }
 }

@@ -559,13 +559,13 @@ export function renderDocsArchivePage(wiki) {
   return `<div class="container archive-page" data-archive-root>
     <header class="archive-header">
       <h1>문서 목록</h1>
+      <button type="button" class="clear-filter-btn" data-archive-clear hidden>필터 초기화</button>
       <p>총 ${wiki.docs.length}편의 문서가 기록되어 있습니다.</p>
     </header>
 
     <div class="archive-controls">
       <div class="filter-tabs archive-features" role="group" aria-label="본문 자료">
         ${extras}
-        <button type="button" class="clear-filter-btn" data-archive-clear hidden>필터 초기화</button>
       </div>
       <div class="filter-tabs" role="tablist" aria-label="분류 필터">
         ${categoryTabs}
