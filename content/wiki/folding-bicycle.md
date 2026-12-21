@@ -29,8 +29,19 @@ updated: "2026-12-21"
 > [!tip] 리터 숫자보다 보관할 문폭과 깊이를 줄자로 재는 게 빠르다
 > 현관장이나 트렁크에 넣을 생각이라면 총 부피 대신 문폭·높이·깊이를 하나씩 따로 재야 헛수고를 안 한다. 나중에 [[자전거 타이어 규격]]을 바꿀 때 접힌 바퀴 사이의 틈이 좁아질 수 있다는 점도 기억해 둘 만하다.
 
+## 기차에선 접은 크기와 포장한 크기가 다른 얘기다
+
+파리에서 브뤼셀까지 자전거를 가져간다고 해 보자. 대륙 노선 유로스타에서 접이식 자전거를 일반 짐으로 싣는 기준은 접은 상태에서 `75×53×30cm` 이하다. 접이식 기준을 넘겨 분해해서 싣는다면 바퀴 두 개를 모두 떼고 `135×85×30cm` 이하의 유연한 커버에 자전거 전체를 넣어야 한다. 바깥 치수가 `82×70×34cm`인 하드케이스라면 길이와 높이가 넉넉해 보여도 두께가 4cm 넘고, 커버 재질 조건에도 맞지 않는다. 런던행·발 유로스타는 별도 규정이다.
+
+같은 파리–브뤼셀이라도 OUIGO Train Classique는 분해해 커버에 넣는 옵션을 5유로로 안내한다. 아예 분해하지 않고 싣는 10유로 옵션은 이 구간에서 화요일부터 목요일까지만 열린다(2026년 12월 안내 기준). 금요일로 일정을 하루 미루면 자전거도 다시 싸야 할 수 있는 셈이다.
+
+프랑스 TGV INOUI의 접이식 기준은 `130×90×50cm`로, 대륙 노선 유로스타보다 크다. 분해해서 싣는 땐 같은 치수 안의 이름표 붙인 전용 커버가 필요하다. 표에 적힌 숫자만 비교하면 놓치기 쉽지만, 같은 열차도 접이식 옵션은 접힌 자전거를 재고 분해 옵션은 포장 전체를 잰다. 환승할 땐 첫 열차가 아니라 다음 열차의 규정까지 맞아야 한다.
+
 ## 참고 자료
 
 - [Brompton C Line · global.brompton.com](https://global.brompton.com/c-line)
 - [The Brompton folding bike maintenance guide · Brompton UK · brompton.com](https://www.brompton.com/stories/guides/folding-bike-maintenance-guide)
 - [도판 원본 · Guy Chapman · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brompton_bicycle_folded.jpg) · 퍼블릭 도메인
+- [Eurostar 운송 약관 · Continental Route Services](https://www.eurostar.com/uk-en/conditions-carriage)
+- [OUIGO Train Classique · 차내 자전거 옵션](https://www.ouigo.com/infos-pratiques/ouigo-train-classique)
+- [SNCF Voyageurs · 열차별 자전거 반입](https://www.sncf-voyageurs.com/en/travel-with-us/train-and-bike/your-bike-on-board/)
