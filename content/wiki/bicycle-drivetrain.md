@@ -34,8 +34,13 @@ updated: "2026-12-21"
 > [!note] 똑같은 기어비여도 타이어 둘레가 주행 거리를 가른다
 > [[기어비]]가 완전히 똑같아도 [[자전거 타이어 규격]]이 달라 바퀴 한 바퀴 둘레가 커지거나 작아지면, 페달 한 번에 실제로 굴러가는 거리도 함께 달라진다.
 
+## 기름을 바르고 왜 다시 닦을까
+
+체인에 액상 윤활유를 바른 뒤 마른 천으로 겉을 훑어 내는 데는 이유가 있다. 기름이 필요한 곳은 마디가 꺾일 때 서로 비비는 안쪽이다. 겉판에 번들번들하게 남은 기름에는 도로의 먼지가 달라붙기 쉽다. 그래서 세척한 체인은 먼저 잘 말리고, 윤활유가 마디 안에 스며든 다음 겉에 남은 양만 닦아 낸다.
+
 ## 참고 자료
 
 - [How to operate · si.shimano.com](https://si.shimano.com/en/pdfs/dm/RARD010/DM-RARD010-04-ENG.pdf#page=17)
 - [Gain Ratios--A New Way to Designate Bicycle Gears · sheldonbrown.com](https://sheldonbrown.com/gain.html)
 - [도판 원본 · NonNerd · Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Close_up_seven_speed_gear.jpg) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [Park Tool, How to Clean and Lubricate a Chain](https://www.parktool.com/en-us/blog/repair-help/chain-cleaning-with-a-park-tool-chain-scrubber)

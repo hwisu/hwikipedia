@@ -21,6 +21,8 @@ updated: "2026-12-21"
 > [!note] 갈색 농도만 보고 어떤 반응이 일어났는지 역산하긴 어렵다
 > 겉색이 짙다고 해서 마이야르 반응인지 캐러멜화인지 눈대중만으로 딱 잘라 맞추긴 힘들다. 실제 요리에서는 한 재료 위에서 여러 갈변 경로가 동시에 맞물려 돌아가는 일도 흔하다.
 
+[[바스크 치즈케이크]]를 자르면 짙은 윗면 바로 밑에서 색이 뚝 끊긴다. 같은 반죽이라도 표면과 속은 굽는 동안 온도와 수분이 달라져 색 차이가 난다.
+
 ## 참고 자료
 
 - [20.02.03: Introduction to Chemistry of Food and Cooking · teachersinstitute.yale.edu](https://teachersinstitute.yale.edu/curriculum/units/2020/2/20.02.03/2)
