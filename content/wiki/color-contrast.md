@@ -5,7 +5,7 @@ aliases: ["Color Contrast"]
 category: "문화·출판"
 tags: ["글자 크기", "명암 대비", "고령 독자"]
 created: "2026-12-19"
-updated: "2026-12-21"
+updated: "2026-12-22"
 ---
 
 ## 개요
@@ -33,6 +33,12 @@ updated: "2026-12-21"
 
 :::lab contrast
 
+## 나이가 들면 파란 글씨부터 흐릿해지는 이유
+
+젊은 디자이너 모니터에서 세련돼 보이던 파랑-초록이나 연파랑-회색 배색이 50~60대 이상 독자 앞에서는 경계가 뭉개져 안 읽히는 일도 잦다. 시력이 나빠져서만이 아니라 눈 속 렌즈 역할을 하는 수정체의 색깔 자체가 세월과 함께 달라지기 때문이다. 나이가 들수록 수정체 단백질이 서서히 두꺼워지고 노란빛을 띠는 **[[수정체 황변]]**이 진행되는데, 노란 필터가 파장이 짧은 파란빛·보라빛을 중간에서 흡수해 버리는 탓에 청색-황색 축의 색 구별 능력이 적색이나 무채색 명도 대비보다 먼저 떨어진다.
+
+미술사에 남은 가장 극적인 사례가 인상파 화가 클로드 모네다. 백내장으로 수정체가 심하게 누렇게 혼탁해졌던 말년의 모네는 수련 연작을 붉고 황토색이 짙은 화풍으로 그렸는데, 1923년 오른쪽 눈의 혼탁한 수정체를 제거하는 수술을 받자마자 세상이 온통 눈부신 파란빛으로 보인다며 당황했고 이후 화폭에 푸른빛과 보라빛이 다시 돌아왔다. 중장년층이 읽을 안내문이나 포스터에서 연한 파란색 대신 흰 바탕의 진한 검정 본문을 기본으로 삼고, 꼭 시선을 붙잡아야 할 [[강조색]] 자리에만 검정 글씨와 선명한 노란 바탕처럼 밝기 차이가 압도적인 조합을 쓰는 데는 이런 생리학적 근거가 깔려 있다.
+
 > [!tip] 큼직한 제목만 보고 안심했다가 본문에서 발목 잡힌다
 > [[색상 팔레트]]를 확정했다면 모니터 확대 화면이 아니라 실제 본문 크기로 뽑아서 눈으로 확인하는 편이 확실하다. 제목 크기에서 멀쩡하던 색도 가는 획으로 줄어드는 순간 배경에 파묻힌다.
 
@@ -41,3 +47,5 @@ updated: "2026-12-21"
 - [Understanding Success Criterion 1.4.3: Contrast (Minimum) · w3.org](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum)
 - [W3C, 상대 휘도 계산식](https://www.w3.org/TR/WCAG22/relative-luminance.html)
 - [W3C, WCAG 2.2](https://www.w3.org/TR/2023/REC-WCAG22-20231005/)
+- [Gruener, Monet’s Cataracts and Color Perception · PMC (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4408507/)
+- [JAMA Ophthalmology, Age-Related Lens Yellowing and Blue-Yellow Color Discrimination](https://jamanetwork.com/journals/jamaophthalmology/fullarticle/418859)

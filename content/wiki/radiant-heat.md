@@ -5,7 +5,7 @@ aliases: ["Radiant Heat", "열복사"]
 category: "생활·기술"
 tags: ["복사", "열전달", "전자기파"]
 created: "2026-12-19"
-updated: "2026-12-21"
+updated: "2026-12-22"
 ---
 
 ## 개요
@@ -23,6 +23,11 @@ updated: "2026-12-21"
 > [!note] 열을 받기만 하는 물체는 없다
 > 물체는 주변의 복사 에너지를 받으면서 스스로도 끊임없이 내보낸다. 실제로 얼마나 데워지는지 보려면 들어오는 총량이 아니라 들어오는 양에서 나간 양을 뺀 차이를 봐야 한다.
 
+## 표면이 식어도 더 밝아지는 별
+
+태양 같은 별이 노년기에 [[적색거성]]으로 부풀어 오르면 표면 온도가 식어 1㎡당 매초 내보내는 복사 에너지는 줄어든다. 그럼에도 별 전체가 내뿜는 밝기가 오히려 수백 배 이상 커지는 건, 반지름이 커진 제곱 비율만큼 에너지를 방출하는 전체 겉넓이가 폭발적으로 넓어지기 때문이다.
+
 ## 참고 자료
 
 - [1.6 Mechanisms of Heat Transfer - University Physics Volume 2 · OpenStax · openstax.org](https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer)
+- [NASA, 적색거성의 표면 온도와 크기](https://science.nasa.gov/universe/stars/types/)
