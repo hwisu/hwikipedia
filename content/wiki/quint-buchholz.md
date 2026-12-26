@@ -5,12 +5,16 @@ aliases: ["Quint Buchholz"]
 category: "인물·창작자"
 tags: ["Quint Buchholz", "순간 수집가", "질감"]
 created: "2026-12-19"
-updated: "2026-12-21"
+updated: "2026-12-26"
 ---
 
 ## 개요
 
 퀸트 부흐홀츠(Quint Buchholz)는 독일의 화가이자 그림책 작가다. 그림 속 인물을 따라 시선을 옮기다 보면 이상하게 화면 안보다 액자 바깥에 무엇이 있을지부터 궁금해지는 게 이 작가 그림 특유의 매력이다.
+
+## 같은 입자감, 서로 다른 도구
+
+작가가 2014년 공개한 설명에 따르면 2002년 무렵까지는 [[회화의 마스킹]]과 아크릴 물감 분사, 가는 펜촉을 결합한 방식으로 작업했고 이후에는 이를 버렸다. 후기에 입자감이 필요할 때는 마른 붓으로 색을 겹쳐 나갔다.
 
 ## 인물보다 빈 공간이 더 바쁘게 일한다
 
@@ -32,3 +36,4 @@ updated: "2026-12-21"
 - [Quint Buchholz · quintbuchholz.de](https://www.quintbuchholz.de/)
 - [퀸트 부흐홀츠 공식 사이트, 작품 목록](https://www.quintbuchholz.de/en/prints-etc/books/)
 - [Farrar, Straus & Giroux, The Collector of Moments 소개](https://books.google.com/books/about/The_Collector_of_Moments.html?id=7SrkxwEACAAJ)
+- [Quint Buchholz, About My Painting Technique](https://www.quintbuchholz.de/en/about-my-painting-technique/)
