@@ -10,7 +10,7 @@ updated: "2026-12-27"
 
 ## 개요
 
-책을 스캔한 PDF다. 검색한 단어는 노랗게 잘 뜬다. 정작 한 문단을 긁어 복사해 붙여 넣으면 문장이 엉망진창으로 엉키는 경험 한 번쯤 있을 거다. 눈앞에 보이는 종이 스캔 이미지와, 그 위에 좌표만 맞춰 투명하게 얹어 둔 텍스트 층이 아예 별개 데이터로 놀기 때문이다. 이미지 속 글자 모양을 컴퓨터가 읽을 수 있는 문자로 바꿔 그 텍스트 층을 쌓는 기술이 **광학 문자 인식(OCR)**이다.
+책을 스캔한 PDF다. 검색한 단어는 노랗게 잘 뜬다. 정작 한 문단을 긁어 복사해 붙여 넣으면 문장이 엉망진창으로 엉키는 경험 한 번쯤 있을 거다. 눈앞에 보이는 종이 스캔 이미지와, 그 위에 좌표만 맞춰 투명하게 얹어 둔 텍스트 층이 아예 별개 데이터로 놀기 때문이다. 이미지 속 글자 모양을 컴퓨터가 읽을 수 있는 문자로 바꿔 그 텍스트 층을 쌓는 기술이 **광학 문자 인식(OCR)**이다. 이렇게 페이지 이미지와 검색 가능한 텍스트를 함께 저장한 대표적인 결과물이 검색 가능 PDF(Searchable PDF)다. 스캔 단계에서 [[광학 해상도]]가 너무 낮으면 미세한 획이 뭉쳐 이후 인식도 어려워진다.
 
 ## 글자를 죄다 맞히고도 문장을 망치는 법
 
@@ -42,3 +42,4 @@ updated: "2026-12-27"
 - [Tesseract, Improving the quality of the output](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html)
 - [Microsoft Learn, OCR의 성능과 한계](https://learn.microsoft.com/en-us/legal/cognitive-services/computer-vision/ocr-characteristics-and-limitations)
 - [루이스 폰 안 외, 초기 reCAPTCHA로 옛 인쇄물을 판독한 연구, Science(2008)](https://www.cs.cmu.edu/~biglou/reCAPTCHA_Science.pdf)
+- [Adobe Acrobat, Recognize text in scanned PDFs](https://helpx.adobe.com/acrobat/desktop/create-documents/scan-documents-to-pdfs/recognize-text.html)
